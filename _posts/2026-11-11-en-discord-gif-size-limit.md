@@ -45,7 +45,7 @@ That's for a clip of syrup being poured over a dessert at a café, where the who
 
 With the free limit at 20MB, a 900-pixel-wide GIF of 5–6 seconds now goes through as is. Back when the limit was 10MB, the same GIF wouldn't upload, so that's a big change.
 
-Discord shrinks GIFs to fit the width of the chat window, so I think 540 pixels is plenty. At 540 you have room for about 17 seconds.
+Discord shrinks GIFs to fit the width of the chat window, so I think 540 pixels is plenty. So how long can a GIF be on Discord? At 540 pixels, about 17 seconds; at 400, about 30. [How long can a GIF be?](/en/blog/how-long-can-a-gif-be/) puts Discord next to X, GitHub, and emoji.
 
 In the [converter](/en/), the settings are picked automatically when you add a video, and the file size appears once the GIF is made. If it's over 20MB, try these in order:
 

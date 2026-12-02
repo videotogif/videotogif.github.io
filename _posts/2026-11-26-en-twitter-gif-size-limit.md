@@ -87,4 +87,4 @@ X is known to convert uploaded GIFs into a video format for playback. So if a lo
 - If it's too big, cut **length → quality slider → quality**, in that order
 - Upload your own GIF with the **photo icon**, not the GIF button
 
-These limits can change. If they do, I'll update this post. For GIFs going elsewhere, see [Discord GIF size limits](/en/blog/discord-gif-size-limit/) and [Adding GIFs to GitHub](/en/blog/github-gif/).
+These limits can change. If they do, I'll update this post. For GIFs going elsewhere, see [Discord GIF size limits](/en/blog/discord-gif-size-limit/) and [Adding GIFs to GitHub](/en/blog/github-gif/), or [How long can a GIF be?](/en/blog/how-long-can-a-gif-be/) for all of them in seconds.
