@@ -21,13 +21,19 @@
 </script>
 {%- endif %}
 
-<!-- Google 태그 (Google 애널리틱스 방문 통계): 프로덕션 빌드에서만 로드 -->
+<!-- Google 태그 (Google 애널리틱스 방문 통계): 프로덕션 빌드에서만, 실제 사이트 주소에서 열었을 때만 로드
+     (내 컴퓨터에서 프로덕션 빌드로 미리 볼 때 localhost 방문이 통계에 섞이지 않게) -->
 {%- if jekyll.environment == "production" and site.google_tag_id and site.google_tag_id != "" %}
-<script async src="https://www.googletagmanager.com/gtm.js?id={{ site.google_tag_id }}"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
+    if (location.hostname === '{{ site.url | remove: "https://" | remove: "http://" }}') {
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id={{ site.google_tag_id }}';
+        document.head.appendChild(gtmScript);
+    }
 </script>
 {%- endif %}
 
