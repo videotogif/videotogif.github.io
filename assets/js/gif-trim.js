@@ -4,6 +4,8 @@
 // - 중간 자르기: 손잡이로 지울 구간을 고르면 그 위에 휴지통 단추가 뜨고, 누르면 그 구간이 지워지고 앞뒤가 이어짐
 // - 미리보기는 늘 "지금 단추를 누르면 나올 결과"를 재생. 누를 때마다 새 GIF를 바로 만들고 다운로드를 켬
 // - 되돌리기로 한 단계씩 취소. 미리보기 아래 막대로 재생·멈춤·원하는 장면으로 옮기기
+// - 재생 속도(0.5~3배): 장면 그림·크기·품질은 그대로 두고 장면마다 보여 주는 시간만 바꿈.
+//   누르면 미리보기와 저장할 GIF에 바로 적용
 import encode from "/assets/wasm/gifski-wasm/dist/encode.js";
 import { rabbitStart, rabbitStop, rabbitDuck, rabbitResume } from "./rabbit.js";
 
@@ -19,6 +21,7 @@ const T = IS_EN
       pause: "Pause",
       keep: "Keep only this range",
       cut: "Cut this range",
+      skipped: (n) => `GIFs can't show a frame for less than 0.02s, so ${n} frame${n > 1 ? "s were" : " was"} skipped to reach this speed.`,
     }
   : {
       analyzing: "GIF 파일을 분석 중...",
@@ -29,7 +32,11 @@ const T = IS_EN
       pause: "일시정지",
       keep: "이 구간만 남기기",
       cut: "이 구간 자르기",
+      skipped: (n) => `GIF는 한 장면을 0.02초보다 짧게 보여 줄 수 없어서, 이 속도를 맞추려고 장면 ${n}장을 건너뛰었어요.`,
     };
+
+// GIF는 장면 시간을 0.01초 단위로 저장하고, 0.02초보다 짧으면 브라우저가 오히려 0.1초로 느리게 튼다
+const MIN_DELAY_MS = 20;
 
 function ready(fn) {
   if (document.readyState !== "loading") fn();
@@ -48,7 +55,9 @@ ready(() => {
   let isDraggingTrimHandle = false;
   let activeTrimHandle = null;
   let encoding = false;
+  let makeAgain = false; // 만드는 중에 속도를 또 바꾸면, 끝난 뒤 한 번 더 만든다
   let thumbUrls = [];
+  let speed = 1; // 재생 속도 (1 = 원본)
 
   // DOM refs
   const gifInput = document.getElementById("gifInput");
@@ -72,6 +81,8 @@ ready(() => {
   const trimPlayBtn = document.getElementById("trimPlayBtn");
   const trimSeek = document.getElementById("trimSeek");
   const trimTime = document.getElementById("trimTime");
+  const speedButtons = document.querySelectorAll(".trim-speed-btn[data-speed]");
+  const trimSpeedNote = document.getElementById("trimSpeedNote");
 
   // 필수 요소 없으면 중단
   if (!gifInput || !gifUploadSection || !trimCanvas) return;
@@ -158,7 +169,6 @@ ready(() => {
   }
 
   // ---- 상태 계산
-  const totalMs = (list) => list.reduce((t, i) => t + frameDurations[i], 0);
   // 손잡이가 양 끝에 있으면 아직 고른 구간이 없음
   const hasSelection = () => frames.length > 1 && !(trimStartIndex === 0 && trimEndIndex === frames.length - 1);
   // 지금 단추를 누르면 남는 프레임(미리보기도 이걸 재생)
@@ -171,6 +181,37 @@ ready(() => {
     return out;
   }
 
+  // 속도를 적용한 재생 순서: [{ i: 프레임 번호, ms: 보여 줄 시간 }]
+  // 장면 시작 시각을 0.01초 단위로 맞추고, 앞 장면과 0.02초도 안 떨어지는 장면은 건너뜀(빠르게 할 때만 생김).
+  // 1배속이면 원본과 똑같음(원본 시간이 이미 0.01초 단위라서)
+  function speedPlan(list) {
+    const out = [];
+    let t = 0;
+    for (const i of list) {
+      const at = Math.round(t / 10) * 10;
+      const d = frameDurations[i] / speed;
+      t += d;
+      const last = out[out.length - 1];
+      if (!last || at - last.at >= MIN_DELAY_MS) out.push({ i, at, w: d });
+      else if (d > last.w) Object.assign(last, { i, w: d }); // 한 칸에 두 장면이 겹치면 원래 더 오래 보이던 장면을 씀
+    }
+    const end = Math.round(t / 10) * 10;
+    out.forEach((e, k) => (e.ms = (k + 1 < out.length ? out[k + 1].at : end) - e.at));
+    // 마지막 장면이 너무 짧으면 앞 장면과 합침(더 오래 보이던 장면으로)
+    while (out.length > 1 && out[out.length - 1].ms < MIN_DELAY_MS) {
+      const last = out.pop();
+      const prev = out[out.length - 1];
+      prev.ms += last.ms;
+      if (last.w > prev.w) Object.assign(prev, { i: last.i, w: last.w });
+    }
+    // 장면이 너무 적어 한 장만 남으면(아주 짧은 GIF를 빠르게): 장면마다 가장 짧은 시간으로
+    if (out.length < 2 && list.length >= 2) {
+      return list.map((i) => ({ i, ms: Math.max(MIN_DELAY_MS, Math.round(frameDurations[i] / speed / 10) * 10) }));
+    }
+    return out;
+  }
+  const planMs = (plan) => plan.reduce((t, e) => t + e.ms, 0);
+
   function initTrimFeature() {
     history.length = 0;
     originalMs = frameDurations.reduce((a, b) => a + b, 0);
@@ -180,6 +221,7 @@ ready(() => {
     if (trimPlayer) trimPlayer.hidden = false;
     trimOutput.innerHTML = "";
     playing = true;
+    setSpeed(1, true);
     buildTimeline();
     setTrimMode("keep");
   }
@@ -250,7 +292,14 @@ ready(() => {
       trimApply.setAttribute("aria-label", trimMode === "cut" ? T.cut : T.keep);
       trimApply.disabled = encoding;
     }
-    if (trimmedDuration) trimmedDuration.textContent = `${(totalMs(keptFrameIndices()) / 1000).toFixed(1)}${T.sec}`;
+    const kept = keptFrameIndices();
+    const plan = speedPlan(kept);
+    if (trimmedDuration) trimmedDuration.textContent = `${(planMs(plan) / 1000).toFixed(1)}${T.sec}`;
+    if (trimSpeedNote) {
+      const skipped = kept.length - plan.length;
+      trimSpeedNote.hidden = skipped <= 0;
+      trimSpeedNote.textContent = skipped > 0 ? T.skipped(skipped) : "";
+    }
     if (trimUndo) trimUndo.hidden = history.length === 0;
   }
 
@@ -277,10 +326,40 @@ ready(() => {
     buildTimeline();
     updateTrimUI();
     resetPlayer();
-    if (history.length) await makeGif();
+    if (history.length || speed !== 1) await makeGif();
     else if (trimDownloadLink) trimDownloadLink.style.display = "none"; // 원본으로 돌아오면 받을 게 없음
   }
   trimUndo?.addEventListener("click", undo);
+
+  // ---- 재생 속도: 누르면 미리보기는 같은 장면에서 이어서, GIF는 새로 만듦
+  function setSpeed(value, silent) {
+    speed = value > 0 ? value : 1;
+    speedButtons.forEach((btn) => {
+      const on = Number(btn.dataset.speed) === speed;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    if (silent) return;
+    const cur = playList[playPos]?.i;
+    updateTrimUI();
+    refreshPlayList(cur);
+    if (history.length || speed !== 1) requestMake();
+    else if (!encoding && trimDownloadLink) trimDownloadLink.style.display = "none"; // 원본 그대로면 받을 게 없음
+  }
+  speedButtons.forEach((btn) => btn.addEventListener("click", () => frames.length && setSpeed(Number(btn.dataset.speed))));
+
+  async function requestMake() {
+    if (encoding) {
+      makeAgain = true;
+      return;
+    }
+    await makeGif();
+    if (makeAgain) {
+      makeAgain = false;
+      if (history.length || speed !== 1) await requestMake();
+      else if (trimDownloadLink) trimDownloadLink.style.display = "none";
+    }
+  }
 
   async function makeGif() {
     encoding = true;
@@ -290,8 +369,9 @@ ready(() => {
     try {
       const ctx = trimCanvas.getContext("2d");
       const imageDatas = [];
-      for (const blob of frames) {
-        const img = await blobToImage(blob);
+      const plan = speedPlan(frames.map((_, i) => i));
+      for (const { i } of plan) {
+        const img = await blobToImage(frames[i]);
         ctx.clearRect(0, 0, trimCanvas.width, trimCanvas.height);
         ctx.drawImage(img, 0, 0, trimCanvas.width, trimCanvas.height);
         imageDatas.push(ctx.getImageData(0, 0, trimCanvas.width, trimCanvas.height));
@@ -303,7 +383,7 @@ ready(() => {
         width: trimCanvas.width,
         height: trimCanvas.height,
         quality: 90,
-        frameDurations: frameDurations.slice(), // 원본 GIF의 프레임별 재생 시간 그대로
+        frameDurations: plan.map((e) => e.ms), // 원본 GIF의 프레임별 재생 시간 ÷ 재생 속도 (1배속이면 원본 그대로)
       });
       rabbitResume();
       if (trimDownloadLink) {
@@ -330,11 +410,12 @@ ready(() => {
     });
   }
 
-  // ---- 미리보기 재생: 남는 프레임만 원본 속도로
+  // ---- 미리보기 재생: 남는 프레임만, 고른 속도로
   let playing = false;
   let wasPlaying = false;
   let playPos = 0;
   let keptList = [];
+  let playList = []; // 속도를 적용한 재생 순서 [{ i, ms }]
   let playTimer = null;
 
   function showFrame(frameIndex) {
@@ -351,34 +432,34 @@ ready(() => {
   }
   function renderPlayer() {
     if (!trimSeek || !trimTime) return;
-    const n = keptList.length;
+    const n = playList.length;
     trimSeek.max = String(Math.max(0, n - 1));
     trimSeek.value = String(playPos);
     trimSeek.disabled = n < 2;
     trimSeek.style.setProperty("--p", `${n > 1 ? (playPos / (n - 1)) * 100 : 0}%`);
     let done = 0;
-    for (let k = 0; k < playPos; k++) done += frameDurations[keptList[k]];
-    trimTime.textContent = `${(done / 1000).toFixed(1)} / ${(totalMs(keptList) / 1000).toFixed(1)}${T.sec}`;
+    for (let k = 0; k < playPos; k++) done += playList[k].ms;
+    trimTime.textContent = `${(done / 1000).toFixed(1)} / ${(planMs(playList) / 1000).toFixed(1)}${T.sec}`;
     if (trimPlayBtn) {
       trimPlayBtn.classList.toggle("is-playing", playing);
       trimPlayBtn.setAttribute("aria-label", playing ? T.pause : T.play);
     }
   }
   function showPlayFrame() {
-    if (keptList.length) showFrame(keptList[playPos]);
+    if (playList.length) showFrame(playList[playPos].i);
     renderPlayer();
   }
   function scheduleNext() {
     clearTimeout(playTimer);
-    if (!playing || keptList.length < 2) return;
+    if (!playing || playList.length < 2) return;
     playTimer = setTimeout(() => {
-      playPos = (playPos + 1) % keptList.length;
+      playPos = (playPos + 1) % playList.length;
       showPlayFrame();
       scheduleNext();
-    }, frameDurations[keptList[playPos]] || 100);
+    }, playList[playPos].ms || 100);
   }
   function play() {
-    playing = keptList.length > 1;
+    playing = playList.length > 1;
     renderPlayer();
     scheduleNext();
   }
@@ -390,13 +471,28 @@ ready(() => {
   // 구간·방식이 바뀌면 처음부터 다시
   function resetPlayer() {
     keptList = keptFrameIndices();
+    playList = speedPlan(keptList);
     playPos = 0;
     showPlayFrame();
     if (playing) scheduleNext();
   }
+  // 속도만 바뀌면 보던 장면(또는 그 바로 앞 장면)에서 이어서
+  function refreshPlayList(frameIndex) {
+    keptList = keptFrameIndices();
+    playList = speedPlan(keptList);
+    playPos = Math.max(0, posOfFrame(frameIndex));
+    showPlayFrame();
+    if (playing) scheduleNext();
+  }
+  // 프레임 번호 → 재생 순서 위치 (건너뛴 장면이면 바로 앞 장면). 없으면 -1
+  function posOfFrame(frameIndex) {
+    let k = -1;
+    for (let p = 0; p < playList.length && playList[p].i <= frameIndex; p++) k = p;
+    return k;
+  }
   trimPlayBtn?.addEventListener("click", () => (playing ? pause() : play()));
   trimSeek?.addEventListener("input", () => {
-    playPos = Math.max(0, Math.min(keptList.length - 1, Number(trimSeek.value) || 0));
+    playPos = Math.max(0, Math.min(playList.length - 1, Number(trimSeek.value) || 0));
     showPlayFrame();
     if (playing) scheduleNext();
   });
@@ -431,7 +527,7 @@ ready(() => {
   trimTrack?.addEventListener("click", (e) => {
     if (isDraggingTrimHandle || !frames.length) return;
     const fi = frameAt(e.clientX);
-    const k = keptList.indexOf(fi);
+    const k = keptList.includes(fi) ? posOfFrame(fi) : -1;
     if (k >= 0) {
       playPos = k;
       showPlayFrame();

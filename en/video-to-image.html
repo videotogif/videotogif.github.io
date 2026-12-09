@@ -1,0 +1,88 @@
+---
+layout: default
+lang: en-US
+locale: en_US
+ref: video-to-image
+title: "Video to Image - Save Any Frame of a Video as a Full-Resolution PNG or JPG"
+description: "Pick any frame from a video and save it as a PNG or JPG at the video's full resolution. Step one frame at a time to get the exact moment. Nothing is uploaded; it all runs in your browser."
+permalink: /en/video-to-image/
+---
+
+<div class="page-container">
+  <header class="page-hero">
+    <h1 class="page-title">Video to Image</h1>
+    <p class="page-subtitle">Pick any frame from a video and save it as a picture</p>
+  </header>
+
+  <div class="content-section">
+    <section class="upload-section" id="vfUploadSection" tabindex="0" role="button" aria-label="Choose a video file">
+      <div class="upload-icon">🎞️</div>
+      <div class="upload-text" id="vfUploadText">Select a video file</div>
+      <div class="upload-subtext">Click or drag &amp; drop a video here</div>
+      <input type="file" id="vfInput" accept="video/*" hidden>
+    </section>
+    <p class="px-message" id="vfMessage" role="alert" hidden></p>
+
+    <section class="vf-work" id="vfWork" hidden>
+      <h2 class="sr-only">Pick a frame</h2>
+      <video id="vfVideo" class="vf-video" controls playsinline preload="auto"></video>
+
+      <div class="vf-steps" role="group" aria-label="Move through the video">
+        <button type="button" class="vf-step" data-step="-1s" aria-label="Back 1 second">−1s</button>
+        <button type="button" class="vf-step" data-step="-1f" aria-label="Back 1 frame">◀ 1 frame</button>
+        <span class="vf-time" id="vfTime" aria-live="off">00:00.00 / 00:00.00</span>
+        <button type="button" class="vf-step" data-step="+1f" aria-label="Forward 1 frame">1 frame ▶</button>
+        <button type="button" class="vf-step" data-step="+1s" aria-label="Forward 1 second">+1s</button>
+      </div>
+
+      <div class="vf-format-row">
+        <span class="custom-label" id="vfFormatLabel">Save as</span>
+        <div class="trim-mode px-seg vf-format" role="group" aria-labelledby="vfFormatLabel">
+          <button type="button" class="trim-mode-btn active" data-format="png" aria-pressed="true">PNG · lossless</button>
+          <button type="button" class="trim-mode-btn" data-format="jpg" aria-pressed="false">JPG · smaller</button>
+        </div>
+      </div>
+
+      <button type="button" class="convert-btn vf-capture" id="vfCaptureBtn" disabled>📸 Capture this frame</button>
+    </section>
+
+    <section class="output-section vf-results" id="vfResults" hidden>
+      <h2 class="section-title"><span>🖼️</span><span id="vfResultsTitle">Captured frames</span></h2>
+      <div class="vf-list" id="vfList"></div>
+    </section>
+  </div>
+
+  {% include ad-unit.html slot="home" %}
+
+  <section class="zif-how-to">
+    <h2>How to save a frame from a video</h2>
+    <ol class="how-to-steps">
+      <li>
+        <strong>Upload your video</strong>
+        <p>Drag a video onto the box above or click to choose one. Nothing is uploaded; the video only opens inside your browser.</p>
+      </li>
+      <li>
+        <strong>Pick the frame</strong>
+        <p>Drag the playback bar, or play the video and pause where you want. Use −1s and +1s for big jumps, and ◀ 1 frame and 1 frame ▶ to move one frame at a time until you hit the exact moment.</p>
+      </li>
+      <li>
+        <strong>Capture and save</strong>
+        <p>Choose a format and click "Capture this frame". The picture appears below. You can capture as many frames as you like and save each one with its own button.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Unlike a screenshot, the picture has no play button or progress bar on it, and it's saved at the video's own resolution (for example 1920×1080), no matter how big your screen is.</li>
+      <li>PNG keeps the frame exactly as it comes out of the video, so the file is large. JPG is much smaller and looks almost the same. Use PNG if you'll edit it further, and JPG for chat apps and blogs.</li>
+      <li>The video itself is already compressed, so saving as PNG won't make the frame sharper than the video. Fast motion can look blurry, so step one frame at a time to find the clearest one.</li>
+      <li>The 1 frame buttons measure the video's frame rate (24, 30, 60 fps and so on) when you open it, so each click moves exactly one frame. Videos with uneven frame timing, like some phone recordings, may occasionally be off by one.</li>
+      <li>If a video won't open in Chrome (an iPhone MOV, for example), try Safari on a Mac or convert it to MP4 first.</li>
+      <li>Want a short moving clip instead of a still? Use the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a>.</li>
+    </ul>
+  </section>
+</div>
+
+<script type="module" src="{{ '/assets/js/video-frame.js' | relative_url }}"></script>

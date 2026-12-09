@@ -1,0 +1,86 @@
+---
+layout: default
+title: "동영상 캡처 - 영상에서 원하는 장면을 원본 화질 사진(PNG·JPG)으로 저장"
+description: "동영상에서 원하는 장면을 골라 영상 원래 해상도 그대로 PNG·JPG 사진으로 저장하세요. 1장씩 앞뒤로 옮겨 정확한 장면을 고를 수 있고, 서버 업로드 없이 브라우저에서 바로 캡처해요."
+permalink: /video-to-image/
+ref: video-to-image
+---
+
+<div class="page-container">
+  <header class="page-hero">
+    <h1 class="page-title">동영상 장면 캡처</h1>
+    <p class="page-subtitle">영상에서 원하는 장면을 골라 사진으로 저장하세요</p>
+  </header>
+
+  <div class="content-section">
+    <section class="upload-section" id="vfUploadSection" tabindex="0" role="button" aria-label="동영상 파일 고르기">
+      <div class="upload-icon">🎞️</div>
+      <div class="upload-text" id="vfUploadText">동영상 파일을 선택하세요</div>
+      <div class="upload-subtext">클릭하거나 드래그 & 드롭으로 동영상을 올리세요</div>
+      <input type="file" id="vfInput" accept="video/*" hidden>
+    </section>
+    <p class="px-message" id="vfMessage" role="alert" hidden></p>
+
+    <section class="vf-work" id="vfWork" hidden>
+      <h2 class="sr-only">장면 고르기</h2>
+      <video id="vfVideo" class="vf-video" controls playsinline preload="auto"></video>
+
+      <div class="vf-steps" role="group" aria-label="장면 옮기기">
+        <button type="button" class="vf-step" data-step="-1s" aria-label="1초 뒤로">−1초</button>
+        <button type="button" class="vf-step" data-step="-1f" aria-label="한 장면 뒤로">◀ 1장</button>
+        <span class="vf-time" id="vfTime" aria-live="off">00:00.00 / 00:00.00</span>
+        <button type="button" class="vf-step" data-step="+1f" aria-label="한 장면 앞으로">1장 ▶</button>
+        <button type="button" class="vf-step" data-step="+1s" aria-label="1초 앞으로">+1초</button>
+      </div>
+
+      <div class="vf-format-row">
+        <span class="custom-label" id="vfFormatLabel">저장 형식</span>
+        <div class="trim-mode px-seg vf-format" role="group" aria-labelledby="vfFormatLabel">
+          <button type="button" class="trim-mode-btn active" data-format="png" aria-pressed="true">PNG · 손실 없음</button>
+          <button type="button" class="trim-mode-btn" data-format="jpg" aria-pressed="false">JPG · 작은 용량</button>
+        </div>
+      </div>
+
+      <button type="button" class="convert-btn vf-capture" id="vfCaptureBtn" disabled>📸 이 장면 캡처</button>
+    </section>
+
+    <section class="output-section vf-results" id="vfResults" hidden>
+      <h2 class="section-title"><span>🖼️</span><span id="vfResultsTitle">캡처한 장면</span></h2>
+      <div class="vf-list" id="vfList"></div>
+    </section>
+  </div>
+
+  {% include ad-unit.html slot="home" %}
+
+  <section class="zif-how-to">
+    <h2>사용 방법</h2>
+    <ol class="how-to-steps">
+      <li>
+        <strong>동영상 올리기</strong>
+        <p>위 상자에 동영상을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 열려요.</p>
+      </li>
+      <li>
+        <strong>장면 고르기</strong>
+        <p>재생 막대를 끌거나, 재생하다가 원하는 곳에서 멈추세요. −1초·+1초로 크게 옮기고, ◀ 1장·1장 ▶으로 한 장면씩 옮기면 정확한 순간을 맞출 수 있어요.</p>
+      </li>
+      <li>
+        <strong>캡처하고 저장하기</strong>
+        <p>저장 형식을 고르고 '이 장면 캡처'를 누르면 아래에 사진이 생겨요. 여러 장면을 연달아 캡처할 수 있고, 사진마다 저장 버튼으로 받으면 돼요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>알아 두면 좋은 점</h2>
+    <ul>
+      <li>화면 캡처(스크린샷)와 달리 재생 버튼이나 막대가 들어가지 않고, 화면 크기와 상관없이 영상의 원래 해상도(예: 1920×1080)로 저장돼요.</li>
+      <li>PNG는 영상에서 꺼낸 장면을 손실 없이 그대로 담아서 용량이 커요. JPG는 용량이 훨씬 작고 보기에는 차이가 거의 없어요. 다시 편집할 거라면 PNG, 메신저나 블로그에 올릴 거라면 JPG가 편해요.</li>
+      <li>영상 자체가 이미 압축된 파일이라, PNG로 저장해도 영상보다 선명해지지는 않아요. 움직임이 빠른 장면은 흔들려 보일 수 있으니 1장씩 옮겨 가며 가장 또렷한 장면을 고르세요.</li>
+      <li>1장 버튼은 영상을 열 때 장면 간격(초당 24·30·60장 등)을 재서 정확히 한 장면씩 움직여요. 휴대폰 영상처럼 장면 간격이 고르지 않은 영상에서는 가끔 한 장씩 어긋날 수 있어요.</li>
+      <li>크롬에서 열리지 않는 영상(아이폰 MOV 등)은 맥에서는 사파리로 열어 보거나, MP4로 바꿔서 올려 주세요.</li>
+      <li>짧은 장면을 움직이는 그림으로 남기고 싶다면 <a href="{{ '/' | relative_url }}">동영상 GIF 변환기</a>를 쓰세요.</li>
+    </ul>
+  </section>
+</div>
+
+<script type="module" src="{{ '/assets/js/video-frame.js' | relative_url }}"></script>

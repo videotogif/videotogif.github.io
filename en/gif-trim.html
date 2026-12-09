@@ -3,15 +3,15 @@ layout: default
 lang: en-US
 locale: en_US
 ref: gif-trim
-title: "Trim GIF - Keep the Part You Need or Cut Out the Middle"
-description: "Keep only the part of a GIF you need, or cut out a section in the middle, right in your browser. No upload, and the original playback speed is kept."
+title: "Trim GIF and Change GIF Speed - Keep Any Part, Speed Up or Slow Down"
+description: "Keep only the part of a GIF you need, cut out a section in the middle, and change the playback speed from 0.5x to 3x, right in your browser. No upload, and the frames and size stay the same."
 permalink: /en/gif-trim/
 ---
 
 <div class="page-container">
   <header class="page-hero">
-    <h1 class="page-title">Trim GIF</h1>
-    <p class="page-subtitle">Keep only the part you want, or cut out a section in the middle</p>
+    <h1 class="page-title">Trim GIF · Change Speed</h1>
+    <p class="page-subtitle">Keep only the part you want or cut out the middle, and change the speed</p>
   </header>
 
   <div class="content-section">
@@ -62,6 +62,18 @@ permalink: /en/gif-trim/
             </div>
           </div>
         </div>
+        <!-- Playback speed: applied to both the preview and the GIF you save -->
+        <div class="trim-speed">
+          <span class="custom-label" id="trimSpeedLabel">Playback speed</span>
+          <div class="trim-mode px-seg" role="group" aria-labelledby="trimSpeedLabel">
+            <button type="button" class="trim-mode-btn trim-speed-btn" data-speed="0.5" aria-pressed="false">0.5X</button>
+            <button type="button" class="trim-mode-btn trim-speed-btn active" data-speed="1" aria-pressed="true">1X</button>
+            <button type="button" class="trim-mode-btn trim-speed-btn" data-speed="1.5" aria-pressed="false">1.5X</button>
+            <button type="button" class="trim-mode-btn trim-speed-btn" data-speed="2" aria-pressed="false">2X</button>
+            <button type="button" class="trim-mode-btn trim-speed-btn" data-speed="3" aria-pressed="false">3X</button>
+          </div>
+          <p class="trim-speed-note" id="trimSpeedNote" aria-live="polite" hidden></p>
+        </div>
 
         <!-- Length info -->
         <div class="trim-info-row">
@@ -96,8 +108,12 @@ permalink: /en/gif-trim/
         <p>Drag the handles at both ends of the timeline to pick a range. In "Keep range", click the check above the range to keep only that part. In "Cut middle", click the trash can to remove it and join what comes before and after. You can repeat this, and Undo takes back one step at a time. The preview above plays the result right away, and the bar under it lets you pause or jump to any frame.</p>
       </li>
       <li>
+        <strong>Change the speed (optional)</strong>
+        <p>Pick 0.5X to 3X under Playback speed and it applies to the preview and the GIF you save right away. You can change the speed without trimming, and 1X takes it back to the original speed.</p>
+      </li>
+      <li>
         <strong>Trim and save</strong>
-        <p>Each time you keep or cut, a new GIF is made right away. Save it with Download GIF.</p>
+        <p>Each time you keep, cut, or change the speed, a new GIF is made right away. Save it with Download GIF.</p>
       </li>
     </ol>
   </section>
@@ -105,7 +121,9 @@ permalink: /en/gif-trim/
   <section class="zif-how-to">
     <h2>Good to know</h2>
     <ul>
-      <li>The original duration of every frame is kept, so the trimmed GIF plays at the same speed as the original.</li>
+      <li>At 1X, the original duration of every frame is kept, so the trimmed GIF plays at the same speed as the original.</li>
+      <li>Changing the speed keeps the frames and size as they are. Only how long each frame is shown changes. Slowing down keeps the same number of frames and just makes the GIF longer.</li>
+      <li>A GIF can't show a frame for less than 0.02 seconds. So when you speed up a GIF that is already fast to 2x or 3x, some frames are skipped to reach that speed. The note under the speed buttons tells you how many.</li>
       <li>The selected part is re-encoded, so the file size isn't exactly proportional to the original.</li>
       <li>Reading GIF frames relies on a browser feature (ImageDecoder). It works best in the latest Chrome or Edge.</li>
       <li>Don't have a GIF yet? Make one with the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a> first, then trim it here. Cutting the length is the most reliable way to shrink a GIF.</li>
