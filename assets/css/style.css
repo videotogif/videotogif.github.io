@@ -667,15 +667,15 @@ video {
   }
 }
 
-/* 메뉴가 6개라 좁은 태블릿 너비(900px 이하)에서는 한 번 더 좁힘 */
+/* 메뉴가 7개라 좁은 태블릿 너비(900px 이하)에서는 한 번 더 좁힘 */
 @media (min-width: 769px) and (max-width: 900px) {
   .main-nav ul {
     gap: 0;
   }
 
   .main-nav a {
-    padding: 8px 8px;
-    font-size: 0.93rem;
+    padding: 8px 5px;
+    font-size: 0.9rem;
   }
 
   .lang-switch {
@@ -4583,4 +4583,191 @@ img[src$="-pixel.png"] {
 .ex-note {
   font-size: 0.9rem;
   color: var(--text-muted) !important;
+}
+
+/* ==========================
+   GIF 용량 줄이기 (/gif-compress/)
+========================== */
+.gc-work[hidden],
+.gc-status[hidden],
+.gc-result[hidden],
+.gc-custom[hidden] {
+  display: none;
+}
+
+.gc-work {
+  margin-bottom: 24px;
+}
+
+.content-section .gc-info {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.gc-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gc-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-container);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.gc-target strong {
+  font-size: 0.98rem;
+  word-break: keep-all;
+}
+
+.gc-target small {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.gc-target:hover {
+  border-color: var(--accent);
+}
+
+.gc-target.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.gc-target.active small {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.gc-target:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gc-custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.gc-custom label {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.gc-custom input,
+.gc-custom select {
+  padding: 8px 10px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-container);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.gc-custom input {
+  width: 110px;
+}
+
+.gc-go {
+  margin-bottom: 0;
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+.gc-status .progress-message {
+  padding: 30px 20px 10px;
+}
+
+.gc-log {
+  max-width: 560px;
+  margin: 10px auto 0;
+  padding-left: 1.4em;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.gc-log li.gc-log-ok {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.gc-result {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.content-section .gc-verdict {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.content-section .gc-verdict.bad {
+  color: #b7591c;
+}
+
+.gc-figure {
+  margin: 0 0 16px;
+}
+
+.gc-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px var(--shadow-lg);
+}
+
+.gc-figure img.gc-small {
+  width: 128px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.gc-table {
+  margin: 0 auto 12px;
+}
+
+.gc-table td:first-child {
+  font-weight: 700;
+}
+
+.content-section .gc-changes {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.gc-details {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.gc-details summary {
+  cursor: pointer;
+  font-weight: 600;
 }

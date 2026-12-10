@@ -55,7 +55,7 @@ ref: home
     {
       "@type": "Question",
       "name": "How do I make my GIF smaller?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Move the quality slider toward Low-spec. If it's still too big, cutting the length is the most reliable fix: open the GIF in Trim GIF and keep only the part you need." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Move the quality slider toward Low-spec. If you need to fit a specific limit, open the GIF in Compress GIF and pick Discord, X, Slack emoji or your own size, and it fits the GIF under it. If it's still too big, cutting the length is the most reliable fix: open the GIF in Trim GIF and keep only the part you need." }
     },
     {
       "@type": "Question",
@@ -80,6 +80,29 @@ ref: home
       {% include converter-en.html %}
 
       {% include ad-unit.html slot="home" %}
+
+      <section class="zif-how-to">
+        <h2>How to convert a video to GIF</h2>
+        <ol class="how-to-steps">
+          <li>
+            <strong>Upload your video</strong>
+            <p>Drag &amp; drop a video file or click to choose one. MP4, MOV, WebM, MKV and most formats your browser can play are supported. The file is read locally – it is never sent to a server.</p>
+          </li>
+          <li>
+            <strong>Check the GIF</strong>
+            <p>The GIF is made right away with settings picked for this video's length and resolution. How long it takes depends on the clip and your device. The 4.3-second clip in the example below took about 24 seconds on a 2019 MacBook Pro.</p>
+          </li>
+          <li>
+            <strong>Adjust the quality (optional)</strong>
+            <p>Want it lighter or sharper? Move the quality slider between Low-spec and High-spec. The GIF is remade for that level as soon as you let go. If you want specific values, switch to Custom to set the size, frames per second, quality, and playback speed yourself.</p>
+            <p>Use the Text tab to add a caption or watermark, then move it with the arrow buttons (or drag it on the GIF).</p>
+          </li>
+          <li>
+            <strong>Download the GIF</strong>
+            <p>Click Download GIF to save the result. Need a shorter clip? Open Trim GIF to cut it down to the exact part you want.</p>
+          </li>
+        </ol>
+      </section>
 
       <section class="zif-how-to zif-examples" id="examples">
         <h2>Example: one 4.3-second clip at every quality level</h2>
@@ -135,29 +158,44 @@ ref: home
 
         <p>You can try it with the same clip. The button loads this video into the converter above. Only the sample video comes from this site; the GIF is made inside your browser, just like with your own files.</p>
         <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}" data-level="3">▶ Try it with this video</button>
-      </section>
 
-      <section class="zif-how-to">
-        <h2>How to convert a video to GIF</h2>
-        <ol class="how-to-steps">
-          <li>
-            <strong>Upload your video</strong>
-            <p>Drag &amp; drop a video file or click to choose one. MP4, MOV, WebM, MKV and most formats your browser can play are supported. The file is read locally – it is never sent to a server.</p>
-          </li>
-          <li>
-            <strong>Check the GIF</strong>
-            <p>The GIF is made right away with settings picked for this video's length and resolution. How long it takes depends on the clip and your device. The 4.3-second clip in the example above took about 24 seconds on a 2019 MacBook Pro.</p>
-          </li>
-          <li>
-            <strong>Adjust the quality (optional)</strong>
-            <p>Want it lighter or sharper? Move the quality slider between Low-spec and High-spec. The GIF is remade for that level as soon as you let go. If you want specific values, switch to Custom to set the size, frames per second, quality, and playback speed yourself.</p>
-            <p>Use the Text tab to add a caption or watermark, then move it with the arrow buttons (or drag it on the GIF).</p>
-          </li>
-          <li>
-            <strong>Download the GIF</strong>
-            <p>Click Download GIF to save the result. Need a shorter clip? Open Trim GIF to cut it down to the exact part you want.</p>
-          </li>
-        </ol>
+        <div class="ex-case">
+          <h3>Two more clips at every level</h3>
+          <p>I shrank two 4K iPhone clips to 1080p MP4 (60 fps) and converted them the same way. One is a 2.9-second clip of syrup being poured on a dessert at a café (MP4, 1.4 MB). The other is a 3.6-second clip from a lookout at Lake Kawaguchi in the morning, with the camera turning toward Mt. Fuji (MP4, 3.3 MB).</p>
+          <div class="table-scroll">
+            <table class="level-table">
+              <thead>
+                <tr><th>Level</th><th>GIF size</th><th>fps</th><th>Syrup pour (2.9 s)</th><th>Turning to Mt. Fuji (3.6 s)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1 Low-spec</td><td>320×180</td><td>5</td><td>15 frames · 274 KB</td><td>19 frames · 557 KB</td></tr>
+                <tr><td>2</td><td>400×226</td><td>10</td><td>29 frames · 773 KB</td><td>37 frames · 1.6 MB</td></tr>
+                <tr><td>3 Balanced (default)</td><td>540×304</td><td>10</td><td>29 frames · 1.7 MB</td><td>37 frames · 3.0 MB</td></tr>
+                <tr><td>4</td><td>720×406</td><td>20</td><td>58 frames · 4.8 MB</td><td>73 frames · 9.3 MB</td></tr>
+                <tr><td>5 High-spec</td><td>900×506</td><td>25</td><td>72 frames · 11.4 MB</td><td>91 frames · 19.5 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Comparing level 3 per frame at the same pixel count, the matcha clip was 1.8 times heavier than the syrup clip, and the Mt. Fuji clip was in between (1.4 times). In the syrup clip the camera barely moves and only the syrup and the hand change, so much of each frame repeats the one before. In the Mt. Fuji clip the camera turns and the whole frame changes, but large parts like the sky are smooth. The matcha clip was handheld, so the whole frame shakes a little, and it's full of fine texture like the knit sweater. The same level can give very different file sizes depending on the clip, so if size matters, check the file size after making it.</p>
+          <div class="ex-media">
+            <figure>
+              <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/syrup-l3.gif' | relative_url }}" aria-label="Play the level 3 syrup GIF (1.7 MB)">
+                <img src="{{ '/assets/examples/syrup-l3-poster.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="GIF made at level 3 from a clip of syrup being poured on a dessert">
+                <span class="ex-play" aria-hidden="true">▶ Play GIF · 1.7 MB</span>
+              </button>
+              <figcaption>Syrup pour · level 3 · 540×304 · 1.7 MB (tap to play)</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/kawaguchiko-l3.gif' | relative_url }}" aria-label="Play the level 3 Mt. Fuji GIF (3.0 MB)">
+                <img src="{{ '/assets/examples/kawaguchiko-l3-poster.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="GIF made at level 3 from a clip turning toward Mt. Fuji from a lookout at Lake Kawaguchi">
+                <span class="ex-play" aria-hidden="true">▶ Play GIF · 3.0 MB</span>
+              </button>
+              <figcaption>Turning to Mt. Fuji · level 3 · 540×304 · 3.0 MB (tap to play)</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="ex-try" data-sample="{{ '/assets/samples/syrup.mp4' | relative_url }}" data-level="3">▶ Try it with the syrup clip</button>
+          <button type="button" class="ex-try" data-sample="{{ '/assets/samples/kawaguchiko.mp4' | relative_url }}" data-level="3">▶ Try it with the Mt. Fuji clip</button>
+        </div>
       </section>
 
       <section class="zif-how-to">
@@ -205,7 +243,7 @@ ref: home
           </details>
           <details class="faq-item">
             <summary>How do I make my GIF smaller?</summary>
-            <p>Move the quality slider toward Low-spec. If it's still too big, cutting the length is the most reliable fix: open the GIF in <a href="{{ '/en/gif-trim/' | relative_url }}">Trim GIF</a> and keep only the part you need. Why file size works this way is in <a href="{% post_url 2025-10-30-en-gif-settings-guide %}">the settings guide</a>, with 8 GIFs made from the same clip.</p>
+            <p>Move the quality slider toward Low-spec. If you need to fit a specific limit, open the GIF in <a href="{{ '/en/gif-compress/' | relative_url }}">Compress GIF</a> and pick Discord, X, Slack emoji or your own size, and it fits the GIF under it. If it's still too big, cutting the length is the most reliable fix: open the GIF in <a href="{{ '/en/gif-trim/' | relative_url }}">Trim GIF</a> and keep only the part you need. Why file size works this way is in <a href="{% post_url 2025-10-30-en-gif-settings-guide %}">the settings guide</a>, with 8 GIFs made from the same clip.</p>
           </details>
           <details class="faq-item">
             <summary>What does the quality slider change?</summary>
@@ -289,6 +327,10 @@ ref: home
           <a class="use-case-card related-card" href="{{ '/en/pixel-gif/' | relative_url }}">
             <h3>👾 Pixel GIF Maker</h3>
             <p>Turn a photo or video into 16×16 to 64×64 pixel art or a pixel GIF.</p>
+          </a>
+          <a class="use-case-card related-card" href="{{ '/en/gif-compress/' | relative_url }}">
+            <h3>🗜️ Compress GIF to a target size</h3>
+            <p>Fit a GIF under Discord 20MB, X 15MB or Slack emoji 128KB, or any size you type.</p>
           </a>
           <a class="use-case-card related-card" href="{{ '/en/gif-trim/' | relative_url }}">
             <h3>✂️ Trim GIF and change speed</h3>

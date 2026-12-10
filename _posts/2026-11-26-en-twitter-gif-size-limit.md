@@ -66,6 +66,8 @@ The timeline scales GIFs down to fit the screen width, so I think **540 pixels**
 
 ## Step by step
 
+If you already have a GIF over 15MB, open it in [Compress GIF](/en/gif-compress/) and pick X (Twitter). It fits the size and frame count under 15MB and 350 frames for you. When making one in the converter yourself, follow these steps.
+
 1. Add your video to the [converter](/en/). On a computer it starts at the **Balanced** level (540px on the long side, 10 frames per second). On a phone it starts one step lighter.
 2. When it's done, check the file size. If it's over 15MB, cut it down in this order:
    1. Keep only the part you need with [Trim GIF](/en/gif-trim/)

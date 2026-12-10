@@ -1,0 +1,168 @@
+---
+layout: default
+lang: en-US
+locale: en_US
+ref: gif-compress
+title: "Compress GIF to a Target Size - Fit Discord, X (Twitter) and Slack Emoji Limits"
+description: "Upload a GIF or a video, pick where it's going (Discord 20MB, X 15MB, Slack emoji 128KB or your own size), and the tool finds the size, frame rate and quality that fit. Runs in your browser with no upload."
+permalink: /en/gif-compress/
+---
+
+<div class="page-container">
+  <header class="page-hero">
+    <h1 class="page-title">Compress GIF to a Target Size</h1>
+    <p class="page-subtitle">Pick where you'll upload it, and it fits the GIF under that limit</p>
+  </header>
+
+  <div class="content-section">
+    <section class="upload-section" id="gcUploadSection" tabindex="0" role="button" aria-label="Choose a GIF or video file">
+      <div class="upload-icon">🗜️</div>
+      <div class="upload-text" id="gcUploadText">Choose a GIF or video file</div>
+      <div class="upload-subtext">Click or drag & drop a file here</div>
+      <input type="file" id="gcInput" accept="image/gif,video/*" hidden>
+    </section>
+    <p class="px-message" id="gcMessage" role="alert" hidden></p>
+
+    <section class="gc-work" id="gcWork" hidden>
+      <h2 class="sr-only">Choose a target size</h2>
+      <p class="gc-info" id="gcInfo"></p>
+      <span class="custom-label" id="gcTargetLabel">Upload to</span>
+      <div class="gc-targets" role="group" aria-labelledby="gcTargetLabel">
+        <button type="button" class="gc-target" data-target="discord" aria-pressed="false"><strong>Discord</strong><small>20MB</small></button>
+        <button type="button" class="gc-target" data-target="x" aria-pressed="false"><strong>X (Twitter)</strong><small>15MB · 350 frames</small></button>
+        <button type="button" class="gc-target" data-target="discord-emoji" aria-pressed="false"><strong>Discord emoji</strong><small>256KB · 128px</small></button>
+        <button type="button" class="gc-target" data-target="slack-emoji" aria-pressed="false"><strong>Slack emoji</strong><small>128KB · 50 frames · 128px</small></button>
+        <button type="button" class="gc-target" data-target="custom" aria-pressed="false"><strong>Custom</strong><small>MB · KB</small></button>
+      </div>
+      <div class="gc-custom" id="gcCustom" hidden>
+        <label for="gcCustomValue">Target size</label>
+        <input type="number" id="gcCustomValue" min="0" step="any" inputmode="decimal" placeholder="e.g. 5">
+        <select id="gcCustomUnit" aria-label="Unit">
+          <option value="MB">MB</option>
+          <option value="KB">KB</option>
+        </select>
+      </div>
+      <button type="button" class="convert-btn gc-go" id="gcGo">Fit to size</button>
+    </section>
+
+    <div class="gc-status" id="gcStatus" aria-live="polite" hidden></div>
+    <section class="gc-result" id="gcResult" aria-live="polite" hidden></section>
+  </div>
+
+  {% include ad-unit.html slot="home" %}
+
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>Example: fitting a 33.9MB GIF to Discord, X and emoji</h2>
+    <p>I took the matcha ice cream GIF made at level 5 in the <a href="{{ '/en/' | relative_url }}#examples">home page example</a> (900×594, 108 frames, 25 fps, 4.3s, 33.9MB) and fitted it to each target. Measured in Chrome on a 2019 MacBook Pro (Intel i9).</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Target</th><th>Size</th><th>Frames</th><th>Quality</th><th>File size</th><th>Builds</th></tr></thead>
+        <tbody>
+          <tr><td>Discord 20MB</td><td>641×423</td><td>108 (25 fps)</td><td>90</td><td>15.6MB</td><td>2</td></tr>
+          <tr><td>X (Twitter) 15MB</td><td>555×366</td><td>108 (25 fps)</td><td>90</td><td>11.9MB</td><td>2</td></tr>
+          <tr><td>Discord emoji 256KB</td><td>113×75</td><td>44 (10 fps)</td><td>70</td><td>234KB</td><td>2</td></tr>
+          <tr><td>Slack emoji 128KB</td><td>96×63</td><td>27 (6.3 fps)</td><td>70</td><td>119KB</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For Discord and X, only the size went down and all 108 frames stayed. With large GIFs the tool first builds just the middle 30% to estimate the full size. For X the estimate was 12.2MB and the real GIF came out at 11.9MB, only 0.3MB apart, so the full GIF was built once. Each run took 36 seconds to a little over a minute. The emoji took about 12 seconds.</p>
+    <p class="ex-note">It stops once the result is between 75% and 98% of the target. Getting closer would mean building the full GIF again, which doubles the wait.</p>
+
+    <div class="ex-case">
+      <h3>Zooming in on the 15MB GIF</h3>
+      <p>I enlarged the cone from the same frame at 1.6s to the same size. The GIF fitted to X (555px) shows softer lettering on the cone and a softer knit than the original (900px). But with both whole frames side by side at 540px wide, I couldn't spot the difference. If it'll be shown around that size, shrinking the size is harder to notice than skipping frames.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/gc-zoom-original.jpg' | relative_url }}" width="360" height="360" loading="lazy" alt="Close-up of the cone in the original 900px GIF">
+          <figcaption>Original (900×594 · 33.9MB), zoomed</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/gc-zoom-x.jpg' | relative_url }}" width="360" height="360" loading="lazy" alt="Close-up of the cone in the GIF fitted to X 15MB (555px)">
+          <figcaption>Fitted to X (555×366 · 11.9MB), zoomed</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="ex-case">
+      <h3>Making emoji</h3>
+      <p>Even at 128px on the long side, all 108 frames were too big for an emoji, so the frame count and quality went down too. Slack allows 50 frames at most, so the tool gets under that first. The second build fit in both cases. The original clip is wide, so the emoji are wide too. For a square emoji, crop the video to 1:1 in your phone's photo app first.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/gc-matcha-slack.gif' | relative_url }}" width="96" height="63" loading="lazy" alt="Matcha ice cream GIF fitted to a 128KB Slack emoji">
+          <figcaption>Slack emoji · 96×63 · 27 frames · 119KB</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/gc-matcha-discord-emoji.gif' | relative_url }}" width="113" height="75" loading="lazy" alt="Matcha ice cream GIF fitted to a 256KB Discord emoji">
+          <figcaption>Discord emoji · 113×75 · 44 frames · 234KB</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/matcha-l3.gif' | relative_url }}" data-target="slack-emoji">▶ Make a Slack emoji from this GIF</button>
+    </div>
+
+    <div class="ex-case">
+      <h3>A GIF that fit without shrinking</h3>
+      <p>The Mt. Fuji GIF from the <a href="{{ '/en/mp4-to-gif/' | relative_url }}#examples">MP4 example</a> (900×506, 106 frames, 18.0MB) went differently on X. Keeping the size and frames and only saving it again at quality 90 brought it to 12.9MB, inside 15MB. Both GIFs were made at level 5, which uses quality 100, yet the matcha GIF had to go down to 555px. Even at the same length and size, how much has to go depends on how busy the scene is.</p>
+    </div>
+
+    <div class="ex-case">
+      <h3>Dropping in the video directly</h3>
+      <p>I also added the matcha ice cream video itself (1576×1040, 4.3s), without making a GIF first. For videos, the tool takes frames at 20 per second.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th>Target</th><th>Size</th><th>Frames</th><th>Quality</th><th>File size</th></tr></thead>
+          <tbody>
+            <tr><td>Discord 20MB</td><td>750×495</td><td>86 (20 fps)</td><td>90</td><td>16.7MB</td></tr>
+            <tr><td>Discord emoji 256KB</td><td>116×77</td><td>43 (10 fps)</td><td>70</td><td>242KB</td></tr>
+            <tr><td>Slack emoji 128KB</td><td>96×63</td><td>27 (6.3 fps)</td><td>70</td><td>119KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The emoji came out almost the same as with the GIF, and the Slack emoji matched in size and frame count exactly. For Discord there were 86 frames instead of the GIF's 108, and the size came out larger: 750px instead of 641px.</p>
+      <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}" data-target="discord-emoji">▶ Make a Discord emoji from this video</button>
+    </div>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>How to use</h2>
+    <ol class="how-to-steps">
+      <li>
+        <strong>Add a GIF or a video</strong>
+        <p>Drag a file into the box above or click to choose one. The file never leaves your browser. For videos, the first 30 seconds are used.</p>
+      </li>
+      <li>
+        <strong>Pick where it's going</strong>
+        <p>Choose Discord, X (Twitter), Discord emoji or Slack emoji, or type your own size under Custom. Use Custom for email, forums or anywhere else with its own limit.</p>
+      </li>
+      <li>
+        <strong>Fit to size</strong>
+        <p>Press "Fit to size". The tool actually builds the GIF with different sizes, frame rates and quality, and keeps the best-looking one that fits. Large GIFs can take over a minute. Check the table comparing the result with the original, then save it with Download GIF.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>What gets reduced first?</h2>
+    <p>The order comes from rebuilding the same GIF 14 times and measuring each change (<a href="{% post_url 2026-11-11-en-reduce-gif-size %}">how to reduce GIF size</a>). It starts with the changes that are hardest to notice.</p>
+    <ol>
+      <li>Width and height, down to 540px on the long side. File size follows the pixel count, so half the width means about a quarter of the size.</li>
+      <li>Frame rate, down to 10 frames per second. Frames are skipped but the length stays the same.</li>
+      <li>Size down to 400px, then quality from 90 to 70.</li>
+      <li>If it's still too big: 320px, then 5 frames per second, then 240px.</li>
+    </ol>
+    <p>Emoji show up small, so they start at 128px on the long side and lower the frame rate and quality first. Slack emoji are kept within 50 frames and X GIFs within 350 frames before anything else.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Targets count 1MB as 1,000,000 bytes and leave a 2% margin, so the result may look a little smaller than the target on your computer.</li>
+      <li>The limits match the ones in the <a href="{% post_url 2026-11-11-en-discord-gif-size-limit %}">Discord</a>, <a href="{% post_url 2026-11-26-en-twitter-gif-size-limit %}">X (Twitter)</a> and <a href="{% post_url 2026-11-26-en-slack-gif-emoji %}">Slack emoji</a> posts. If a service changes its limit, use Custom.</li>
+      <li>The length is never cut. If even the smallest settings don't fit, keep only the part you need in <a href="{{ '/en/gif-trim/' | relative_url }}">Trim GIF</a> and try again. Length and file size go almost exactly together.</li>
+      <li>If your GIF already fits, the tool tells you to upload it as it is instead of rebuilding it, because rebuilding can make it bigger.</li>
+      <li>Reading GIF frames uses a browser feature called ImageDecoder. It works best in the latest Chrome or Edge.</li>
+      <li>No GIF yet? Make one with the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a>, or drop a video here directly.</li>
+    </ul>
+  </section>
+</div>
+
+<script type="module" src="{{ '/assets/js/gif-compress.js' | relative_url }}"></script>

@@ -68,6 +68,8 @@ These numbers are for a clip where the whole frame moves. If only a small part m
 
 ## Step by step
 
+Drop a video or GIF into [Compress GIF](/en/gif-compress/) and pick Slack emoji, and it fits the size, frames and quality under 50 frames and 128KB for you. If you want to crop it square yourself as well, follow these steps.
+
 1. In your phone's photo editor, **crop the video to 1:1** and keep only the 1–2 seconds you want.
 2. Add it to the [converter](/en/), open **Custom settings**, and set size to 128, frames per second to 10, and quality to 70.
 3. Check that the frame count shown below is 50 or less, then press **Remake with these settings**.

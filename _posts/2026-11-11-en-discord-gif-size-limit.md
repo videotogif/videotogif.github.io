@@ -32,6 +32,8 @@ Most guides list 256KB for emoji, but some say servers with higher boost levels 
 
 ## GIFs for chat: fitting under 20MB
 
+If you already have a GIF over 20MB, open it in [Compress GIF](/en/gif-compress/) and pick Discord. It fits the size and frame count under 20MB for you. The numbers below are for making it fit from the start.
+
 In [How to reduce GIF file size](/en/blog/reduce-gif-size/) I made a 4.5-second clip over and over with different settings. From those results you can work out how many MB each second adds, and roughly how long a GIF fits under 20MB.
 
 | Width (10 fps · quality 100) | Size at 4.5s | Length that fits in 20MB (rough) |
@@ -54,6 +56,8 @@ In the [converter](/en/), the settings are picked automatically when you add a v
 3. In Custom settings, lower quality to 80–70
 
 ## Animated emoji: fitting under 256KB
+
+Drop a GIF or video into [Compress GIF](/en/gif-compress/) and pick Discord emoji, and it fits it to 128px on the long side and under 256KB. If you'd rather set it up yourself, see below.
 
 Emoji need to be dramatically smaller than chat GIFs, so I made them separately. I cropped the same clip to a square and made it **128×128 pixels.**
 

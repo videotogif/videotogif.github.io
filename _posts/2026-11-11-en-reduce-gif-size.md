@@ -101,9 +101,13 @@ From 14MB down to 0.8MB. The one on the right is a bit choppy, but if you have t
 
 In the [converter](/en/), these values are picked automatically from your video's length and resolution, and the file size shows up as soon as the GIF is made. If it's too big, move the quality slider one step toward Low-spec. If you want to set things yourself, open Custom settings and pick the size (100–900px), quality, and frames per second (5, 10, 20, or 25) separately.
 
+If you're aiming for a fixed limit, open the GIF in [Compress GIF](/en/gif-compress/) and pick a target. It estimates the width, quality and frame rate with the ratios measured in this post, then actually builds the GIF until it fits. It never cuts the length, so do step 1 first.
+
 Every site has its own limit, so I wrote up the ones I use most:
 
 - Discord: [Discord GIF size limits and how to fit them](/en/blog/discord-gif-size-limit/)
+- X (Twitter): [X (Twitter) GIF size limits](/en/blog/twitter-gif-size-limit/)
+- Slack: [Slack GIF emoji: how to fit 128KB and 50 frames](/en/blog/slack-gif-emoji/)
 - GitHub: [How to add GIFs to GitHub issues and READMEs](/en/blog/github-gif/)
 
 If you'd like to know what each setting means first, start with the [GIF settings guide](/en/blog/gif-settings-guide/).
