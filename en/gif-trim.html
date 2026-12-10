@@ -96,6 +96,76 @@ permalink: /en/gif-trim/
 
   {% include ad-unit.html slot="home" %}
 
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>Examples: trimming and speeding up real GIFs</h2>
+    <p>I put three GIFs made with this site's converter into this tool, trimmed one and changed the speed of the others. The numbers were measured from the result files, in Chrome on a 2019 MacBook Pro (Intel i9).</p>
+
+    <div class="ex-case">
+      <h3>1. Cutting the first 0.6 seconds (Keep range)</h3>
+      <p>The Mount Fuji GIF from the <a href="{{ '/en/mp4-to-gif/' | relative_url }}#examples">MP4 to GIF example</a> (540×304, 43 frames, 4.3 seconds, 2.6 MB) starts with 0.6 seconds of washed-out white while the camera turns to the window. In Keep range, I moved the left handle to the 7th frame and pressed the check mark. The new GIF took 6.8 seconds to make.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th></th><th>Frames</th><th>Length</th><th>File size</th></tr></thead>
+          <tbody>
+            <tr><td>Original</td><td>43</td><td>4.3 s</td><td>2.6 MB</td></tr>
+            <tr><td>First 6 frames cut</td><td>37</td><td>3.7 s</td><td>1.8 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Only 14% of the frames went, but the file got 32% smaller. The frames I cut were the ones where the whole picture changes as the camera turns. A GIF doesn't need to store again what stayed the same from the previous frame, so frames where everything changes take up the most space. Cutting a shaky start or end saves more than you'd expect.</p>
+      <div class="ex-media">
+        <figure>
+          <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/fuji-l3.gif' | relative_url }}" aria-label="Play the original GIF (2.6 MB)">
+            <img src="{{ '/assets/examples/fuji-l3-first.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="First frame of the original GIF, washed out in white">
+            <span class="ex-play" aria-hidden="true">▶ Original · 2.6 MB</span>
+          </button>
+          <figcaption>Original: washed out from the first frame</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/fuji-trim.gif' | relative_url }}" aria-label="Play the trimmed GIF (1.8 MB)">
+            <img src="{{ '/assets/examples/fuji-trim-poster.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="First frame of the trimmed GIF, with Mount Fuji in view">
+            <span class="ex-play" aria-hidden="true">▶ Trimmed · 1.8 MB</span>
+          </button>
+          <figcaption>Trimmed: starts on Mount Fuji</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/fuji-l3.gif' | relative_url }}">▶ Try it with this GIF</button>
+    </div>
+
+    <div class="ex-case">
+      <h3>2. Twice as fast</h3>
+      <p>I took the level 1 matcha GIF from the <a href="{{ '/en/' | relative_url }}#examples">home page example</a> (320×212, 22 frames, 0.2 seconds each, 4.4 seconds) and pressed 2X. All 22 frames stay; each one is just shown for 0.1 seconds, so the GIF now runs 2.2 seconds. The pictures are the same, so the size barely changed: 912 KB to 882 KB.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/matcha-l1.gif' | relative_url }}" width="320" height="212" loading="lazy" alt="Matcha ice cream GIF at normal speed">
+          <figcaption>Normal speed · 4.4 s</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/matcha-l1-x2.gif' | relative_url }}" width="320" height="212" loading="lazy" alt="Matcha ice cream GIF at twice the speed">
+          <figcaption>2X · 2.2 s</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/matcha-l1.gif' | relative_url }}">▶ Try it with this GIF</button>
+    </div>
+
+    <div class="ex-case">
+      <h3>3. Speeding up a GIF that's already fast skips frames</h3>
+      <p>The same clip made at level 4 (720×476, 87 frames, 0.05 seconds each, 16.3 MB) behaved differently.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th>Speed</th><th>Per frame</th><th>Frames</th><th>Length</th><th>File size</th></tr></thead>
+          <tbody>
+            <tr><td>1X (original)</td><td>0.05 s</td><td>87</td><td>4.3 s</td><td>16.3 MB</td></tr>
+            <tr><td>2X</td><td>0.02–0.03 s</td><td>87</td><td>2.2 s</td><td>14.8 MB</td></tr>
+            <tr><td>3X</td><td>0.02–0.03 s</td><td>58 (29 skipped)</td><td>1.45 s</td><td>10.7 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At 3X each frame would need to show for 0.017 seconds, but a GIF can't show a frame for less than 0.02 seconds. Browsers stretch shorter frames to 0.1 seconds, so saving it as is would make the GIF slower, not faster. Instead, this tool skips one frame in three and alternates the rest between 0.02 and 0.03 seconds to hit 3X. The note under the speed buttons tells you how many frames were skipped. At 2X each frame gets 0.025 seconds, so nothing was skipped.</p>
+      <p class="ex-note">GIF timing is stored in steps of 0.01 seconds, so 0.025 seconds is written as alternating 0.02 and 0.03.</p>
+    </div>
+  </section>
+
   <section class="zif-how-to">
     <h2>How to trim a GIF</h2>
     <ol class="how-to-steps">

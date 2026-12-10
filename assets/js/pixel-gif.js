@@ -10,6 +10,7 @@
 //  6. 깜빡임 줄이기: 앞 장면 색이 아직 충분히 맞으면 그대로 둠 (영상이라 필요한 규칙)
 // GIF는 이 팔레트 그대로 직접 굽는다(디더링·색 변형 없음). 일반 GIF 변환(main.js)과는 따로 동작한다.
 import { rabbitStart, rabbitStop, rabbitDuck, rabbitResume } from "./rabbit.js";
+import { bindSampleButtons } from "./try-sample.js";
 
 const IS_EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
 const T = IS_EN
@@ -49,22 +50,22 @@ const T = IS_EN
       opening: "동영상을 여는 중...",
       openingPhoto: "사진을 여는 중...",
       openingHeic: "HEIC 사진을 여는 중...",
-      photoFail: "이 사진을 열 수 없어요. JPG나 PNG로 바꿔서 올려 보세요.",
+      photoFail: "이 사진을 열 수 없습니다. JPG나 PNG로 바꿔서 올려 보세요.",
       another: "다른 동영상·사진 고르기",
       drawing: "그리는 중...",
       infoPhoto: (w, h, c, size) => `${w}×${h} · ${c}색 · ${size}`,
       dlPng: (w, h) => `${w}×${h} PNG 저장`,
       resultGif: "완성된 픽셀 GIF",
       resultPhoto: "완성된 픽셀 아트",
-      unsupported: "이 브라우저에서 열 수 없는 동영상이에요. MP4(H.264)로 바꿔서 올리거나 다른 브라우저로 열어 보세요.",
-      noDuration: "이 동영상의 길이를 알 수 없어요. 다른 파일로 해 보세요.",
+      unsupported: "이 브라우저에서 열 수 없는 동영상입니다. MP4(H.264)로 바꿔서 올리거나 다른 브라우저로 열어 보세요.",
+      noDuration: "이 동영상의 길이를 알 수 없습니다. 다른 파일로 해 보세요.",
       sec: "초",
       center: "가운데",
       posH: "자르는 위치 (좌우)",
       posV: "자르는 위치 (위아래)",
       live: (w, h) => `미리보기 ${w}×${h}`,
       swatch: (i) => `${i}번 색 바꾸기`,
-      paletteHint: "색을 누르면 바꿀 수 있어요",
+      paletteHint: "색을 누르면 바꿀 수 있습니다",
       paletteReset: "원래 색으로",
       picking: "색 고르는 중...",
       make: "만들기",
@@ -74,7 +75,7 @@ const T = IS_EN
       dl: (w, h) => `${w}×${h} GIF 저장`,
       dlBig: (w, h) => `크게 저장 (${w}×${h})`,
       preparing: "큰 파일 준비 중...",
-      failed: "GIF를 만들지 못했어요. 길이를 줄여서 다시 만들어 보세요.",
+      failed: "GIF를 만들지 못했습니다. 길이를 줄여서 다시 만들어 보세요.",
       alt: (w, h) => `${w}×${h} 픽셀 아트 GIF`,
     };
 
@@ -1067,6 +1068,7 @@ ready(() => {
     if (file) openFile(file);
     input.value = "";
   });
+  bindSampleButtons((file) => openFile(file), upload);
   document.addEventListener("dragover", (e) => e.preventDefault());
   document.addEventListener("drop", (e) => e.preventDefault());
 

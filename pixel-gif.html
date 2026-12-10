@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "픽셀아트·도트 변환 - 사진·동영상을 16×16·32×32·64×64 도트로"
-description: "사진을 도트 그림으로, 동영상을 움직이는 픽셀아트 GIF로 무료 변환해요. 16×16·32×32·64×64 크기에 색을 8~32개로 묶어 칸마다 또렷하게 칠해요. JPG·PNG·HEIC 사진도 되고, 서버 업로드 없이 브라우저에서 바로 만들어 Divoom 같은 픽셀 디스플레이에 넣을 수 있어요."
+description: "사진을 도트 그림으로, 동영상을 움직이는 픽셀아트 GIF로 무료 변환합니다. 16×16·32×32·64×64 크기에 색을 8~32개로 묶어 칸마다 또렷하게 칠합니다. JPG·PNG·HEIC 사진도 되고, 서버 업로드 없이 브라우저에서 바로 만들어 Divoom 같은 픽셀 디스플레이에 넣을 수 있습니다."
 permalink: /pixel-gif/
 ref: pixel-gif
 ---
@@ -30,14 +30,14 @@ ref: pixel-gif
             <img id="pxImage" class="px-video" alt="" hidden>
             <div class="px-crop" id="pxCrop" aria-hidden="true"></div>
           </div>
-          <figcaption>원본 · 밝은 네모가 GIF에 들어가요</figcaption>
+          <figcaption>원본 · 밝은 네모가 GIF에 들어갑니다</figcaption>
         </figure>
         <figure class="px-preview">
           <div class="px-led" id="pxLiveWrap">
             <canvas id="pxLive" class="px-canvas" width="16" height="16" aria-label="픽셀 미리보기"></canvas>
           </div>
           <div class="px-palette" id="pxPalette" role="group" aria-label="팔레트"></div>
-          <p class="px-palette-hint"><span>색을 누르면 바꿀 수 있어요</span><button type="button" class="px-palette-reset" id="pxPaletteReset" hidden>원래 색으로</button></p>
+          <p class="px-palette-hint"><span>색을 누르면 바꿀 수 있습니다</span><button type="button" class="px-palette-reset" id="pxPaletteReset" hidden>원래 색으로</button></p>
           <figcaption id="pxLiveCap">미리보기 16×16</figcaption>
         </figure>
       </div>
@@ -87,7 +87,7 @@ ref: pixel-gif
             <button type="button" class="trim-mode-btn" data-colors="32" aria-pressed="false">32색</button>
           </div>
         </div>
-        <label class="px-check"><input type="checkbox" id="pxVivid" checked> <span>색 또렷하게<small>작은 화면에서 잘 보이게 채도와 대비를 조금 올려요</small></span></label>
+        <label class="px-check"><input type="checkbox" id="pxVivid" checked> <span>색 또렷하게<small>작은 화면에서 잘 보이게 채도와 대비를 조금 올립니다</small></span></label>
         <button type="button" class="convert-btn px-make" id="pxMakeBtn">만들기</button>
       </div>
     </section>
@@ -106,20 +106,52 @@ ref: pixel-gif
 
   {% include ad-unit.html slot="home" %}
 
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>예시: 같은 영상을 16·32·64칸으로 만들어 보기</h2>
+    <p><a href="{{ '/' | relative_url }}#examples">첫 화면 예시</a>와 같은 말차 아이스크림 영상(1576×1040, 4.3초)을 넣고, 처음 설정(꽉 채우기, 가운데, 0초부터 3초, 초당 12장, 16색, 색 또렷하게)은 그대로 둔 채 크기만 바꿨습니다. 2019년형 맥북 프로(인텔 i9) 크롬에서 하나 만드는 데 4초쯤 걸렸습니다.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>크기</th><th>장면 수</th><th>GIF 저장</th><th>크게 저장</th></tr></thead>
+        <tbody>
+          <tr><td>16×16</td><td>36장</td><td>5KB</td><td>256×256 · 140KB</td></tr>
+          <tr><td>32×32</td><td>36장</td><td>15KB</td><td>256×256 · 192KB</td></tr>
+          <tr><td>64×64</td><td>36장</td><td>46KB</td><td>512×512 · 628KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ex-media">
+      <figure>
+        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 픽셀 GIF. 얼굴은 알아볼 수 없고 초록 아이스크림만 보입니다">
+        <figcaption>16×16 · 5KB</figcaption>
+      </figure>
+      <figure>
+        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 픽셀 GIF. 얼굴 윤곽과 콘이 보입니다">
+        <figcaption>32×32 · 15KB</figcaption>
+      </figure>
+      <figure>
+        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 픽셀 GIF. 눈과 입, 손가락까지 보입니다">
+        <figcaption>64×64 · 46KB</figcaption>
+      </figure>
+    </div>
+    <p>16×16은 얼굴이 살구색 덩어리가 되고 초록 아이스크림만 겨우 보입니다. 32×32에서 얼굴 윤곽과 콘 모양이 나오고, 64×64가 돼서야 눈과 입, 손가락이 구분됩니다. 사람이 나오는 장면은 64×64로 만들고, 16×16에는 색이 분명한 물건 하나를 크게 담는 것이 좋습니다.</p>
+    <p>세 크기 모두 3초 × 초당 12장 = 36장이 그대로 나왔습니다. 손과 입이 계속 움직여서 앞 장면과 똑같아 합쳐진 장면이 없었기 때문입니다. 용량은 칸 수를 따라 커지지만 64×64도 46KB라서, 기기에 넣을 때 용량 걱정은 거의 없습니다.</p>
+    <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}">▶ 이 영상으로 해 보기</button>
+  </section>
+
   <section class="zif-how-to">
     <h2>사용 방법</h2>
     <ol class="how-to-steps">
       <li>
         <strong>동영상이나 사진 올리기</strong>
-        <p>위 상자에 동영상이나 사진(JPG·PNG·HEIC)을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 처리돼요.</p>
+        <p>위 상자에 동영상이나 사진(JPG·PNG·HEIC)을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 처리됩니다.</p>
       </li>
       <li>
         <strong>크기와 장면 고르기</strong>
-        <p>기기 화면에 맞춰 16×16, 32×32, 64×64 중에서 고르세요. 원본 위를 끌면 GIF에 들어갈 네모가 따라오고, 시작 지점과 길이를 정하면 오른쪽 미리보기에 실제 결과가 바로 반복 재생돼요. 색 수를 줄일수록 더 단순하고 굵은 픽셀 아트가 돼요.</p>
+        <p>기기 화면에 맞춰 16×16, 32×32, 64×64 중에서 고르세요. 원본 위를 끌면 GIF에 들어갈 네모가 따라오고, 시작 지점과 길이를 정하면 오른쪽 미리보기에 실제 결과가 바로 반복 재생됩니다. 색 수를 줄일수록 더 단순하고 굵은 픽셀 아트가 됩니다.</p>
       </li>
       <li>
         <strong>만들고 저장하기</strong>
-        <p>만들기를 누르고 저장하면 끝이에요. 원래 크기 파일과, 칸을 그대로 키운 큰 파일을 따로 받을 수 있어요.</p>
+        <p>만들기를 누르고 저장하면 끝입니다. 원래 크기 파일과, 칸을 그대로 키운 큰 파일을 따로 받을 수 있습니다.</p>
       </li>
     </ol>
   </section>
@@ -127,21 +159,21 @@ ref: pixel-gif
   <section class="zif-how-to">
     <h2>알아 두면 좋은 점</h2>
     <ul>
-      <li>사진을 올리면 움직임 없이 픽셀 아트 그림 한 장(PNG)으로 만들어요. 아이폰 HEIC 사진도 그대로 올리면 돼요.</li>
-      <li>전체 보이기는 여백 없이 영상 비율 그대로 만들어요. 세로 영상을 64로 고르면 36×64처럼 긴 쪽이 64칸이 돼요. 정사각형 화면에 꼭 맞춰야 하면 꽉 채우기를 쓰세요.</li>
-      <li>16×16은 모두 256칸뿐이라 얼굴이나 글자는 거의 알아볼 수 없어요. 크고 단순한 모양, 배경과 색이 확실히 다른 장면이 잘 보여요. 미리보기를 보면서 네모 위치를 옮겨 보세요.</li>
-      <li>픽셀 애니메이션은 보통 초당 12장으로 만들어요(영화 24장의 절반). 8장은 매끄럽게 보이는 최소, 4장은 일부러 뚝뚝 끊기는 레트로 느낌이고, 24장은 물보라처럼 빠른 효과가 아니면 굳이 필요 없어요. 기기에 넣을 거라면 12장, 2~4초로 시작해 보세요.</li>
-      <li>바로 앞 장면과 칸 하나 다르지 않은 장면은 한 장으로 합쳐 그만큼 오래 보여 줘요. 움직임이 멈춘 순간이 길게 붙잡히고, 장수와 용량도 줄어요.</li>
-      <li>그냥 줄이기만 하면 흐린 모자이크가 돼요. 여기서는 픽셀 아트를 그릴 때의 규칙을 따라요.
+      <li>사진을 올리면 움직임 없이 픽셀 아트 그림 한 장(PNG)으로 만듭니다. 아이폰 HEIC 사진도 그대로 올리면 됩니다.</li>
+      <li>전체 보이기는 여백 없이 영상 비율 그대로 만듭니다. 세로 영상을 64로 고르면 36×64처럼 긴 쪽이 64칸이 됩니다. 정사각형 화면에 꼭 맞춰야 하면 꽉 채우기를 쓰세요.</li>
+      <li>16×16은 모두 256칸뿐이라 얼굴이나 글자는 거의 알아볼 수 없습니다. 크고 단순한 모양, 배경과 색이 확실히 다른 장면이 잘 보입니다. 미리보기를 보면서 네모 위치를 옮겨 보세요.</li>
+      <li>픽셀 애니메이션은 보통 초당 12장으로 만듭니다(영화 24장의 절반). 8장은 매끄럽게 보이는 최소, 4장은 일부러 뚝뚝 끊기는 레트로 느낌이고, 24장은 물보라처럼 빠른 효과가 아니면 굳이 필요 없습니다. 기기에 넣을 거라면 12장, 2~4초로 시작해 보세요.</li>
+      <li>바로 앞 장면과 칸 하나 다르지 않은 장면은 한 장으로 합쳐 그만큼 오래 보여 줍니다. 움직임이 멈춘 순간이 길게 붙잡히고, 장수와 용량도 줄어듭니다.</li>
+      <li>그냥 줄이기만 하면 흐린 모자이크가 됩니다. 여기서는 픽셀 아트를 그릴 때의 규칙을 따릅니다.
         <ul>
-          <li>고른 구간 전체에서 색을 8·16·32개로 묶어, 모든 장면이 같은 팔레트를 써요.</li>
-          <li>칸마다 평균색이 아니라 그 칸을 가장 많이 차지한 색 하나로 칠해서, 경계가 한 칸에서 딱 바뀌어요.</li>
-          <li>밝은 색은 따뜻한 쪽, 어두운 색은 차가운 쪽으로 살짝 옮기고, 가장 어두운 색은 검정 대신 짙은 남색을 써요.</li>
-          <li>혼자 튀는 칸은 주변 색으로 정리하고, 크게 바뀌지 않은 칸은 앞 장면 색을 그대로 둬서 깜빡임을 줄여요.</li>
+          <li>고른 구간 전체에서 색을 8·16·32개로 묶어, 모든 장면이 같은 팔레트를 씁니다.</li>
+          <li>칸마다 평균색이 아니라 그 칸을 가장 많이 차지한 색 하나로 칠해서, 경계가 한 칸에서 딱 바뀝니다.</li>
+          <li>밝은 색은 따뜻한 쪽, 어두운 색은 차가운 쪽으로 살짝 옮기고, 가장 어두운 색은 검정 대신 짙은 남색을 씁니다.</li>
+          <li>혼자 튀는 칸은 주변 색으로 정리하고, 크게 바뀌지 않은 칸은 앞 장면 색을 그대로 둬서 깜빡임을 줄입니다.</li>
         </ul>
       </li>
-      <li>Divoom 같은 픽셀 디스플레이 기기는 전용 앱에서 GIF를 불러와 띄울 수 있어요. 기기 화면과 같은 크기로 만들어 두면 어떤 칸이 어떤 색이 될지 미리 보고 고를 수 있어요. 앱에 따라 넣을 수 있는 장수나 용량이 정해져 있을 수 있으니, 안 들어가면 길이를 줄이거나 초당 장수를 8로 낮춰 보세요.</li>
-      <li>사진을 도트 그림으로 바꾸는 요령과 잘 나오는 사진 고르는 법은 <a href="{{ '/blog/photo-to-pixel-art/' | relative_url }}">사진 도트 변환 글</a>에 정리해 두었어요.</li>
+      <li>Divoom 같은 픽셀 디스플레이 기기는 전용 앱에서 GIF를 불러와 띄울 수 있습니다. 기기 화면과 같은 크기로 만들어 두면 어떤 칸이 어떤 색이 될지 미리 보고 고를 수 있습니다. 앱에 따라 넣을 수 있는 장수나 용량이 정해져 있을 수 있으니, 안 들어가면 길이를 줄이거나 초당 장수를 8로 낮춰 보세요.</li>
+      <li>사진을 도트 그림으로 바꾸는 요령과 잘 나오는 사진 고르는 법은 <a href="{{ '/blog/photo-to-pixel-art/' | relative_url }}">사진 도트 변환 글</a>에 정리해 두었습니다.</li>
       <li>보통 크기의 GIF가 필요하면 <a href="{{ '/' | relative_url }}">동영상 GIF 변환기</a>를 쓰세요.</li>
     </ul>
   </section>

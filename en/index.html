@@ -81,6 +81,62 @@ ref: home
 
       {% include ad-unit.html slot="home" %}
 
+      <section class="zif-how-to zif-examples" id="examples">
+        <h2>Example: one 4.3-second clip at every quality level</h2>
+        <p>I shot a short clip of a matcha soft-serve cone on an iPhone (1576×1040, 30 fps, 4.3 seconds, 2.3 MB MP4), dropped it into this converter, and moved the quality slider from level 1 to level 5. All times were measured in Chrome on a 2019 MacBook Pro (Intel i9). The shop worker's face in the background is blurred.</p>
+        <div class="table-scroll">
+          <table class="level-table">
+            <thead>
+              <tr><th>Level</th><th>GIF size</th><th>Frames per second</th><th>Frames</th><th>File size</th><th>Time to make</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 Low-spec</td><td>320×212</td><td>5</td><td>22</td><td>912 KB</td><td>7.5 s</td></tr>
+              <tr><td>2</td><td>400×264</td><td>10</td><td>43</td><td>2.6 MB</td><td>16.7 s</td></tr>
+              <tr><td>3 Balanced (default)</td><td>540×356</td><td>10</td><td>43</td><td>5.0 MB</td><td>23.7 s</td></tr>
+              <tr><td>4</td><td>720×476</td><td>20</td><td>87</td><td>16.3 MB</td><td>61.3 s</td></tr>
+              <tr><td>5 High-spec</td><td>900×594</td><td>25</td><td>108</td><td>33.9 MB</td><td>110.7 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The file size doesn't grow a little per level, it multiplies. Going from level 3 to level 5 gives each frame 2.8 times the pixels and the GIF 2.5 times the frames, and the file became 6.8 times bigger (5.0 MB → 33.9 MB). A good rule of thumb: GIF size follows <strong>width × height × number of frames</strong>.</p>
+
+        <div class="ex-media">
+          <figure>
+            <img src="{{ '/assets/examples/matcha-l1.gif' | relative_url }}" width="320" height="212" loading="lazy" alt="Matcha ice cream GIF made at level 1">
+            <figcaption>Level 1 GIF · 320×212 · 912 KB</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/matcha-l3.gif' | relative_url }}" aria-label="Play the level 3 GIF (5.0 MB)">
+              <img src="{{ '/assets/examples/matcha-l3-poster.jpg' | relative_url }}" width="540" height="356" loading="lazy" alt="Matcha ice cream GIF made at level 3">
+              <span class="ex-play" aria-hidden="true">▶ Play GIF · 5.0 MB</span>
+            </button>
+            <figcaption>Level 3 GIF · 540×356 · 5.0 MB (tap to play)</figcaption>
+          </figure>
+        </div>
+
+        <div class="ex-case">
+          <h3>The same moment, zoomed in</h3>
+          <p>I cropped the cone from the frame at 1.6 seconds and scaled each crop to the same size. At level 1 the lettering on the cone is a smudge, from level 3 you can make out the letters, and at level 5 even the fuzz of the sweater survives. For a GIF people will see small in a chat, level 3 is plenty. Levels 4 and 5 only pay off when the GIF will be shown large.</p>
+          <div class="ex-media">
+            <figure>
+              <img src="{{ '/assets/examples/matcha-zoom-l1.jpg' | relative_url }}" width="360" height="391" loading="lazy" alt="The cone zoomed in from the level 1 GIF">
+              <figcaption>Level 1 (320 px), zoomed</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ '/assets/examples/matcha-zoom-l3.jpg' | relative_url }}" width="360" height="387" loading="lazy" alt="The cone zoomed in from the level 3 GIF">
+              <figcaption>Level 3 (540 px), zoomed</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ '/assets/examples/matcha-zoom-l5.jpg' | relative_url }}" width="360" height="389" loading="lazy" alt="The cone zoomed in from the level 5 GIF">
+              <figcaption>Level 5 (900 px), zoomed</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p>You can try it with the same clip. The button loads this video into the converter above. Only the sample video comes from this site; the GIF is made inside your browser, just like with your own files.</p>
+        <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}" data-level="3">▶ Try it with this video</button>
+      </section>
+
       <section class="zif-how-to">
         <h2>How to convert a video to GIF</h2>
         <ol class="how-to-steps">
@@ -90,7 +146,7 @@ ref: home
           </li>
           <li>
             <strong>Check the GIF</strong>
-            <p>The GIF is made right away with settings picked for this video's length and resolution. Short clips take just a few seconds.</p>
+            <p>The GIF is made right away with settings picked for this video's length and resolution. How long it takes depends on the clip and your device. The 4.3-second clip in the example above took about 24 seconds on a 2019 MacBook Pro.</p>
           </li>
           <li>
             <strong>Adjust the quality (optional)</strong>

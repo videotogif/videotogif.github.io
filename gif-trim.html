@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "GIF 자르기·속도 조절 - 원하는 구간만 남기고 빠르기도 바꾸는 무료 도구"
-description: "GIF에서 필요한 구간만 남기거나 중간 구간을 잘라 내고, 재생 속도도 0.5~3배로 바꿔서 저장하세요. 서버 업로드 없이 브라우저에서 바로 처리하고, 장면 그림과 크기는 그대로 유지돼요."
+description: "GIF에서 필요한 구간만 남기거나 중간 구간을 잘라 내고, 재생 속도도 0.5~3배로 바꿔서 저장하세요. 서버 업로드 없이 브라우저에서 바로 처리하고, 장면 그림과 크기는 그대로 유지됩니다."
 permalink: /gif-trim/
 ref: gif-trim
 ---
@@ -96,24 +96,94 @@ ref: gif-trim
 
   {% include ad-unit.html slot="home" %}
 
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>예시: 직접 만든 GIF 자르고 속도 바꿔 보기</h2>
+    <p>이 사이트 변환기로 만든 GIF 세 개를 이 도구에 넣고 잘라 보고, 속도를 바꿔 봤습니다. 숫자는 결과 GIF 파일에서 직접 잰 값이며, 2019년형 맥북 프로(인텔 i9) 크롬을 썼습니다.</p>
+
+    <div class="ex-case">
+      <h3>1. 앞부분 0.6초 잘라 내기 (구간 남기기)</h3>
+      <p><a href="{{ '/mp4-to-gif/' | relative_url }}#examples">MP4 변환 예시</a>에서 만든 후지산 GIF(540×304, 43장, 4.3초, 2.6MB)는 처음 0.6초 동안 카메라가 창문 쪽으로 돌면서 화면이 하얗게 뜹니다. '구간 남기기'에서 왼쪽 손잡이를 7번째 장면으로 옮기고 체크를 눌렀습니다. 새 GIF가 만들어지는 데 6.8초 걸렸습니다.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th></th><th>장면 수</th><th>길이</th><th>용량</th></tr></thead>
+          <tbody>
+            <tr><td>원본</td><td>43장</td><td>4.3초</td><td>2.6MB</td></tr>
+            <tr><td>앞 6장 자른 뒤</td><td>37장</td><td>3.7초</td><td>1.8MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>장면은 14%만 줄었는데 용량은 32% 줄었습니다. 잘라 낸 장면이 카메라가 돌면서 화면 전체가 바뀌는 부분이었기 때문입니다. GIF는 앞 장면과 같은 부분을 다시 저장하지 않아도 되므로, 화면이 통째로 바뀌는 장면일수록 용량을 많이 차지합니다. 흔들리는 시작이나 끝을 자르는 것이 용량을 줄이는 데 생각보다 효과가 큽니다.</p>
+      <div class="ex-media">
+        <figure>
+          <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/fuji-l3.gif' | relative_url }}" aria-label="원본 GIF 재생 (2.6MB)">
+            <img src="{{ '/assets/examples/fuji-l3-first.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="원본 GIF의 첫 장면. 화면이 하얗게 떠 있습니다">
+            <span class="ex-play" aria-hidden="true">▶ 원본 보기 · 2.6MB</span>
+          </button>
+          <figcaption>원본: 첫 장면부터 하얗게 뜹니다</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/fuji-trim.gif' | relative_url }}" aria-label="자른 GIF 재생 (1.8MB)">
+            <img src="{{ '/assets/examples/fuji-trim-poster.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="앞부분을 자른 GIF의 첫 장면. 후지산이 바로 보입니다">
+            <span class="ex-play" aria-hidden="true">▶ 자른 GIF 보기 · 1.8MB</span>
+          </button>
+          <figcaption>자른 뒤: 후지산부터 시작합니다</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/fuji-l3.gif' | relative_url }}">▶ 이 GIF로 해 보기</button>
+    </div>
+
+    <div class="ex-case">
+      <h3>2. 2배 빠르게 바꾸기</h3>
+      <p><a href="{{ '/' | relative_url }}#examples">첫 화면 예시</a>의 1단계 말차 GIF(320×212, 22장, 장면마다 0.2초, 4.4초)에서 2X를 눌렀습니다. 장면 22장은 그대로 두고 장면마다 보여 주는 시간만 0.1초로 줄여서 2.2초가 됐습니다. 그림은 그대로라서 용량도 912KB에서 882KB로 거의 같습니다.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/matcha-l1.gif' | relative_url }}" width="320" height="212" loading="lazy" alt="원래 속도의 말차 아이스크림 GIF">
+          <figcaption>원래 속도 · 4.4초</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/matcha-l1-x2.gif' | relative_url }}" width="320" height="212" loading="lazy" alt="2배 빠르게 바꾼 말차 아이스크림 GIF">
+          <figcaption>2X · 2.2초</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/matcha-l1.gif' | relative_url }}">▶ 이 GIF로 해 보기</button>
+    </div>
+
+    <div class="ex-case">
+      <h3>3. 이미 빠른 GIF를 3배로 바꿔 보기</h3>
+      <p>같은 영상을 4단계로 만든 GIF(720×476, 87장, 장면마다 0.05초, 16.3MB)는 결과가 달랐습니다.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th>속도</th><th>장면마다</th><th>장면 수</th><th>길이</th><th>용량</th></tr></thead>
+          <tbody>
+            <tr><td>1X (원본)</td><td>0.05초</td><td>87장</td><td>4.3초</td><td>16.3MB</td></tr>
+            <tr><td>2X</td><td>0.02~0.03초</td><td>87장</td><td>2.2초</td><td>14.8MB</td></tr>
+            <tr><td>3X</td><td>0.02~0.03초</td><td>58장 (29장 건너뜀)</td><td>1.45초</td><td>10.7MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>3배면 장면마다 0.017초씩 보여 줘야 하는데, GIF는 한 장면을 0.02초보다 짧게 보여 줄 수 없습니다. 브라우저는 그보다 짧은 장면을 오히려 0.1초로 늘려서 보여 주기 때문에, 그대로 저장하면 GIF가 빨라지기는커녕 느려집니다. 그래서 이 도구는 세 장 중 한 장을 건너뛰고 남은 장면을 0.02초와 0.03초로 번갈아 보여 줘서 3배 속도를 맞춥니다. 건너뛴 장수는 속도 버튼 아래에 알려 줍니다. 2X는 장면마다 0.025초라서 건너뛴 장면이 없었습니다.</p>
+      <p class="ex-note">GIF는 시간을 0.01초 단위로만 적을 수 있어서 0.025초를 0.02초와 0.03초로 번갈아 적습니다.</p>
+    </div>
+  </section>
+
   <section class="zif-how-to">
     <h2>사용 방법</h2>
     <ol class="how-to-steps">
       <li>
         <strong>GIF 올리기</strong>
-        <p>위 상자에 GIF 파일을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 처리돼요.</p>
+        <p>위 상자에 GIF 파일을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 처리됩니다.</p>
       </li>
       <li>
         <strong>방식과 구간 고르기</strong>
-        <p>타임라인 양 끝의 손잡이를 끌어서 구간을 정하세요. "구간 남기기"에서는 고른 구간 위의 체크를 누르면 그 구간만 남고, "중간 자르기"에서는 휴지통을 누르면 그 구간이 지워지고 앞뒤가 이어져요. 여러 번 반복할 수 있고, 되돌리기로 한 단계씩 취소할 수 있어요. 위 미리보기에서 결과가 바로 재생되고, 아래 막대로 멈추거나 원하는 장면으로 옮겨 볼 수 있어요.</p>
+        <p>타임라인 양 끝의 손잡이를 끌어서 구간을 정하세요. "구간 남기기"에서는 고른 구간 위의 체크를 누르면 그 구간만 남고, "중간 자르기"에서는 휴지통을 누르면 그 구간이 지워지고 앞뒤가 이어집니다. 여러 번 반복할 수 있고, 되돌리기로 한 단계씩 취소할 수 있습니다. 위 미리보기에서 결과가 바로 재생되고, 아래 막대로 멈추거나 원하는 장면으로 옮겨 볼 수 있습니다.</p>
       </li>
       <li>
         <strong>속도 바꾸기 (필요할 때만)</strong>
-        <p>재생 속도에서 0.5X~3X를 누르면 미리보기와 저장할 GIF에 바로 적용돼요. 자르지 않고 속도만 바꿔도 되고, 1X를 누르면 원래 속도로 돌아와요.</p>
+        <p>재생 속도에서 0.5X~3X를 누르면 미리보기와 저장할 GIF에 바로 적용됩니다. 자르지 않고 속도만 바꿔도 되고, 1X를 누르면 원래 속도로 돌아옵니다.</p>
       </li>
       <li>
         <strong>자르고 저장하기</strong>
-        <p>체크나 휴지통, 속도를 누를 때마다 새 GIF가 바로 만들어져요. GIF 다운로드로 저장하면 돼요.</p>
+        <p>체크나 휴지통, 속도를 누를 때마다 새 GIF가 바로 만들어집니다. GIF 다운로드로 저장하면 됩니다.</p>
       </li>
     </ol>
   </section>
@@ -121,12 +191,12 @@ ref: gif-trim
   <section class="zif-how-to">
     <h2>알아 두면 좋은 점</h2>
     <ul>
-      <li>재생 속도를 1X로 두면 원본 GIF의 장면별 재생 시간을 그대로 유지해서, 자른 뒤에도 속도가 바뀌지 않아요.</li>
-      <li>속도를 바꿔도 장면 그림과 크기는 그대로이고, 장면마다 보여 주는 시간만 바뀌어요. 느리게 하면 장면 수는 같고 길이만 늘어나요.</li>
-      <li>GIF는 한 장면을 0.02초보다 짧게 보여 줄 수 없어요. 그래서 이미 빠른 GIF를 2~3배로 만들면 장면 일부를 건너뛰어 속도를 맞춰요. 몇 장을 건너뛰었는지는 속도 버튼 아래에 알려 드려요.</li>
-      <li>자른 구간을 다시 인코딩해서 저장하기 때문에 용량이 원본과 딱 비례하지는 않아요.</li>
-      <li>GIF의 장면을 읽는 데 브라우저 기능(ImageDecoder)을 써요. 최신 크롬이나 엣지에서 가장 잘 동작합니다.</li>
-      <li>아직 GIF가 없다면 <a href="{{ '/' | relative_url }}">동영상 GIF 변환기</a>에서 먼저 만들고 와서 잘라 보세요. 길이를 줄이는 게 용량을 줄이는 가장 확실한 방법이에요.</li>
+      <li>재생 속도를 1X로 두면 원본 GIF의 장면별 재생 시간을 그대로 유지해서, 자른 뒤에도 속도가 바뀌지 않습니다.</li>
+      <li>속도를 바꿔도 장면 그림과 크기는 그대로이고, 장면마다 보여 주는 시간만 바뀝니다. 느리게 하면 장면 수는 같고 길이만 늘어납니다.</li>
+      <li>GIF는 한 장면을 0.02초보다 짧게 보여 줄 수 없습니다. 그래서 이미 빠른 GIF를 2~3배로 만들면 장면 일부를 건너뛰어 속도를 맞춥니다. 몇 장을 건너뛰었는지는 속도 버튼 아래에 알려 드립니다.</li>
+      <li>자른 구간을 다시 인코딩해서 저장하기 때문에 용량이 원본과 딱 비례하지는 않습니다.</li>
+      <li>GIF의 장면을 읽는 데 브라우저 기능(ImageDecoder)을 씁니다. 최신 크롬이나 엣지에서 가장 잘 동작합니다.</li>
+      <li>아직 GIF가 없다면 <a href="{{ '/' | relative_url }}">동영상 GIF 변환기</a>에서 먼저 만들고 와서 잘라 보세요. 길이를 줄이는 게 용량을 줄이는 가장 확실한 방법입니다.</li>
     </ul>
   </section>
 </div>

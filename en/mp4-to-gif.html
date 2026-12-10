@@ -53,6 +53,57 @@ permalink: /en/mp4-to-gif/
 
       {% include ad-unit.html slot="home" %}
 
+      <section class="zif-how-to zif-examples" id="examples">
+        <h2>Example: a 4.2-second 1080p 60 fps MP4</h2>
+        <p>I filmed Mount Fuji through the window of the place I stayed. The original was a color-graded ProRes MOV (4K, 60 fps, 5.7 seconds, 1.25 GB), and Chrome couldn't open it. So I converted it to a 1920×1080, 60 fps H.264 MP4 (2.3 MB) and cut the first 1.5 seconds, which showed a TV screen. These are the results of that MP4 at quality levels 1, 3 and 5, measured in Chrome on a 2019 MacBook Pro (Intel i9).</p>
+        <div class="table-scroll">
+          <table class="level-table">
+            <thead>
+              <tr><th>Level</th><th>GIF size</th><th>Frames per second</th><th>Frames</th><th>File size</th><th>Time to make</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 Low-spec</td><td>320×180</td><td>5</td><td>22</td><td>385 KB</td><td>5.9 s</td></tr>
+              <tr><td>3 Balanced (default)</td><td>540×304</td><td>10</td><td>43</td><td>2.6 MB</td><td>17.3 s</td></tr>
+              <tr><td>5 High-spec</td><td>900×506</td><td>25</td><td>106</td><td>18.0 MB</td><td>79.0 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Even though the video was shot at 60 frames per second, the GIF tops out at 25 on High-spec. The other frames are skipped, so a 60 fps video doesn't make a smoother GIF.</p>
+        <p>File size depends a lot on what's in the video. At the same level 3, the matcha ice cream clip from the <a href="{{ '/en/' | relative_url }}#examples">home page example</a> came out at 5.0 MB and this landscape at 2.6 MB. Even per pixel, the matcha clip was 1.6 times heavier. Most of the landscape stays still, so little changes from one frame to the next.</p>
+
+        <div class="ex-media">
+          <figure>
+            <button type="button" class="ex-poster" data-gif="{{ '/assets/examples/fuji-l3.gif' | relative_url }}" aria-label="Play the level 3 GIF (2.6 MB)">
+              <img src="{{ '/assets/examples/fuji-l3-poster.jpg' | relative_url }}" width="540" height="304" loading="lazy" alt="Level 3 GIF of Mount Fuji seen through a window">
+              <span class="ex-play" aria-hidden="true">▶ Play GIF · 2.6 MB</span>
+            </button>
+            <figcaption>Level 3 GIF · 540×304 · 2.6 MB (tap to play)</figcaption>
+          </figure>
+        </div>
+
+        <div class="ex-case">
+          <h3>Zooming in on the summit</h3>
+          <p>I cropped the summit from the frame at 2 seconds and scaled each crop to the same size. At level 1 the mountain's outline turns into stairs, at level 3 the ridge is smooth, and at level 5 you can see the snowy gullies and even the power lines in front.</p>
+          <div class="ex-media">
+            <figure>
+              <img src="{{ '/assets/examples/fuji-zoom-l1.jpg' | relative_url }}" width="360" height="180" loading="lazy" alt="Mount Fuji's summit zoomed in from the level 1 GIF">
+              <figcaption>Level 1 (320 px), zoomed</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ '/assets/examples/fuji-zoom-l3.jpg' | relative_url }}" width="360" height="180" loading="lazy" alt="Mount Fuji's summit zoomed in from the level 3 GIF">
+              <figcaption>Level 3 (540 px), zoomed</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ '/assets/examples/fuji-zoom-l5.jpg' | relative_url }}" width="360" height="180" loading="lazy" alt="Mount Fuji's summit zoomed in from the level 5 GIF">
+              <figcaption>Level 5 (900 px), zoomed</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p>You can try it with the same MP4. The button loads it into the converter above. Only the sample comes from this site; the GIF is made inside your browser.</p>
+        <button type="button" class="ex-try" data-sample="{{ '/assets/samples/fuji.mp4' | relative_url }}" data-level="3">▶ Try it with this MP4</button>
+      </section>
+
       <section class="zif-how-to">
         <h2>How to make a high-quality GIF from MP4</h2>
         <ol class="how-to-steps">
@@ -93,7 +144,7 @@ permalink: /en/mp4-to-gif/
         </div>
         <p>High-spec keeps the full 900 pixels at 25 frames per second only for clips <strong>under about 5 seconds</strong>. At 10 seconds it drops to 20 frames per second, and at 20 seconds to 10. At 40 seconds the width shrinks too. So trimming the MP4 first makes the biggest difference to quality.</p>
         <p>Source resolution matters less than you'd think. I also ran 10-second 4K (3840×2160) and 720p (1280×720) MP4s, and they came out exactly the same as 1080p. GIFs are at most 900 pixels on the long side, so anything larger gets scaled to the same size. A vertical 1080×1920 MP4 becomes 506×900 at 25 frames per second on High-spec at 5 seconds.</p>
-        <p>High quality is heavy. Five seconds on High-spec is 125 frames. Estimating from the clip I used in my <a href="{% post_url 2026-11-11-en-reduce-gif-size %}">file size tests</a>, that comes close to 40MB. If you know where the GIF is going, pick the level that fits that site's limit.</p>
+        <p>High quality is heavy. Five seconds on High-spec is 125 frames. The 4.2-second landscape in the example above came to 106 frames and 18.0 MB on High-spec, and the busier 4.3-second matcha clip came to 33.9 MB. If you know where the GIF is going, pick the level that fits that site's limit. Ways to shrink a GIF are in <a href="{% post_url 2026-11-11-en-reduce-gif-size %}">How to reduce GIF file size</a>.</p>
       </section>
 
       <section class="zif-how-to">
@@ -105,6 +156,7 @@ permalink: /en/mp4-to-gif/
         <p><strong>Convert on the phone that shot it.</strong> The phone that recorded the video can play it, so opening this page in the phone's browser and adding the video there usually works.</p>
         <p><strong>On a Mac, try Safari.</strong> Videos that won't open in Chrome often open in Safari.</p>
         <p><strong>Convert it to H.264 MP4.</strong> A free program like HandBrake can turn it into an H.264 MP4, which opens in almost every browser.</p>
+        <p><strong>ProRes MOV files are the same story.</strong> When I opened the original of the example above (a 4K ProRes MOV) in Chrome 157, it failed with an unsupported format error. The same video as an H.264 MP4 opened right away. If you can choose a format when exporting an edited video, pick H.264.</p>
         <p>iPhone MOV files work the same way. Tips for converting on a phone are in <a href="{% post_url 2026-11-16-en-phone-video-to-gif %}">How to make a GIF on iPhone or Android</a>.</p>
       </section>
 

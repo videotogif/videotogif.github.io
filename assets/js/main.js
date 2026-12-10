@@ -1,6 +1,7 @@
 // Video to GIF Converter - Main JavaScript
 import encode from "../wasm/gifski-wasm/dist/encode.js";
 import { rabbitStart, rabbitStop, rabbitDuck, rabbitResume } from "./rabbit.js";
+import { bindSampleButtons } from "./try-sample.js";
 
 // -----------------------------
 // i18n (번역 리소스)
@@ -31,15 +32,15 @@ const translations = {
     backToAuto: "자동으로 돌아가기",
     applyingText: "넣는 중…",
     estimate: (e) => `총 ${e.frames}장 · 재생 ${e.play}초 · 작업 메모리 약 ${e.mb}MB`,
-    heavy: "메모리를 많이 써서 기기에 따라 느리거나 멈출 수 있어요. 크기나 초당 장수를 낮추거나 영상을 짧게 잘라 보세요.",
-    tooHeavy: "브라우저가 버티기 어려운 크기예요. 크기나 초당 장수를 낮추거나 재생 속도를 올려 주세요.",
-    noDuration: "영상 길이를 읽을 수 없어요. MP4로 바꿔서 다시 올려 주세요.",
-    dlgTitle: "이 브라우저에서는 열 수 없는 영상이에요",
+    heavy: "메모리를 많이 써서 기기에 따라 느리거나 멈출 수 있습니다. 크기나 초당 장수를 낮추거나 영상을 짧게 잘라 보세요.",
+    tooHeavy: "브라우저가 버티기 어려운 크기입니다. 크기나 초당 장수를 낮추거나 재생 속도를 올려 주세요.",
+    noDuration: "영상 길이를 읽을 수 없습니다. MP4로 바꿔서 다시 올려 주세요.",
+    dlgTitle: "이 브라우저에서는 열 수 없는 영상입니다",
     dlgMac: "사파리로 이 페이지를 열고 다시 올려 주세요.",
     dlgWindows: "MP4(H.264)로 바꾼 뒤 다시 올려 주세요.",
     dlgOther: "MP4(H.264)로 바꾼 뒤 다시 올려 주세요.",
     dlgCopy: "주소 복사",
-    dlgCopied: "복사했어요",
+    dlgCopied: "복사했습니다",
     dlgClose: "닫기",
   },
   en: {
@@ -401,6 +402,16 @@ ready(() => {
     const file = e.target.files?.[0];
     if (file) handleVideoFile(file);
   });
+
+  // 예시 영상으로 해 보기 (data-level 이 있으면 그 화질 단계로 만든다)
+  bindSampleButtons(async (file, btn) => {
+    const level = Number(btn.dataset.level);
+    if (qualityLevelInput && level >= 1 && level <= 5) {
+      qualityLevelInput.value = String(level);
+      markActiveTick(level);
+    }
+    await handleVideoFile(file);
+  }, uploadSection);
 
   // 화질 눈금 (1 저사양 ~ 5 고사양)
   if (qualityLevelInput) {

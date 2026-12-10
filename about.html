@@ -25,15 +25,15 @@ permalink: /about/
   </header>
 
   <section class="content-section">
-    <h2>이 사이트 왜 만듬?</h2>
+    <h2>이 사이트를 만든 이유</h2>
     <p>
       gif 변환 사이트는 이미 많은데 굳이 굳이 이 사이트를 만든 이유가 <strong><em>있습니다</em></strong>.<br>
-      보안을 사랑하는 한국인으로써, Video to GIF는 정말 안전한 사이트에요. 파일을 서버에 올리지 않고, 지금 쓰고 계신 브라우저 안에서 변환합니다.
-      당연히 무료고요. 회원가입이나 설치도 필요 없어요.
+      보안을 사랑하는 한국인으로서, Video to GIF는 정말 안전한 사이트입니다. 파일을 서버에 올리지 않고, 지금 쓰고 계신 브라우저 안에서 변환합니다.
+      당연히 무료입니다. 회원가입이나 설치도 필요 없습니다.
     </p>
     <p>
       쓰던 변환 사이트들이 파일을 외국 서버에 올려야 했고
-      색감도 아쉬워서 직접 만들게 됐어요. 자세한 이야기는 <a href="{% post_url 2025-10-22-why-i-made-videotogif %}">이 글</a>에 적어 두었습니다.
+      색감도 아쉬워서 직접 만들게 됐습니다. 자세한 이야기는 <a href="{% post_url 2025-10-22-why-i-made-videotogif %}">이 글</a>에 적어 두었습니다.
     </p>
   </section>
 
@@ -43,10 +43,10 @@ permalink: /about/
     <div class="features-list">
       <div class="feature-item">
         <div class="feature-icon-large">🔒</div>
-        <h3>파일이 내 컴퓨터를 떠나지 않아요</h3>
+        <h3>파일이 내 컴퓨터를 떠나지 않습니다</h3>
         <p>
           변환은 브라우저 안에서 끝납니다. 정말 업로드가 안 되는지 개발자 도구로 직접 확인하는 방법도
-          <a href="{% post_url 2025-12-08-webassembly-gif-conversion %}">따로 정리해 뒀어요</a>.
+          <a href="{% post_url 2025-12-08-webassembly-gif-conversion %}">따로 정리해 뒀습니다</a>.
         </p>
       </div>
 
@@ -55,7 +55,7 @@ permalink: /about/
         <h3>색감</h3>
         <p>
           FFmpeg, 네이버 블로그 앱과 같은 영상으로 직접 비교해 보고 gifski 인코더를 골랐습니다.
-          비교 과정은 <a href="{% post_url 2025-10-25-5 %}">gifski 글</a>에 있어요.
+          비교 과정은 <a href="{% post_url 2025-10-25-5 %}">gifski 글</a>에 있습니다.
         </p>
       </div>
 
@@ -63,7 +63,7 @@ permalink: /about/
         <div class="feature-icon-large">🎛️</div>
         <h3>설정은 알아서</h3>
         <p>
-          영상 길이와 해상도에 맞춰 설정을 자동으로 정하고, 눈금 하나로 저사양~고사양만 고르면 돼요.
+          영상 길이와 해상도에 맞춰 설정을 자동으로 정하고, 눈금 하나로 저사양~고사양만 고르면 됩니다.
           그 뒤에서 어떤 값이 바뀌는지는 <a href="{% post_url 2025-10-30-gif-settings-guide %}">설정 정리 글</a>에 있습니다.
         </p>
       </div>
@@ -96,9 +96,9 @@ permalink: /about/
     <h2>어떻게 동작하나요</h2>
     <ul class="tech-list">
       <li><strong>HTML5 Video + Canvas</strong> - 고른 파일을 브라우저 안에서만 통하는 임시 주소로 열고, 프레임 간격마다 그 시점의 장면을 캔버스에 원하는 크기로 그려서 떠 둡니다.</li>
-      <li><strong>gifski-wasm</strong> - Rust로 만든 GIF 인코더 gifski를 WebAssembly로 컴파일한 버전이에요. 장면마다 팔레트를 따로 잡아서 256색 한계 안에서도 색을 잘 살립니다.</li>
-      <li><strong>WebAssembly</strong> - 브라우저에서 기계어에 가까운 속도로 코드를 돌리는 기술이에요. 덕분에 서버 없이도 인코딩을 할 수 있습니다.</li>
-      <li><strong>Jekyll + GitHub Pages</strong> - 사이트는 정적 페이지로 만들어 GitHub Pages에 올려 두었어요. 변환을 서버에서 하지 않으니 따로 서버가 필요 없습니다.</li>
+      <li><strong>gifski-wasm</strong> - Rust로 만든 GIF 인코더 gifski를 WebAssembly로 컴파일한 버전입니다. 장면마다 팔레트를 따로 잡아서 256색 한계 안에서도 색을 잘 살립니다.</li>
+      <li><strong>WebAssembly</strong> - 브라우저에서 기계어에 가까운 속도로 코드를 돌리는 기술입니다. 덕분에 서버 없이도 인코딩을 할 수 있습니다.</li>
+      <li><strong>Jekyll + GitHub Pages</strong> - 사이트는 정적 페이지로 만들어 GitHub Pages에 올려 두었습니다. 변환을 서버에서 하지 않으니 따로 서버가 필요 없습니다.</li>
     </ul>
     <p>
       순서대로 자세히 적은 글: <a href="{% post_url 2025-12-08-webassembly-gif-conversion %}">업로드 없이 브라우저에서 GIF가 만들어지는 과정</a>

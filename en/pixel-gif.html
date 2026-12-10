@@ -108,6 +108,38 @@ permalink: /en/pixel-gif/
 
   {% include ad-unit.html slot="home" %}
 
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>Example: one clip at 16, 32 and 64 pixels</h2>
+    <p>I used the same matcha ice cream clip as the <a href="{{ '/en/' | relative_url }}#examples">home page example</a> (1576×1040, 4.3 seconds), kept the starting settings (Fill (crop), Center, 0 to 3 seconds, 12 frames per second, 16 colors, Vivid colors on) and changed only the size. Each one took about 4 seconds in Chrome on a 2019 MacBook Pro (Intel i9).</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Size</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
+        <tbody>
+          <tr><td>16×16</td><td>36</td><td>5 KB</td><td>256×256 · 140 KB</td></tr>
+          <tr><td>32×32</td><td>36</td><td>15 KB</td><td>256×256 · 192 KB</td></tr>
+          <tr><td>64×64</td><td>36</td><td>46 KB</td><td>512×512 · 628 KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ex-media">
+      <figure>
+        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 pixel GIF. The face is unrecognizable; only the green ice cream shows">
+        <figcaption>16×16 · 5 KB</figcaption>
+      </figure>
+      <figure>
+        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 pixel GIF. The outline of the face and the cone show">
+        <figcaption>32×32 · 15 KB</figcaption>
+      </figure>
+      <figure>
+        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF. Eyes, mouth and fingers are visible">
+        <figcaption>64×64 · 46 KB</figcaption>
+      </figure>
+    </div>
+    <p>At 16×16 the face turns into a skin-colored blob and only the green ice cream stands out. At 32×32 you get the outline of the face and the shape of the cone, and only at 64×64 can you tell the eyes, mouth and fingers apart. For scenes with people, go with 64×64. For 16×16, fill the frame with one object in a clear color.</p>
+    <p>All three sizes came out with 3 seconds × 12 frames per second = 36 frames. The hand and mouth keep moving, so no frame was identical to the one before it and none were merged. File size grows with the grid, but even 64×64 is 46 KB, so size is rarely a problem for a display device.</p>
+    <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}">▶ Try it with this video</button>
+  </section>
+
   <section class="zif-how-to">
     <h2>How to use</h2>
     <ol class="how-to-steps">

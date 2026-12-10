@@ -54,6 +54,44 @@ permalink: /en/video-to-image/
 
   {% include ad-unit.html slot="home" %}
 
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>Example: catching the moment of the first bite</h2>
+    <p>I opened the same matcha ice cream clip as the <a href="{{ '/en/' | relative_url }}#examples">home page example</a> (1576×1040, 30 fps, 4.3 seconds), paused near 1.6 seconds with the seek bar, then used the 1-frame buttons to pick the exact frame. At 30 frames per second, each press moves 1/30 of a second (about 0.033 seconds). I captured the same frame once as PNG and once as JPG; each took about 0.6 seconds to save.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Format</th><th>Size</th><th>File size</th><th>File name</th></tr></thead>
+        <tbody>
+          <tr><td>PNG · lossless</td><td>1576×1040</td><td>2.3 MB</td><td>matcha_00-01-62.png</td></tr>
+          <tr><td>JPG · smaller</td><td>1576×1040</td><td>276 KB</td><td>matcha_00-01-62.jpg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The JPG is one eighth the size of the PNG, and side by side at full size I couldn't tell them apart. The file name includes the video name and the capture time (1.62 seconds), so you can tell your captures apart even after saving many.</p>
+    <div class="ex-media">
+      <figure>
+        <img src="{{ '/assets/examples/matcha-capture.jpg' | relative_url }}" width="1576" height="1040" loading="lazy" alt="JPG capture of the moment of biting into the matcha ice cream">
+        <figcaption>Frame captured as JPG · 1576×1040 · 276 KB</figcaption>
+      </figure>
+    </div>
+
+    <div class="ex-case">
+      <h3>Compared with taking a frame out of a GIF</h3>
+      <p>I put the same 1.6-second frame from the <a href="{{ '/en/' | relative_url }}#examples">level 5 GIF</a> (900×594) next to the capture and scaled the cone area of each to the same size. The capture comes straight from the video at its full size (1576 px), so the texture of the ice cream and the letters on the cone are crisper. A GIF is at most 900 pixels wide and has up to 256 colors per frame, so when you need a still photo, capture it instead of pulling it from a GIF.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/matcha-zoom-l5.jpg' | relative_url }}" width="360" height="389" loading="lazy" alt="Cone area of a frame taken from the level 5 GIF, zoomed in">
+          <figcaption>Frame from the level 5 GIF (900 px), zoomed</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/matcha-zoom-capture.jpg' | relative_url }}" width="360" height="388" loading="lazy" alt="Cone area of the PNG capture, zoomed in">
+          <figcaption>Captured PNG (1576 px), zoomed</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}">▶ Try it with this video</button>
+  </section>
+
   <section class="zif-how-to">
     <h2>How to save a frame from a video</h2>
     <ol class="how-to-steps">

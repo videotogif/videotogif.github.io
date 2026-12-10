@@ -8,6 +8,7 @@
 //   누르면 미리보기와 저장할 GIF에 바로 적용
 import encode from "/assets/wasm/gifski-wasm/dist/encode.js";
 import { rabbitStart, rabbitStop, rabbitDuck, rabbitResume } from "./rabbit.js";
+import { bindSampleButtons } from "./try-sample.js";
 
 // 페이지 언어(<html lang>)에 맞춰 문구 선택
 const IS_EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
@@ -32,7 +33,7 @@ const T = IS_EN
       pause: "일시정지",
       keep: "이 구간만 남기기",
       cut: "이 구간 자르기",
-      skipped: (n) => `GIF는 한 장면을 0.02초보다 짧게 보여 줄 수 없어서, 이 속도를 맞추려고 장면 ${n}장을 건너뛰었어요.`,
+      skipped: (n) => `GIF는 한 장면을 0.02초보다 짧게 보여 줄 수 없어서, 이 속도를 맞추려고 장면 ${n}장을 건너뛰었습니다.`,
     };
 
 // GIF는 장면 시간을 0.01초 단위로 저장하고, 0.02초보다 짧으면 브라우저가 오히려 0.1초로 느리게 튼다
@@ -113,6 +114,7 @@ ready(() => {
     const file = e.target.files?.[0];
     if (file && file.type === "image/gif") handleGifFile(file);
   });
+  bindSampleButtons((file) => handleGifFile(file), gifUploadSection);
 
   function setProgressMessage(text) {
     if (trimOutput) {

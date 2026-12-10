@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "동영상 캡처 - 영상에서 원하는 장면을 원본 화질 사진(PNG·JPG)으로 저장"
-description: "동영상에서 원하는 장면을 골라 영상 원래 해상도 그대로 PNG·JPG 사진으로 저장하세요. 1장씩 앞뒤로 옮겨 정확한 장면을 고를 수 있고, 서버 업로드 없이 브라우저에서 바로 캡처해요."
+description: "동영상에서 원하는 장면을 골라 영상 원래 해상도 그대로 PNG·JPG 사진으로 저장하세요. 1장씩 앞뒤로 옮겨 정확한 장면을 고를 수 있고, 서버 업로드 없이 브라우저에서 바로 캡처합니다."
 permalink: /video-to-image/
 ref: video-to-image
 ---
@@ -52,20 +52,58 @@ ref: video-to-image
 
   {% include ad-unit.html slot="home" %}
 
+  <section class="zif-how-to zif-examples" id="examples">
+    <h2>예시: 아이스크림을 베어 무는 순간 캡처해 보기</h2>
+    <p><a href="{{ '/' | relative_url }}#examples">첫 화면 예시</a>와 같은 말차 아이스크림 영상(1576×1040, 초당 30장, 4.3초)을 열고, 재생 막대로 1.6초 근처에 멈춘 뒤 '1장' 버튼으로 앞뒤를 오가며 장면을 골랐습니다. 초당 30장 영상이라서 1장 버튼을 누를 때마다 1/30초(약 0.033초)씩 움직입니다. 같은 장면을 PNG와 JPG로 한 번씩 캡처했고, 저장까지 각각 0.6초쯤 걸렸습니다.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>저장 형식</th><th>크기</th><th>용량</th><th>파일 이름</th></tr></thead>
+        <tbody>
+          <tr><td>PNG · 손실 없음</td><td>1576×1040</td><td>2.3MB</td><td>matcha_00-01-62.png</td></tr>
+          <tr><td>JPG · 작은 용량</td><td>1576×1040</td><td>276KB</td><td>matcha_00-01-62.jpg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>JPG가 PNG의 8분의 1 용량인데, 둘을 나란히 놓고 봐도 차이를 찾기 어려웠습니다. 파일 이름에는 영상 이름과 캡처한 시각(1.62초)이 붙어서, 여러 장을 캡처해도 어느 장면인지 헷갈리지 않습니다.</p>
+    <div class="ex-media">
+      <figure>
+        <img src="{{ '/assets/examples/matcha-capture.jpg' | relative_url }}" width="1576" height="1040" loading="lazy" alt="말차 아이스크림을 베어 무는 순간을 캡처한 JPG">
+        <figcaption>JPG로 캡처한 장면 · 1576×1040 · 276KB</figcaption>
+      </figure>
+    </div>
+
+    <div class="ex-case">
+      <h3>GIF에서 꺼낸 장면과 비교해 보기</h3>
+      <p>같은 1.6초 장면을 <a href="{{ '/' | relative_url }}#examples">5단계 GIF</a>(900×594)에서 꺼낸 것과 나란히 놓고, 콘 부분만 같은 크기로 키웠습니다. 캡처는 영상 원래 크기(1576px)에서 바로 꺼내서 아이스크림 표면의 결과 콘의 글자가 더 또렷합니다. GIF는 가로 최대 900픽셀이고 색도 장면마다 256개까지라서, 사진 한 장이 필요하면 GIF보다 캡처가 낫습니다.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/matcha-zoom-l5.jpg' | relative_url }}" width="360" height="389" loading="lazy" alt="5단계 GIF에서 꺼낸 장면의 콘 부분 확대">
+          <figcaption>5단계 GIF에서 꺼낸 장면 (900px) 확대</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/matcha-zoom-capture.jpg' | relative_url }}" width="360" height="388" loading="lazy" alt="캡처한 PNG의 콘 부분 확대">
+          <figcaption>캡처한 PNG (1576px) 확대</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <button type="button" class="ex-try" data-sample="{{ '/assets/samples/matcha.mp4' | relative_url }}">▶ 이 영상으로 해 보기</button>
+  </section>
+
   <section class="zif-how-to">
     <h2>사용 방법</h2>
     <ol class="how-to-steps">
       <li>
         <strong>동영상 올리기</strong>
-        <p>위 상자에 동영상을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 열려요.</p>
+        <p>위 상자에 동영상을 끌어다 놓거나 눌러서 고르세요. 파일은 서버로 올라가지 않고 브라우저 안에서만 열립니다.</p>
       </li>
       <li>
         <strong>장면 고르기</strong>
-        <p>재생 막대를 끌거나, 재생하다가 원하는 곳에서 멈추세요. −1초·+1초로 크게 옮기고, ◀ 1장·1장 ▶으로 한 장면씩 옮기면 정확한 순간을 맞출 수 있어요.</p>
+        <p>재생 막대를 끌거나, 재생하다가 원하는 곳에서 멈추세요. −1초·+1초로 크게 옮기고, ◀ 1장·1장 ▶으로 한 장면씩 옮기면 정확한 순간을 맞출 수 있습니다.</p>
       </li>
       <li>
         <strong>캡처하고 저장하기</strong>
-        <p>저장 형식을 고르고 '이 장면 캡처'를 누르면 아래에 사진이 생겨요. 여러 장면을 연달아 캡처할 수 있고, 사진마다 저장 버튼으로 받으면 돼요.</p>
+        <p>저장 형식을 고르고 '이 장면 캡처'를 누르면 아래에 사진이 생깁니다. 여러 장면을 연달아 캡처할 수 있고, 사진마다 저장 버튼으로 받으면 됩니다.</p>
       </li>
     </ol>
   </section>
@@ -73,10 +111,10 @@ ref: video-to-image
   <section class="zif-how-to">
     <h2>알아 두면 좋은 점</h2>
     <ul>
-      <li>화면 캡처(스크린샷)와 달리 재생 버튼이나 막대가 들어가지 않고, 화면 크기와 상관없이 영상의 원래 해상도(예: 1920×1080)로 저장돼요.</li>
-      <li>PNG는 영상에서 꺼낸 장면을 손실 없이 그대로 담아서 용량이 커요. JPG는 용량이 훨씬 작고 보기에는 차이가 거의 없어요. 다시 편집할 거라면 PNG, 메신저나 블로그에 올릴 거라면 JPG가 편해요.</li>
-      <li>영상 자체가 이미 압축된 파일이라, PNG로 저장해도 영상보다 선명해지지는 않아요. 움직임이 빠른 장면은 흔들려 보일 수 있으니 1장씩 옮겨 가며 가장 또렷한 장면을 고르세요.</li>
-      <li>1장 버튼은 영상을 열 때 장면 간격(초당 24·30·60장 등)을 재서 정확히 한 장면씩 움직여요. 휴대폰 영상처럼 장면 간격이 고르지 않은 영상에서는 가끔 한 장씩 어긋날 수 있어요.</li>
+      <li>화면 캡처(스크린샷)와 달리 재생 버튼이나 막대가 들어가지 않고, 화면 크기와 상관없이 영상의 원래 해상도(예: 1920×1080)로 저장됩니다.</li>
+      <li>PNG는 영상에서 꺼낸 장면을 손실 없이 그대로 담아서 용량이 큽니다. JPG는 용량이 훨씬 작고 보기에는 차이가 거의 없습니다. 다시 편집할 거라면 PNG, 메신저나 블로그에 올릴 거라면 JPG가 편합니다.</li>
+      <li>영상 자체가 이미 압축된 파일이라, PNG로 저장해도 영상보다 선명해지지는 않습니다. 움직임이 빠른 장면은 흔들려 보일 수 있으니 1장씩 옮겨 가며 가장 또렷한 장면을 고르세요.</li>
+      <li>1장 버튼은 영상을 열 때 장면 간격(초당 24·30·60장 등)을 재서 정확히 한 장면씩 움직입니다. 휴대폰 영상처럼 장면 간격이 고르지 않은 영상에서는 가끔 한 장씩 어긋날 수 있습니다.</li>
       <li>크롬에서 열리지 않는 영상(아이폰 MOV 등)은 맥에서는 사파리로 열어 보거나, MP4로 바꿔서 올려 주세요.</li>
       <li>짧은 장면을 움직이는 그림으로 남기고 싶다면 <a href="{{ '/' | relative_url }}">동영상 GIF 변환기</a>를 쓰세요.</li>
     </ul>

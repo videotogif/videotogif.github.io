@@ -4,6 +4,8 @@
 // - 캡처한 장면은 아래에 새것부터 쌓이고, 장면마다 저장·지우기
 // - 1장 이동 간격은 처음엔 초당 30장으로 보고, 재생하면 실제 장면 간격을 재서 고침
 
+import { bindSampleButtons } from "./try-sample.js";
+
 const IS_EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
 const T = IS_EN
   ? {
@@ -24,10 +26,10 @@ const T = IS_EN
   : {
       opening: "동영상을 여는 중...",
       another: "다른 동영상 고르기",
-      unsupported: "이 브라우저에서 열 수 없는 동영상이에요. MP4(H.264)로 바꿔서 다시 올려 주세요.",
-      unsupportedMac: "이 브라우저에서 열 수 없는 동영상이에요. 사파리로 이 페이지를 열고 다시 올려 주세요.",
-      noDuration: "이 동영상의 길이를 알 수 없어요. 다른 파일로 해 보세요.",
-      captureFail: "이 장면을 캡처하지 못했어요. 영상을 잠깐 재생했다가 다시 눌러 보세요.",
+      unsupported: "이 브라우저에서 열 수 없는 동영상입니다. MP4(H.264)로 바꿔서 다시 올려 주세요.",
+      unsupportedMac: "이 브라우저에서 열 수 없는 동영상입니다. 사파리로 이 페이지를 열고 다시 올려 주세요.",
+      noDuration: "이 동영상의 길이를 알 수 없습니다. 다른 파일로 해 보세요.",
+      captureFail: "이 장면을 캡처하지 못했습니다. 영상을 잠깐 재생했다가 다시 눌러 보세요.",
       capturing: "캡처하는 중...",
       capture: "📸 이 장면 캡처",
       results: (n) => `캡처한 장면 (${n})`,
@@ -126,6 +128,7 @@ ready(() => {
     if (file) openVideo(file);
     input.value = ""; // 같은 파일을 다시 골라도 열리게
   });
+  bindSampleButtons((file) => openVideo(file), upload);
 
   function unsupportedText() {
     const ua = navigator.userAgent || "";
