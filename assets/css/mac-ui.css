@@ -1719,6 +1719,166 @@
 
 }
 
+/* 첫 화면 '자주 묻는 질문' 아래 바탕화면(.desk-inline, index.html·en/index.html) */
+.desk-inline {
+  margin-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .desk-inline:not(.desk-pinned) .desk-window {
+    max-width: 720px;
+  }
+}
+
+/* 두 줄 목록(이름 + 설명): 쓰임새, 같이 읽으면 좋은 글 */
+.finder-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.finder-rows li {
+  padding: 9px 16px 10px;
+}
+
+.finder-rows li:nth-child(even) {
+  background: var(--mac-list-stripe);
+}
+
+.win-body .finder-rows h3 {
+  margin: 0 0 2px;
+  font-family: var(--mac-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--page-text);
+}
+
+.win-body .finder-rows p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--page-text-secondary);
+}
+
+/* 글 목록: 줄 전체가 링크, 올리면 예전 파인더의 파란 선택 띠 */
+.finder-docs li {
+  padding: 0;
+}
+
+.finder-docs a {
+  display: block;
+  padding: 8px 16px 9px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.finder-docs a:hover,
+.finder-docs a:focus-visible {
+  background: linear-gradient(#6ea4ec, #3b78d8);
+  outline: none;
+}
+
+.win-body .finder-docs a:is(:hover, :focus-visible) :is(h3, p) {
+  color: #ffffff;
+}
+
+/* 아이콘 보기: 같이 쓰면 좋은 도구 */
+.win-body:has(> .finder-icons) {
+  padding: 16px 14px 18px;
+}
+
+.finder-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.finder-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 6px 8px;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.finder-icon-img {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  font-size: 42px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.22));
+}
+
+.win-body .finder-icon h3 {
+  margin: 6px 0 3px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-family: var(--mac-font);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--page-text);
+}
+
+.win-body .finder-icon p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--page-text-secondary);
+}
+
+/* 고른 아이콘: 그림 뒤 옅은 회색 상자 + 이름에 파란 띠 */
+.finder-icon:is(:hover, :focus-visible) .finder-icon-img {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .finder-icon:is(:hover, :focus-visible) .finder-icon-img {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.win-body .finder-icon:is(:hover, :focus-visible) h3 {
+  background: #3b78d8;
+  color: #ffffff;
+}
+
+.finder-icon:focus-visible {
+  outline: none;
+}
+
+/* 만든 이유: 창 안에서는 글 카드의 테두리·둥근 모서리를 빼고 창 몸통에 맞춤 */
+.win-story .win-body {
+  padding: 0;
+}
+
+.win-story .story-card {
+  border: 0;
+  border-radius: 0 0 7px 7px;
+  background: none;
+}
+
+.win-story .story-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.win-story .story-card:hover h3 {
+  text-decoration: underline;
+}
+
+.win-body .story-card p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
 /* 창이 열리는 움직임 (자바스크립트가 .js-desk를 붙였을 때만, 움직임 줄이기 설정이면 없음) */
 .js-desk .desk-window {
   opacity: 0;
@@ -1750,9 +1910,13 @@
   width: var(--desk-vw, 100vw);
   max-width: none;
   height: var(--desk-height, 400vh);
-  margin-top: calc(-1 * var(--page-top, 72px));
   margin-left: calc(50% - var(--desk-vw, 100vw) / 2);
   padding: 0;
+}
+
+/* 소개 페이지는 맨 위가 바탕화면이라 위쪽 여백을 없앰 (첫 화면은 '자주 묻는 질문' 아래에 이어서 놓임) */
+.desk.desk-pinned:not(.desk-inline) {
+  margin-top: calc(-1 * var(--page-top, 72px));
 }
 
 .desk-pinned .desk-stage {

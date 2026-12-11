@@ -12,7 +12,7 @@
 {%- else -%}
   {%- assign base = "" -%}{%- assign blog_url = "/blog/" -%}
 {%- endif -%}
-<div class="desk" id="desk" data-lang="{{ include.lang }}">
+<div class="desk" id="desk" data-lang="{{ include.lang }}" data-finale="zoom">
   <div class="desk-stage">
     <nav class="desk-icons" aria-label="{% if include.lang == 'en' %}Tools{% else %}도구 바로 가기{% endif %}">
       {%- if include.lang == "en" %}

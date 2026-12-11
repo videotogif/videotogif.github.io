@@ -293,148 +293,132 @@ ref: home
           <a href="{{ '/faq/' | relative_url }}" class="faq-link">더 많은 질문 보기 →</a>
         </div>
       </section>
-
-      <!-- 활용 사례 섹션 -->
-      <section class="zif-use-cases">
-        <h2>이럴 때 쓰면 좋습니다</h2>
-        <div class="use-cases-grid">
-          <div class="use-case-card">
-            <h3>📝 블로그, 문서</h3>
-            <p>글로 설명하기 애매한 클릭 과정이나 화면 변화를 짧게 보여 줄 때입니다. 티스토리, 네이버 블로그, 노션에 이미지처럼 올라갑니다.</p>
-          </div>
-          <div class="use-case-card">
-            <h3>🐛 버그 리포트</h3>
-            <p>재현 과정을 녹화해서 GitHub 이슈나 Jira에 붙이면, 받는 사람이 영상 파일을 따로 열 필요가 없습니다.</p>
-          </div>
-          <div class="use-case-card">
-            <h3>💬 메신저, 커뮤니티</h3>
-            <p>웃긴 장면을 움짤로 만들 때입니다. 짧게 자르고 가로를 400px대로 줄이면 가볍게 보낼 수 있습니다.</p>
-          </div>
-          <div class="use-case-card">
-            <h3>🎓 발표 자료</h3>
-            <p>파워포인트나 구글 슬라이드에 GIF를 넣으면 동영상 파일 없이도 움직이는 장면을 보여 줄 수 있습니다.</p>
-          </div>
-          <div class="use-case-card">
-            <h3>🎨 포트폴리오</h3>
-            <p>앱 화면 흐름이나 인터랙션을 정지 화면 대신 움직이는 그대로 보여 줄 때 좋습니다.</p>
-          </div>
-          <div class="use-case-card">
-            <h3>📧 이메일</h3>
-            <p>메일 본문에서 동영상은 거의 재생되지 않지만 GIF는 대부분 돌아갑니다. 어떤 걸 고를지는 <a href="{% post_url 2025-11-26-gif-vs-video %}">GIF와 동영상 비교 글</a>을 참고하세요.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="zif-how-to">
-        <h2>화질 눈금은 이렇게 정해집니다</h2>
-        <p>
-          예전에는 프레임 간격, 가로 크기, 품질, FPS를 직접 넣어야 했는데, 헷갈리기 쉬워서 영상에 맞춰 자동으로 정하도록 바꿨습니다.
-          단계마다 기준은 아래와 같고, 원본보다 크게 키우지는 않습니다.
-        </p>
-        <div class="table-scroll">
-          <table class="level-table">
-            <thead>
-              <tr><th>단계</th><th>긴 쪽 최대</th><th>초당 장수</th><th>품질</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>저사양</td><td>320px</td><td>5장</td><td>70</td></tr>
-              <tr><td>조금 가볍게</td><td>400px</td><td>10장</td><td>80</td></tr>
-              <tr><td>균형</td><td>540px</td><td>10장</td><td>90</td></tr>
-              <tr><td>조금 선명하게</td><td>720px</td><td>20장</td><td>90</td></tr>
-              <tr><td>고사양</td><td>900px</td><td>25장</td><td>100</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          어느 단계든 장면을 뽑는 간격과 재생 속도를 맞춰서 항상 원본과 같은 속도로 재생됩니다.
-          영상이 길면 브라우저 메모리가 버티도록 초당 장수를 먼저 낮추고, 그다음 가로 크기를 줄입니다. 휴대폰처럼 메모리가 적은 기기는 한 단계 낮게 시작합니다.
-        </p>
-        <p>
-          용량은 장면 수와 크기가 거의 다 정합니다. 같은 4.5초 영상으로 실험해 보니 장면 수가 절반이 되면 용량도 거의 절반이 됐습니다.
-        </p>
-        <p><a href="{% post_url 2025-10-30-gif-settings-guide %}">같은 영상으로 만든 GIF 8개 비교 보기 →</a></p>
-      </section>
-
-      <section class="zif-use-cases">
-        <h2>같이 쓰면 좋은 도구와 글</h2>
-        <div class="use-cases-grid">
-          <a class="use-case-card related-card" href="{{ '/mp4-to-gif/' | relative_url }}">
-            <h3>🎬 MP4 GIF 변환 고화질</h3>
-            <p>MP4 길이별로 어떤 크기의 GIF가 되는지와 고화질을 지키는 요령입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{{ '/pixel-gif/' | relative_url }}">
-            <h3>👾 픽셀아트·도트 변환</h3>
-            <p>사진이나 동영상을 16×16~64×64 도트 그림과 픽셀 GIF로 바꿉니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{{ '/gif-compress/' | relative_url }}">
-            <h3>🗜️ GIF 용량 줄이기</h3>
-            <p>디스코드 20MB, X 15MB, 슬랙 이모지 128KB처럼 올릴 곳의 용량에 맞춰 GIF를 줄입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{{ '/gif-trim/' | relative_url }}">
-            <h3>✂️ GIF 자르기·속도 조절</h3>
-            <p>만든 GIF에서 필요한 구간만 남기거나 중간을 잘라 내고, 빠르기도 바꿉니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{{ '/video-to-image/' | relative_url }}">
-            <h3>🎞️ 동영상 장면 캡처</h3>
-            <p>영상에서 고른 장면을 원래 해상도 그대로 PNG·JPG 사진으로 저장합니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-16-phone-video-to-gif %}">
-            <h3>📱 휴대폰으로 움짤 만들기</h3>
-            <p>아이폰·갤럭시에서 앱 없이 동영상을 GIF로 바꾸고 저장하는 법입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-11-reduce-gif-size %}">
-            <h3>📉 GIF 용량 줄이는 법</h3>
-            <p>같은 영상으로 14번 만들어 보고, 용량이 많이 줄어드는 순서대로 정리했습니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-11-screen-recording-to-gif %}">
-            <h3>🖥️ 화면 녹화를 GIF로</h3>
-            <p>맥·윈도우 기본 기능으로 녹화하고, 글자가 선명한 GIF로 만드는 법입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-11-discord-gif-size-limit %}">
-            <h3>💬 디스코드 GIF 용량 제한</h3>
-            <p>무료 계정 20MB 제한에 맞춰 GIF를 만드는 법입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-26-twitter-gif-size-limit %}">
-            <h3>🐦 X(트위터) GIF 용량 제한</h3>
-            <p>15MB와 350장 기준에 맞춰 GIF를 만드는 법입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-26-slack-gif-emoji %}">
-            <h3>😀 슬랙 GIF 이모지 만들기</h3>
-            <p>128KB·50프레임에 맞춰 움직이는 이모지를 만드는 법입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-11-11-github-gif %}">
-            <h3>🐙 깃허브에 GIF 넣기</h3>
-            <p>이슈와 README에 GIF를 붙이고 10MB 제한에 맞추는 요령입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-12-07-how-long-can-a-gif-be %}">
-            <h3>⏱️ GIF는 몇 초까지 될까</h3>
-            <p>디스코드·X·깃허브·이모지에 가로 크기별로 몇 초까지 들어가는지 정리했습니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-12-07-gif-in-outlook-email %}">
-            <h3>📧 아웃룩 메일에 GIF 넣기</h3>
-            <p>GIF를 본문에 넣는 법과 첫 장만 보이고 안 움직일 때 켤 설정입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2026-12-07-gif-in-google-slides-powerpoint %}">
-            <h3>📊 구글 슬라이드·PPT에 GIF 넣기</h3>
-            <p>넣는 곳과 발표할 때 GIF가 안 움직이는 이유를 정리했습니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2025-11-26-gif-vs-video %}">
-            <h3>🎞️ GIF로 할까, 동영상으로 둘까</h3>
-            <p>용량, 자동 재생, 어디서 열리는지를 기준으로 고르는 법입니다.</p>
-          </a>
-          <a class="use-case-card related-card" href="{% post_url 2025-12-08-webassembly-gif-conversion %}">
-            <h3>🔒 업로드 없이 변환되는 원리</h3>
-            <p>영상이 브라우저 밖으로 나가지 않는 걸 직접 확인하는 방법도 적었습니다.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="zif-how-to why-made">
-        <h2>세상 많은 변환기를 두고도<br>이 사이트를 만든 이유</h2>
-        {% include story-card.html ref="why-i-made" lang="ko-KR" %}
-      </section>
   </div>
 </div>
+
+{%- comment -%}
+  '자주 묻는 질문' 아래: 소개 페이지처럼 바탕화면에 창이 하나씩 열림 (assets/js/desk-reveal.js, mac-ui.css 6번 구역)
+  넓고 높은 화면에서는 화면이 멈춘 채 스크롤하면 창이 하나씩 열리고, 마지막 창을 본 뒤에는 그대로 아래로 내려감.
+  좁은 화면·자바스크립트 없음·동작 줄이기 설정이면 창이 차례로 놓임. 글과 링크는 모두 그대로 HTML에 있음.
+  창 자리: 각 창 style의 --x·--y(%)와 --w(px)
+{%- endcomment %}
+<div class="desk desk-inline" id="desk" data-start="2" data-lang="ko">
+  <div class="desk-stage">
+    <section class="desk-window win-uses" id="use-cases" style="--x: 3%; --y: 5%; --w: 560px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title">이럴 때 쓰면 좋습니다</h2>
+      </div>
+      <div class="win-body win-list">
+        <ul class="finder-rows">
+          <li><h3>📝 블로그, 문서</h3><p>글로 설명하기 애매한 클릭 과정이나 화면 변화를 짧게 보여 줄 때입니다. 티스토리, 네이버 블로그, 노션에 이미지처럼 올라갑니다.</p></li>
+          <li><h3>🐛 버그 리포트</h3><p>재현 과정을 녹화해서 GitHub 이슈나 Jira에 붙이면, 받는 사람이 영상 파일을 따로 열 필요가 없습니다.</p></li>
+          <li><h3>💬 메신저, 커뮤니티</h3><p>웃긴 장면을 움짤로 만들 때입니다. 짧게 자르고 가로를 400px대로 줄이면 가볍게 보낼 수 있습니다.</p></li>
+          <li><h3>🎓 발표 자료</h3><p>파워포인트나 구글 슬라이드에 GIF를 넣으면 동영상 파일 없이도 움직이는 장면을 보여 줄 수 있습니다.</p></li>
+          <li><h3>🎨 포트폴리오</h3><p>앱 화면 흐름이나 인터랙션을 정지 화면 대신 움직이는 그대로 보여 줄 때 좋습니다.</p></li>
+          <li><h3>📧 이메일</h3><p>메일 본문에서 동영상은 거의 재생되지 않지만 GIF는 대부분 돌아갑니다. 어떤 걸 고를지는 <a href="{% post_url 2025-11-26-gif-vs-video %}">GIF와 동영상 비교 글</a>을 참고하세요.</p></li>
+        </ul>
+      </div>
+      <div class="win-status">6개 항목</div>
+    </section>
+
+    <section class="desk-window win-levels" id="levels" style="--x: 54%; --y: 14%; --w: 560px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title">화질 눈금은 이렇게 정해집니다</h2>
+      </div>
+      <div class="win-body win-prose">
+        <p>
+        예전에는 프레임 간격, 가로 크기, 품질, FPS를 직접 넣어야 했는데, 헷갈리기 쉬워서 영상에 맞춰 자동으로 정하도록 바꿨습니다.
+        단계마다 기준은 아래와 같고, 원본보다 크게 키우지는 않습니다.
+        </p>
+        <div class="finder-table-wrap">
+        <table class="finder-table">
+        <thead>
+        <tr><th>단계</th><th>긴 쪽 최대</th><th>초당 장수</th><th>품질</th></tr>
+        </thead>
+        <tbody>
+        <tr><td>저사양</td><td>320px</td><td>5장</td><td>70</td></tr>
+        <tr><td>조금 가볍게</td><td>400px</td><td>10장</td><td>80</td></tr>
+        <tr><td>균형</td><td>540px</td><td>10장</td><td>90</td></tr>
+        <tr><td>조금 선명하게</td><td>720px</td><td>20장</td><td>90</td></tr>
+        <tr><td>고사양</td><td>900px</td><td>25장</td><td>100</td></tr>
+        </tbody>
+        </table>
+        </div>
+        <p>
+        어느 단계든 장면을 뽑는 간격과 재생 속도를 맞춰서 항상 원본과 같은 속도로 재생됩니다.
+        영상이 길면 브라우저 메모리가 버티도록 초당 장수를 먼저 낮추고, 그다음 가로 크기를 줄입니다. 휴대폰처럼 메모리가 적은 기기는 한 단계 낮게 시작합니다.
+        </p>
+        <p>
+        용량은 장면 수와 크기가 거의 다 정합니다. 같은 4.5초 영상으로 실험해 보니 장면 수가 절반이 되면 용량도 거의 절반이 됐습니다.
+        </p>
+        <p><a href="{% post_url 2025-10-30-gif-settings-guide %}">같은 영상으로 만든 GIF 8개 비교 보기 →</a></p>
+      </div>
+    </section>
+
+    <section class="desk-window win-tools" id="tools" style="--x: 5%; --y: 26%; --w: 560px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title">같이 쓰면 좋은 도구</h2>
+      </div>
+      <div class="win-body">
+        <ul class="finder-icons">
+          <li><a class="finder-icon" href="{{ '/mp4-to-gif/' | relative_url }}"><span class="finder-icon-img" aria-hidden="true">🎬</span><h3>MP4 GIF 변환 고화질</h3><p>MP4 길이별로 어떤 크기의 GIF가 되는지와 고화질을 지키는 요령입니다.</p></a></li>
+          <li><a class="finder-icon" href="{{ '/pixel-gif/' | relative_url }}"><span class="finder-icon-img" aria-hidden="true">👾</span><h3>픽셀아트·도트 변환</h3><p>사진이나 동영상을 16×16~64×64 도트 그림과 픽셀 GIF로 바꿉니다.</p></a></li>
+          <li><a class="finder-icon" href="{{ '/gif-compress/' | relative_url }}"><span class="finder-icon-img" aria-hidden="true">🗜️</span><h3>GIF 용량 줄이기</h3><p>디스코드 20MB, X 15MB, 슬랙 이모지 128KB처럼 올릴 곳의 용량에 맞춰 GIF를 줄입니다.</p></a></li>
+          <li><a class="finder-icon" href="{{ '/gif-trim/' | relative_url }}"><span class="finder-icon-img" aria-hidden="true">✂️</span><h3>GIF 자르기·속도 조절</h3><p>만든 GIF에서 필요한 구간만 남기거나 중간을 잘라 내고, 빠르기도 바꿉니다.</p></a></li>
+          <li><a class="finder-icon" href="{{ '/video-to-image/' | relative_url }}"><span class="finder-icon-img" aria-hidden="true">🎞️</span><h3>동영상 장면 캡처</h3><p>영상에서 고른 장면을 원래 해상도 그대로 PNG·JPG 사진으로 저장합니다.</p></a></li>
+        </ul>
+      </div>
+      <div class="win-status">5개 항목</div>
+    </section>
+
+    <section class="desk-window win-posts" id="guides" style="--x: 54%; --y: 3%; --w: 580px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title">같이 읽으면 좋은 글</h2>
+      </div>
+      <div class="win-body win-list">
+        <ul class="finder-rows finder-docs">
+          <li><a href="{% post_url 2026-11-16-phone-video-to-gif %}"><h3>📱 휴대폰으로 움짤 만들기</h3><p>아이폰·갤럭시에서 앱 없이 동영상을 GIF로 바꾸고 저장하는 법입니다.</p></a></li>
+          <li><a href="{% post_url 2026-11-11-reduce-gif-size %}"><h3>📉 GIF 용량 줄이는 법</h3><p>같은 영상으로 14번 만들어 보고, 용량이 많이 줄어드는 순서대로 정리했습니다.</p></a></li>
+          <li><a href="{% post_url 2026-11-11-screen-recording-to-gif %}"><h3>🖥️ 화면 녹화를 GIF로</h3><p>맥·윈도우 기본 기능으로 녹화하고, 글자가 선명한 GIF로 만드는 법입니다.</p></a></li>
+          <li><a href="{% post_url 2026-11-11-discord-gif-size-limit %}"><h3>💬 디스코드 GIF 용량 제한</h3><p>무료 계정 20MB 제한에 맞춰 GIF를 만드는 법입니다.</p></a></li>
+          <li><a href="{% post_url 2026-11-26-twitter-gif-size-limit %}"><h3>🐦 X(트위터) GIF 용량 제한</h3><p>15MB와 350장 기준에 맞춰 GIF를 만드는 법입니다.</p></a></li>
+          <li><a href="{% post_url 2026-11-26-slack-gif-emoji %}"><h3>😀 슬랙 GIF 이모지 만들기</h3><p>128KB·50프레임에 맞춰 움직이는 이모지를 만드는 법입니다.</p></a></li>
+          <li><a href="{% post_url 2026-11-11-github-gif %}"><h3>🐙 깃허브에 GIF 넣기</h3><p>이슈와 README에 GIF를 붙이고 10MB 제한에 맞추는 요령입니다.</p></a></li>
+          <li><a href="{% post_url 2026-12-07-how-long-can-a-gif-be %}"><h3>⏱️ GIF는 몇 초까지 될까</h3><p>디스코드·X·깃허브·이모지에 가로 크기별로 몇 초까지 들어가는지 정리했습니다.</p></a></li>
+          <li><a href="{% post_url 2026-12-07-gif-in-outlook-email %}"><h3>📧 아웃룩 메일에 GIF 넣기</h3><p>GIF를 본문에 넣는 법과 첫 장만 보이고 안 움직일 때 켤 설정입니다.</p></a></li>
+          <li><a href="{% post_url 2026-12-07-gif-in-google-slides-powerpoint %}"><h3>📊 구글 슬라이드·PPT에 GIF 넣기</h3><p>넣는 곳과 발표할 때 GIF가 안 움직이는 이유를 정리했습니다.</p></a></li>
+          <li><a href="{% post_url 2025-11-26-gif-vs-video %}"><h3>🎞️ GIF로 할까, 동영상으로 둘까</h3><p>용량, 자동 재생, 어디서 열리는지를 기준으로 고르는 법입니다.</p></a></li>
+          <li><a href="{% post_url 2025-12-08-webassembly-gif-conversion %}"><h3>🔒 업로드 없이 변환되는 원리</h3><p>영상이 브라우저 밖으로 나가지 않는 걸 직접 확인하는 방법도 적었습니다.</p></a></li>
+        </ul>
+      </div>
+      <div class="win-status">12개 항목</div>
+    </section>
+
+    <section class="desk-window win-story" id="why-made" style="--x: 7%; --y: 12%; --w: 560px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title">세상 많은 변환기를 두고도 이 사이트를 만든 이유</h2>
+      </div>
+      <div class="win-body">
+        {% include story-card.html ref="why-i-made" lang="ko-KR" %}
+      </div>
+    </section>
+
+    <div class="desk-dock" role="group" aria-label="최소화한 창">
+      <button type="button" class="dock-item" data-win="0" title="이럴 때 쓰면 좋습니다"><span aria-hidden="true">🗂️</span><span class="sr-only">이럴 때 쓰면 좋습니다</span></button>
+      <button type="button" class="dock-item" data-win="1" title="화질 눈금은 이렇게 정해집니다"><span aria-hidden="true">🎚️</span><span class="sr-only">화질 눈금은 이렇게 정해집니다</span></button>
+      <button type="button" class="dock-item" data-win="2" title="같이 쓰면 좋은 도구"><span aria-hidden="true">🧰</span><span class="sr-only">같이 쓰면 좋은 도구</span></button>
+      <button type="button" class="dock-item" data-win="3" title="같이 읽으면 좋은 글"><span aria-hidden="true">📚</span><span class="sr-only">같이 읽으면 좋은 글</span></button>
+    </div>
+    <p class="desk-hint" aria-hidden="true">스크롤하면 창이 더 열립니다 ⌄</p>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/desk-reveal.js' | relative_url }}" defer></script>
 
 <!-- 처리용 요소 -->
 <video id="video" crossorigin="anonymous"></video>

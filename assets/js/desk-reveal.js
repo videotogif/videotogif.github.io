@@ -5,7 +5,9 @@
 //   창은 저장된 자리(_data/about_desk.json)에서 열리고 스크롤해도 그 자리에서 움직이지 않음. 마지막 창('지금 바로 시작하세요')은 다른 창을 모두 독으로 보내고
 //   가운데 아래에서 떠오른 뒤, 더 내리면 점점 커지며 가운데로 와서 화면을 채우면 홈으로 이동.
 //   (홈에서 뒤로 오면 처음부터 보이고, 직접 끝까지 내려야만 이동)
-// - 좁거나 낮은 화면: 창이 차례로 놓이고, 화면에 들어올 때 하나씩 열림(.js-desk)
+// - data-finale="zoom"(소개 페이지)이 없으면(첫 화면 '자주 묻는 질문' 아래) 마지막 창을 본 뒤 화면 멈춤이 풀리고 그대로 아래로 내려감.
+//   그때는 마지막 두 창이 남고, 스크롤 위치 복원도 브라우저 기본 그대로
+// - 좁거나 낮은 화면, 또는 사람이 쓰지 않는 아주 긴 화면(1500px 넘게, 검색 엔진 렌더러 등): 창이 차례로 놓이고, 화면에 들어올 때 하나씩 열림(.js-desk)
 // - 자바스크립트가 없거나 '동작 줄이기' 설정이면 모든 창이 처음부터 보임
 (() => {
   const desk = document.getElementById("desk");
@@ -20,12 +22,14 @@
   const HOLD = 0.35; // 마지막 창이 떠오른 뒤 커지기 시작할 때까지 (STEP의 비율)
   const ZOOM = 1.1; // 마지막 창이 화면을 채울 때까지 필요한 스크롤 (화면 높이의 비율)
   const last = wins[wins.length - 1];
+  const finale = desk.dataset.finale === "zoom"; // 마지막 창이 커지며 홈으로 (소개 페이지)
+  const first = Math.max(1, Number(desk.dataset.start) || 1); // 처음부터 열려 있는 창 수 (첫 화면은 2: 왼쪽·오른쪽)
   const stage = desk.querySelector(".desk-stage");
   const home = last.querySelector(".mac-button")?.getAttribute("href") || "/";
   let armed = false; // 이 페이지에서 사용자가 직접 스크롤해서 끝 전에 있었던 적이 있어야 홈으로 이동
   let userInput = false;
   let leaving = false;
-  const wide = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+  const wide = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (max-height: 1500px)");
   let pinned = false;
   let io = null;
 
@@ -35,7 +39,7 @@
 
   // 열린 창 수(count)에 따라 창마다 상태를 정함
   function applyPinned(count) {
-    const final = count >= wins.length; // 마지막 창만 남기고 모두 독으로
+    const final = finale && count >= wins.length; // 마지막 창만 남기고 모두 독으로
     const keep = final ? 1 : 2;
     wins.forEach((w, i) => {
       const opened = i < count;
@@ -56,12 +60,12 @@
     if (!pinned) return;
     const scrolled = headerHeight() - desk.getBoundingClientRect().top;
     const step = window.innerHeight * STEP;
-    const count = 1 + Math.max(0, Math.floor(scrolled / step + 0.2));
+    const count = first + Math.max(0, Math.floor(scrolled / step + 0.2));
     applyPinned(Math.min(wins.length, count));
     // 마지막 창이 떠오른 뒤부터 커지는 정도(0~1)
-    const zoomStart = (wins.length - 1 + HOLD) * step;
+    const zoomStart = (wins.length - first + HOLD) * step;
     const p = Math.min(1, Math.max(0, (scrolled - zoomStart) / (window.innerHeight * ZOOM)));
-    applyZoom(count >= wins.length ? p : 0);
+    if (finale) applyZoom(count >= wins.length ? p : 0);
   }
 
   function applyZoom(p) {
@@ -102,7 +106,7 @@
     if (!pinned) return;
     const room = stage.clientHeight - 104; // 창 아래 끝 한계(독 위)
     wins.forEach((w) => {
-      if (w === last) return;
+      if (finale && w === last) return;
       const body = w.querySelector(":scope > .win-body");
       if (!body) return;
       const cut = body.scrollHeight - body.clientHeight;
@@ -121,7 +125,8 @@
   // 창 i가 가장 최근에 열린 창이 되는 스크롤 위치
   function scrollToWindow(i) {
     const deskTop = desk.getBoundingClientRect().top + window.scrollY - headerHeight();
-    window.scrollTo({ top: deskTop + i * window.innerHeight * STEP + 1, behavior: "smooth" });
+    const steps = Math.max(0, i + 1 - first);
+    window.scrollTo({ top: deskTop + steps * window.innerHeight * STEP + 1, behavior: "smooth" });
   }
 
   function setMode() {
@@ -136,7 +141,8 @@
       const head = headerHeight();
       desk.style.setProperty("--desk-top", `${head}px`);
       desk.style.setProperty("--desk-vw", `${document.documentElement.clientWidth}px`);
-      const extra = ((wins.length - 1 + HOLD) * STEP + ZOOM + 0.15) * 100;
+      // 소개: 마지막 창이 커지는 만큼 더 / 첫 화면: 마지막 창을 읽을 만큼만 더 멈춘 뒤 풀림
+      const extra = finale ? ((wins.length - first + HOLD) * STEP + ZOOM + 0.15) * 100 : ((wins.length - first) * STEP + 0.75) * 100;
       desk.style.setProperty("--desk-height", `calc(100vh - ${head}px + ${extra}vh)`);
       fitWindows();
       update();
@@ -190,10 +196,10 @@
   ["wheel", "touchmove", "keydown", "pointerdown"].forEach((t) =>
     window.addEventListener(t, () => (userInput = true), { passive: true })
   );
-  // 홈에서 뒤로 왔을 때: 처음부터 다시
-  if ("scrollRestoration" in history && wide.matches) history.scrollRestoration = "manual";
+  // 홈에서 뒤로 왔을 때: 처음부터 다시 (소개 페이지만)
+  if (finale && "scrollRestoration" in history && wide.matches) history.scrollRestoration = "manual";
   window.addEventListener("pageshow", (e) => {
-    if (!e.persisted) return;
+    if (!finale || !e.persisted) return;
     leaving = false;
     armed = false;
     userInput = false;
