@@ -129,7 +129,6 @@ permalink: /en/gif-trim/
           <figcaption>Trimmed: starts on Mount Fuji</figcaption>
         </figure>
       </div>
-      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/fuji-l3.gif' | relative_url }}">▶ Try it with this GIF</button>
     </div>
 
     <div class="ex-case">
@@ -145,7 +144,6 @@ permalink: /en/gif-trim/
           <figcaption>2X · 2.2 s</figcaption>
         </figure>
       </div>
-      <button type="button" class="ex-try" data-sample="{{ '/assets/examples/matcha-l1.gif' | relative_url }}">▶ Try it with this GIF</button>
     </div>
 
     <div class="ex-case">
@@ -164,6 +162,8 @@ permalink: /en/gif-trim/
       <p>At 3X each frame would need to show for 0.017 seconds, but a GIF can't show a frame for less than 0.02 seconds. Browsers stretch shorter frames to 0.1 seconds, so saving it as is would make the GIF slower, not faster. Instead, this tool skips one frame in three and alternates the rest between 0.02 and 0.03 seconds to hit 3X. The note under the speed buttons tells you how many frames were skipped. At 2X each frame gets 0.025 seconds, so nothing was skipped.</p>
       <p class="ex-note">GIF timing is stored in steps of 0.01 seconds, so 0.025 seconds is written as alternating 0.02 and 0.03.</p>
     </div>
+
+    <button type="button" class="ex-try" data-try>Try it</button>
   </section>
 
   <section class="zif-how-to">

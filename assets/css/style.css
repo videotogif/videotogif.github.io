@@ -4771,3 +4771,14 @@ img[src$="-pixel.png"] {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* "해 보기"로 올리기 상자에 왔을 때: 어디에 올리면 되는지 잠깐 파란 테두리가 두 번 반짝임 */
+.try-flash {
+  animation: try-flash 1.6s ease;
+}
+
+@keyframes try-flash {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 143, 220, 0); }
+  20%, 40% { box-shadow: 0 0 0 6px rgba(91, 143, 220, 0.5); }
+  30% { box-shadow: 0 0 0 2px rgba(91, 143, 220, 0.3); }
+}

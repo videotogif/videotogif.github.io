@@ -7,6 +7,7 @@
    ========================================================== */
 
 :root {
+  --mac-lights: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='14' viewBox='0 0 54 14'%3E %3Cdefs%3E %3CradialGradient id='r' cx='50%25' cy='85%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffb3a3'/%3E%3Cstop offset='.5' stop-color='%23ec4b3c'/%3E%3Cstop offset='1' stop-color='%23b8271b'/%3E%3C/radialGradient%3E %3CradialGradient id='y' cx='50%25' cy='85%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffe7a1'/%3E%3Cstop offset='.5' stop-color='%23f4b225'/%3E%3Cstop offset='1' stop-color='%23bf7f0a'/%3E%3C/radialGradient%3E %3CradialGradient id='g' cx='50%25' cy='85%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23c6f7a8'/%3E%3Cstop offset='.5' stop-color='%234cc33a'/%3E%3Cstop offset='1' stop-color='%2322891c'/%3E%3C/radialGradient%3E %3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.05'/%3E%3C/linearGradient%3E %3C/defs%3E %3Ccircle cx='7' cy='7' r='6.2' fill='url(%23r)' stroke='%238e2116' stroke-width='.9'/%3E %3Cellipse cx='7' cy='4.4' rx='4.1' ry='2.7' fill='url(%23h)'/%3E %3Ccircle cx='27' cy='7' r='6.2' fill='url(%23y)' stroke='%23946206' stroke-width='.9'/%3E %3Cellipse cx='27' cy='4.4' rx='4.1' ry='2.7' fill='url(%23h)'/%3E %3Ccircle cx='47' cy='7' r='6.2' fill='url(%23g)' stroke='%231d6e17' stroke-width='.9'/%3E %3Cellipse cx='47' cy='4.4' rx='4.1' ry='2.7' fill='url(%23h)'/%3E %3C/svg%3E");
   --mac-title-top: #ececec;
   --mac-title-bottom: #c6c6c6;
   --mac-title-line: #8c8c8c;
@@ -204,9 +205,7 @@
 /* ==========================================================
    2. 묶음 칸을 창처럼: 칸의 첫 제목(h2)이 제목 막대가 됨
    ========================================================== */
-.zif-how-to,
-.zif-faq-preview,
-.zif-use-cases {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) {
   padding: 0 28px 28px;
   background: var(--bg-container);
   border: 1px solid var(--mac-win-edge);
@@ -214,7 +213,7 @@
   box-shadow: var(--mac-win-shadow);
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
   position: relative;
   margin: 0 -28px 24px;
   padding: 7px 84px 6px;
@@ -232,13 +231,13 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
+.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* 빨강·노랑·초록 단추: 진한 테두리, 위쪽 흰 광택, 아래쪽이 밝게 비치는 둥근 단추 */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child::before {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -246,31 +245,412 @@
   width: 54px;
   height: 14px;
   transform: translateY(-50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='14' viewBox='0 0 54 14'%3E %3Cdefs%3E %3CradialGradient id='r' cx='50%25' cy='85%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffb3a3'/%3E%3Cstop offset='.5' stop-color='%23ec4b3c'/%3E%3Cstop offset='1' stop-color='%23b8271b'/%3E%3C/radialGradient%3E %3CradialGradient id='y' cx='50%25' cy='85%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffe7a1'/%3E%3Cstop offset='.5' stop-color='%23f4b225'/%3E%3Cstop offset='1' stop-color='%23bf7f0a'/%3E%3C/radialGradient%3E %3CradialGradient id='g' cx='50%25' cy='85%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23c6f7a8'/%3E%3Cstop offset='.5' stop-color='%234cc33a'/%3E%3Cstop offset='1' stop-color='%2322891c'/%3E%3C/radialGradient%3E %3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.05'/%3E%3C/linearGradient%3E %3C/defs%3E %3Ccircle cx='7' cy='7' r='6.2' fill='url(%23r)' stroke='%238e2116' stroke-width='.9'/%3E %3Cellipse cx='7' cy='4.4' rx='4.1' ry='2.7' fill='url(%23h)'/%3E %3Ccircle cx='27' cy='7' r='6.2' fill='url(%23y)' stroke='%23946206' stroke-width='.9'/%3E %3Cellipse cx='27' cy='4.4' rx='4.1' ry='2.7' fill='url(%23h)'/%3E %3Ccircle cx='47' cy='7' r='6.2' fill='url(%23g)' stroke='%231d6e17' stroke-width='.9'/%3E %3Cellipse cx='47' cy='4.4' rx='4.1' ry='2.7' fill='url(%23h)'/%3E %3C/svg%3E") 0 0 / 54px 14px no-repeat;
+  background: var(--mac-lights) 0 0 / 54px 14px no-repeat;
 }
 
 @media (max-width: 768px) {
-  .zif-how-to,
-  .zif-faq-preview,
-  .zif-use-cases {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) {
     padding: 0 18px 20px;
   }
 
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
     margin: 0 -18px 18px;
   }
 }
 
 /* 좁은 화면: 제목을 단추 바로 옆부터 왼쪽 정렬해서 한 줄에 더 들어가게 */
 @media (max-width: 600px) {
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
     padding: 7px 12px 6px 72px;
     text-align: left;
     font-size: 14px;
   }
 
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child::before {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child::before {
     top: 8px;
     transform: none;
+  }
+}
+
+/* ==========================================================
+   3. 창 안의 상자들: 카드·자주 묻는 질문·이야기 카드를 예전 맥 판처럼
+   - 옅은 회색 그러데이션에 얇은 테두리, 마우스를 올리거나 고르면 파란 초점 테두리
+   - 자주 묻는 질문은 파인더처럼 왼쪽 삼각형(▶)이 열리면 아래로(▼) 돎
+   ========================================================== */
+:root {
+  --mac-panel-top: #ffffff;
+  --mac-panel-bottom: #f0f0f0;
+  --mac-panel-line: #b9b9b9;
+  --mac-panel-hover-top: #f7faff;
+  --mac-panel-hover-bottom: #e5eefc;
+  --mac-focus-line: #5b8fdc;
+  --mac-focus-ring: rgba(91, 143, 220, 0.45);
+  --mac-triangle: #6b6b6b;
+}
+
+.dark-mode {
+  --mac-panel-top: #3a4354;
+  --mac-panel-bottom: #2e3646;
+  --mac-panel-line: #1a2029;
+  --mac-panel-hover-top: #41506a;
+  --mac-panel-hover-bottom: #34425a;
+  --mac-focus-line: #6f9be6;
+  --mac-focus-ring: rgba(111, 155, 230, 0.45);
+  --mac-triangle: #b7c0cf;
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.use-case-card, .story-card, .faq-item, .post-card) {
+  background: linear-gradient(var(--mac-panel-top), var(--mac-panel-bottom));
+  border: 1px solid var(--mac-panel-line);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.use-case-card, .story-card, .faq-item, .post-card) {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.use-case-card, .story-card, .faq-item, .post-card):hover,
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(a.related-card, .story-card):focus-visible,
+:is(.zif-faq-preview) .faq-item[open] {
+  background: linear-gradient(var(--mac-panel-hover-top), var(--mac-panel-hover-bottom));
+  border-color: var(--mac-focus-line);
+  box-shadow: 0 0 0 3px var(--mac-focus-ring);
+  outline: none;
+  transform: none;
+}
+
+/* 카드 글자 */
+.zif-use-cases .use-case-card {
+  padding: 22px 20px;
+}
+
+.zif-use-cases .use-case-card h3,
+.zif-how-to .story-card h3 {
+  font-family: var(--mac-font);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.zif-use-cases .use-case-card h3 {
+  font-size: 1.05rem;
+}
+
+.zif-use-cases .use-case-card p {
+  font-size: 0.9rem;
+}
+
+/* 자주 묻는 질문: 왼쪽 삼각형 */
+.zif-faq-preview .faq-item {
+  padding: 14px 18px;
+}
+
+.zif-faq-preview .faq-item summary {
+  justify-content: flex-start;
+  gap: 10px;
+  font-family: var(--mac-font);
+  font-size: 1rem;
+}
+
+.zif-faq-preview .faq-item summary::after {
+  content: none;
+}
+
+.zif-faq-preview .faq-item summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--mac-triangle);
+  transition: transform 0.15s ease;
+}
+
+.zif-faq-preview .faq-item[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.zif-faq-preview .faq-item p {
+  padding-left: 18px;
+}
+
+/* ==========================================================
+   4. 창 안의 단추·번호·표
+   - '해 보기'는 파란 기본 단추, '더 많은 질문 보기'는 흰 단추 (광택 있는 둥근 단추)
+   - 사용 방법의 1·2·3 번호는 파란 광택 구슬
+   - 표는 파인더 목록처럼: 회색 그러데이션 머리줄, 한 줄씩 옅은 파랑 줄무늬
+   ========================================================== */
+:root {
+  --mac-btn-top: #fdfdfd;
+  --mac-btn-mid-hi: #f1f1f1;
+  --mac-btn-mid-lo: #e1e1e1;
+  --mac-btn-bottom: #f3f3f3;
+  --mac-btn-line: #8f8f8f;
+  --mac-btn-text: #151515;
+  --mac-list-head-top: #fbfbfb;
+  --mac-list-head-bottom: #dcdcdc;
+  --mac-list-head-line: #a9a9a9;
+  --mac-list-line: #b9b9b9;
+  --mac-list-stripe: #edf3fe;
+}
+
+.dark-mode {
+  --mac-btn-top: #5d6676;
+  --mac-btn-mid-hi: #4b5465;
+  --mac-btn-mid-lo: #3c4454;
+  --mac-btn-bottom: #464f60;
+  --mac-btn-line: #161b23;
+  --mac-btn-text: #f0f3f8;
+  --mac-list-head-top: #4b5566;
+  --mac-list-head-bottom: #3a4352;
+  --mac-list-head-line: #161b23;
+  --mac-list-line: #1a2029;
+  --mac-list-stripe: #2f3a4d;
+}
+
+/* 흰 단추 */
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .faq-link {
+  padding: 7px 22px;
+  border: 1px solid var(--mac-btn-line);
+  border-radius: 14px;
+  background: linear-gradient(var(--mac-btn-top) 0%, var(--mac-btn-mid-hi) 48%, var(--mac-btn-mid-lo) 52%, var(--mac-btn-bottom) 100%);
+  color: var(--mac-btn-text);
+  font-family: var(--mac-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .faq-link {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* 파란 기본 단추 */
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .ex-try {
+  padding: 7px 18px;
+  border: 1px solid #3a6cb0;
+  border-radius: 14px;
+  background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
+  color: #06203f;
+  font-family: var(--mac-font);
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .ex-try:hover {
+  background: linear-gradient(#ddedfd 0%, #a2caf6 45%, #5aa0ee 52%, #8fc4f5 100%);
+}
+
+/* 누르는 동안 살짝 어둡게, 마우스·키보드로 고르면 파란 초점 테두리 */
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.ex-try, .faq-link):active {
+  filter: brightness(0.9);
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .faq-link:hover,
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.ex-try, .faq-link):focus-visible {
+  background: linear-gradient(var(--mac-btn-top) 0%, var(--mac-btn-mid-hi) 48%, var(--mac-btn-mid-lo) 52%, var(--mac-btn-bottom) 100%);
+  border-color: var(--mac-focus-line);
+  color: var(--mac-btn-text);
+  box-shadow: 0 0 0 3px var(--mac-focus-ring);
+  outline: none;
+  transform: none;
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .ex-try:focus-visible {
+  background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
+  color: #06203f;
+}
+
+/* 1·2·3 번호: 파란 광택 구슬 */
+.zif-how-to .how-to-steps li::before {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #1f4f9e;
+  background:
+    radial-gradient(ellipse 62% 42% at 50% 24%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(circle at 50% 100%, #b4dbff 0%, #4a90e6 52%, #2459b4 100%);
+  color: #ffffff;
+  font-family: var(--mac-font);
+  font-size: 0.85rem;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 표: 파인더 목록 */
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table {
+  border: 1px solid var(--mac-list-line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table th {
+  background: linear-gradient(var(--mac-list-head-top), var(--mac-list-head-bottom));
+  border-bottom: 1px solid var(--mac-list-head-line);
+  color: var(--text-primary);
+  font-family: var(--mac-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table th + th {
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table td {
+  border-bottom: 0;
+  padding: 7px 12px;
+}
+
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table tbody tr:nth-child(even) td {
+  background: var(--mac-list-stripe);
+}
+
+/* ==========================================================
+   5. 블로그
+   - 블로그 목록: 글 목록 전체가 창 하나(.blog-window), 글 카드는 판
+   - 글: 본문 전체가 문서 창. 제목 막대에 글 제목(_layouts/post.html의 data-title), 본문 표는 파인더 목록
+   ========================================================== */
+/* 블로그 목록 */
+.blog-window .posts-grid {
+  margin-top: 4px;
+}
+
+.blog-window .post-card {
+  overflow: hidden;
+}
+
+.blog-window .post-card::before {
+  content: none;
+}
+
+.blog-window .post-card .post-category {
+  padding: 3px 11px;
+  border: 1px solid #3a6cb0;
+  border-radius: 10px;
+  background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
+  color: #06203f;
+  font-family: var(--mac-font);
+  text-transform: none;
+  letter-spacing: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* 글: 문서 창 */
+.post-article[data-title] {
+  position: relative;
+  padding: 50px 34px 26px;
+  background: var(--bg-container);
+  border: 1px solid var(--mac-win-edge);
+  border-radius: 7px;
+  box-shadow: var(--mac-win-shadow);
+}
+
+.post-article[data-title]::before {
+  content: attr(data-title);
+  content: attr(data-title) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  padding: 0 84px;
+  line-height: 28px;
+  text-align: center;
+  font-family: var(--mac-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mac-title-text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(var(--mac-title-top), var(--mac-title-bottom));
+  border-bottom: 1px solid var(--mac-title-line);
+  border-radius: 7px 7px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.dark-mode .post-article[data-title]::before {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.post-article[data-title]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 54px;
+  height: 14px;
+  pointer-events: none;
+  background: var(--mac-lights) 0 0 / 54px 14px no-repeat;
+}
+
+.post-article[data-title] .post-article-body table {
+  border: 1px solid var(--mac-list-line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.post-article[data-title] .post-article-body th {
+  background: linear-gradient(var(--mac-list-head-top), var(--mac-list-head-bottom));
+  border: 0;
+  border-bottom: 1px solid var(--mac-list-head-line);
+  font-family: var(--mac-font);
+  font-size: 0.85rem;
+  padding: 7px 12px;
+}
+
+.post-article[data-title] .post-article-body th + th {
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.post-article[data-title] .post-article-body td {
+  border: 0;
+  padding: 8px 12px;
+}
+
+.post-article[data-title] .post-article-body tbody tr:nth-child(even) td {
+  background: var(--mac-list-stripe);
+}
+
+/* 이전 글·다음 글: 판 */
+.post-navigation :is(.nav-previous, .nav-next) {
+  background: linear-gradient(var(--mac-panel-top), var(--mac-panel-bottom));
+  border: 1px solid var(--mac-panel-line);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.post-navigation :is(.nav-previous, .nav-next):hover {
+  background: linear-gradient(var(--mac-panel-hover-top), var(--mac-panel-hover-bottom));
+  border-color: var(--mac-focus-line);
+  box-shadow: 0 0 0 3px var(--mac-focus-ring);
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .post-article[data-title] {
+    padding: 44px 18px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .post-article[data-title]::before {
+    padding: 0 12px 0 72px;
+    text-align: left;
   }
 }

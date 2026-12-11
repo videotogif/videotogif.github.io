@@ -28,7 +28,7 @@ layout: default
 {%- endif %}
 
 <div class="post-page-wrapper">
-    <article class="post-article">
+    <article class="post-article" data-title="{{ page.title | escape }}">
         <header class="post-header">
             <h1 class="post-title">{{ page.title }}</h1>
             <div class="post-meta">

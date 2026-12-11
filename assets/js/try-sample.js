@@ -1,27 +1,18 @@
-// "이 예시로 해 보기" 버튼 — data-sample 에 적힌 이 사이트의 예시 파일을 받아서, 직접 올린 파일처럼 도구에 넘긴다.
-// 예시 파일만 이 사이트에서 받아 오고, GIF·이미지를 만드는 과정은 직접 올릴 때와 똑같이 브라우저 안에서 일어난다.
-// open(file, button): 각 도구의 "파일 열기" 함수. scrollTarget: 받는 동안 보여 줄 도구 위치
+// "해 보기" 버튼(data-try) — 예시 파일을 넣지 않고, 이 페이지의 올리기 상자로 이동해서 내 파일을 고르게 한다.
+// 이동한 뒤 올리기 상자에 초점을 주고 잠깐 테두리를 반짝여서 어디에 올리면 되는지 보이게 한다.
+// open: 예전에 예시 파일을 넘기던 자리(지금은 쓰지 않음). scrollTarget: 이 페이지의 올리기 상자
 export function bindSampleButtons(open, scrollTarget) {
-  document.querySelectorAll("[data-sample]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      if (btn.getAttribute("aria-busy") === "true") return;
-      btn.setAttribute("aria-busy", "true");
-      try {
-        const res = await fetch(btn.dataset.sample);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const blob = await res.blob();
-        const name = decodeURIComponent(btn.dataset.sample.split("/").pop() || "sample");
-        if (scrollTarget) {
-          // 위에 붙어 있는 메뉴(.site-header)에 가리지 않게 그 높이만큼 덜 내려간다
-          const head = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
-          window.scrollTo({ top: scrollTarget.getBoundingClientRect().top + window.scrollY - head - 12, behavior: "smooth" });
-        }
-        await open(new File([blob], name, { type: blob.type }), btn);
-      } catch (e) {
-        console.error("예시 파일을 불러오지 못했어요", e);
-      } finally {
-        btn.removeAttribute("aria-busy");
-      }
+  if (!scrollTarget) return;
+  document.querySelectorAll("[data-try]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // 위에 붙어 있는 메뉴(.site-header)에 가리지 않게 그 높이만큼 덜 내려간다
+      const head = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+      window.scrollTo({ top: scrollTarget.getBoundingClientRect().top + window.scrollY - head - 12, behavior: "smooth" });
+      if (scrollTarget.tabIndex >= 0) scrollTarget.focus({ preventScroll: true });
+      scrollTarget.classList.remove("try-flash");
+      void scrollTarget.offsetWidth; // 같은 버튼을 다시 눌러도 반짝임이 다시 시작되게
+      scrollTarget.classList.add("try-flash");
+      setTimeout(() => scrollTarget.classList.remove("try-flash"), 1600);
     });
   });
 }
