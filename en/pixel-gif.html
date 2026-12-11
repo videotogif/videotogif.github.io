@@ -109,34 +109,34 @@ permalink: /en/pixel-gif/
   {% include ad-unit.html slot="home" %}
 
   <section class="zif-how-to zif-examples" id="examples">
-    <h2>Example: one clip at 16, 32 and 64 pixels</h2>
-    <p>I used the same matcha ice cream clip as the <a href="{{ '/en/' | relative_url }}#examples">home page example</a> (1576×1040, 4.3 seconds), kept the starting settings (Fill (crop), Center, 0 to 3 seconds, 12 frames per second, 16 colors, Vivid colors on) and changed only the size. Each one took about 4 seconds in Chrome on a 2019 MacBook Pro (Intel i9).</p>
+    <h2>Example: a Mt. Fuji clip at 16, 32 and 64 pixels</h2>
+    <p>I used the same Mt. Fuji clip as the <a href="{{ '/en/mp4-to-gif/' | relative_url }}#examples">MP4 to GIF example</a> (1920×1080, 60 frames per second, 4.2 seconds). The first 0.6 seconds are washed out in white while the camera turns toward the window, so I moved only the start to 0.6 seconds. I kept the other starting settings (Fill (crop), Center, 3 seconds long, 12 frames per second, 16 colors, Vivid colors on) and changed only the size.</p>
     <div class="table-scroll">
       <table class="level-table">
         <thead><tr><th>Size</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
         <tbody>
-          <tr><td>16×16</td><td>36</td><td>5 KB</td><td>256×256 · 140 KB</td></tr>
-          <tr><td>32×32</td><td>36</td><td>15 KB</td><td>256×256 · 192 KB</td></tr>
-          <tr><td>64×64</td><td>36</td><td>46 KB</td><td>512×512 · 628 KB</td></tr>
+          <tr><td>16×16</td><td>36</td><td>4 KB</td><td>256×256 · 97 KB</td></tr>
+          <tr><td>32×32</td><td>36</td><td>11 KB</td><td>256×256 · 132 KB</td></tr>
+          <tr><td>64×64</td><td>36</td><td>34 KB</td><td>512×512 · 415 KB</td></tr>
         </tbody>
       </table>
     </div>
     <div class="ex-media">
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 pixel GIF. The face is unrecognizable; only the green ice cream shows">
-        <figcaption>16×16 · 5 KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 pixel GIF. Only the sky, the wall and the window frame show as blocks; Mt. Fuji is gone">
+        <figcaption>16×16 · 4 KB</figcaption>
       </figure>
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 pixel GIF. The outline of the face and the cone show">
-        <figcaption>32×32 · 15 KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 pixel GIF. Clouds and the outline of the wall show; the mountain is a small gray bump">
+        <figcaption>32×32 · 11 KB</figcaption>
       </figure>
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF. Eyes, mouth and fingers are visible">
-        <figcaption>64×64 · 46 KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF. The snow-capped peak of Mt. Fuji shows in white above the wall">
+        <figcaption>64×64 · 34 KB</figcaption>
       </figure>
     </div>
-    <p>At 16×16 the face turns into a skin-colored blob and only the green ice cream stands out. At 32×32 you get the outline of the face and the shape of the cone, and only at 64×64 can you tell the eyes, mouth and fingers apart. For scenes with people, go with 64×64. For 16×16, fill the frame with one object in a clear color.</p>
-    <p>All three sizes came out with 3 seconds × 12 frames per second = 36 frames. The hand and mouth keep moving, so no frame was identical to the one before it and none were merged. File size grows with the grid, but even 64×64 is 46 KB, so size is rarely a problem for a display device.</p>
+    <p>At 16×16 all that's left is light blue sky on top, a dark wall below and the vertical window frame; Mt. Fuji blends into the sky. At 32×32 you get the texture of the clouds and the outline of the wall, but the mountain is just a small gray bump above the wall. Only at 64×64 does the snow-capped peak show up in white. The mountain is small in the shot, so after a square center crop it covers only a few cells. For scenery where the subject is small, go with 64×64. For 16×16, fill the frame with one object.</p>
+    <p>All three sizes came out with 3 seconds × 12 frames per second = 36 frames. The camera keeps turning slowly, so every frame differs a little from the one before and none were merged. File size grows with the grid, but even 64×64 is 34 KB, so size is rarely a problem for a display device.</p>
     <button type="button" class="ex-try" data-try>Try it</button>
   </section>
 

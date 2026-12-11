@@ -90,6 +90,34 @@
     }
   }
 
+  // 화면이 낮아 창 내용이 독 위에 다 안 들어가면(창 안에서 스크롤이 생기면) 그만큼 창을 위로 올림.
+  // 창 안 스크롤이 생기면 마우스 휠이 창 글자만 움직이고 다음 창이 안 열리기 때문.
+  // 페이지를 열 때·창 크기가 바뀔 때만 계산하므로 스크롤하는 동안 창은 움직이지 않음
+  // 올려도 모자랄 만큼 낮은 화면이면 창을 조금 작게(아래 가운데 기준) 해서 창 전체가 화면 위~독 위 사이에 들어가게 함.
+  function fitWindows() {
+    wins.forEach((w) => {
+      w.style.removeProperty("--lift");
+      w.style.removeProperty("--fit");
+    });
+    if (!pinned) return;
+    const room = stage.clientHeight - 104; // 창 아래 끝 한계(독 위)
+    wins.forEach((w) => {
+      if (w === last) return;
+      const body = w.querySelector(":scope > .win-body");
+      if (!body) return;
+      const cut = body.scrollHeight - body.clientHeight;
+      if (cut <= 0) return;
+      const top = w.offsetTop;
+      if (cut <= top - 8) {
+        w.style.setProperty("--lift", `${Math.ceil(cut)}px`);
+        return;
+      }
+      const full = w.offsetHeight + cut; // 잘리지 않았을 때 창 높이
+      w.style.setProperty("--lift", `${Math.ceil(top + full - room)}px`); // 아래 끝을 독 위에 맞추고
+      w.style.setProperty("--fit", String(Math.max(0.6, (room - 8) / full).toFixed(3))); // 위 끝이 화면 안에 오도록 줄임
+    });
+  }
+
   // 창 i가 가장 최근에 열린 창이 되는 스크롤 위치
   function scrollToWindow(i) {
     const deskTop = desk.getBoundingClientRect().top + window.scrollY - headerHeight();
@@ -110,11 +138,13 @@
       desk.style.setProperty("--desk-vw", `${document.documentElement.clientWidth}px`);
       const extra = ((wins.length - 1 + HOLD) * STEP + ZOOM + 0.15) * 100;
       desk.style.setProperty("--desk-height", `calc(100vh - ${head}px + ${extra}vh)`);
+      fitWindows();
       update();
       return;
     }
     // 차례로 놓인 창: 화면에 들어오면 열림 (창 크기가 바뀌어 다시 불려도 감시는 하나만)
     desk.style.removeProperty("--desk-height");
+    fitWindows();
     wins.forEach((w) => w.classList.remove("is-min"));
     last.style.removeProperty("transform");
     desk.classList.remove("scrolled", "all-open", "zooming");
@@ -172,6 +202,9 @@
   });
 
   setMode();
+  // 글꼴이 늦게 들어와 글자 높이가 바뀌면 다시 맞춤
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWindows);
+  window.addEventListener("load", fitWindows);
 
   // 주소에 #칸이름이 있으면 그 창이 열리는 위치로
   if (location.hash && pinned) {

@@ -79,3 +79,14 @@ layout: default
     {% include comments.html %}
     {% endif %}
 </div>
+
+<script>
+  // 블로그 목록의 '새 글' 표시를 위해 이 브라우저에서 연 글을 기억 (assets/js/rss-view.js)
+  try {
+    var readList = JSON.parse(localStorage.getItem("vtg-read") || "[]");
+    if (readList.indexOf(location.pathname) === -1) {
+      readList.push(location.pathname);
+      localStorage.setItem("vtg-read", JSON.stringify(readList.slice(-200)));
+    }
+  } catch (e) {}
+</script>

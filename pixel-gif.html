@@ -107,34 +107,34 @@ ref: pixel-gif
   {% include ad-unit.html slot="home" %}
 
   <section class="zif-how-to zif-examples" id="examples">
-    <h2>예시: 같은 영상을 16·32·64칸으로 만들어 보기</h2>
-    <p><a href="{{ '/' | relative_url }}#examples">첫 화면 예시</a>와 같은 말차 아이스크림 영상(1576×1040, 4.3초)을 넣고, 처음 설정(꽉 채우기, 가운데, 0초부터 3초, 초당 12장, 16색, 색 또렷하게)은 그대로 둔 채 크기만 바꿨습니다. 2019년형 맥북 프로(인텔 i9) 크롬에서 하나 만드는 데 4초쯤 걸렸습니다.</p>
+    <h2>예시: 후지산 영상을 16·32·64칸으로 만들어 보기</h2>
+    <p><a href="{{ '/mp4-to-gif/' | relative_url }}#examples">MP4 변환 예시</a>와 같은 후지산 영상(1920×1080, 초당 60장, 4.2초)을 넣었습니다. 앞 0.6초는 카메라가 창문 쪽으로 돌면서 화면이 하얗게 떠서 시작 지점만 0.6초로 옮겼습니다. 나머지 처음 설정(꽉 채우기, 가운데, 길이 3초, 초당 12장, 16색, 색 또렷하게)은 그대로 두고 크기만 바꿨습니다.</p>
     <div class="table-scroll">
       <table class="level-table">
         <thead><tr><th>크기</th><th>장면 수</th><th>GIF 저장</th><th>크게 저장</th></tr></thead>
         <tbody>
-          <tr><td>16×16</td><td>36장</td><td>5KB</td><td>256×256 · 140KB</td></tr>
-          <tr><td>32×32</td><td>36장</td><td>15KB</td><td>256×256 · 192KB</td></tr>
-          <tr><td>64×64</td><td>36장</td><td>46KB</td><td>512×512 · 628KB</td></tr>
+          <tr><td>16×16</td><td>36장</td><td>4KB</td><td>256×256 · 97KB</td></tr>
+          <tr><td>32×32</td><td>36장</td><td>11KB</td><td>256×256 · 132KB</td></tr>
+          <tr><td>64×64</td><td>36장</td><td>34KB</td><td>512×512 · 415KB</td></tr>
         </tbody>
       </table>
     </div>
     <div class="ex-media">
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 픽셀 GIF. 얼굴은 알아볼 수 없고 초록 아이스크림만 보입니다">
-        <figcaption>16×16 · 5KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 픽셀 GIF. 하늘과 담, 창틀만 덩어리로 보이고 후지산은 보이지 않습니다">
+        <figcaption>16×16 · 4KB</figcaption>
       </figure>
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 픽셀 GIF. 얼굴 윤곽과 콘이 보입니다">
-        <figcaption>32×32 · 15KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 픽셀 GIF. 구름과 담 윤곽이 보이고, 산은 작은 회색 언덕처럼 보입니다">
+        <figcaption>32×32 · 11KB</figcaption>
       </figure>
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/matcha-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 픽셀 GIF. 눈과 입, 손가락까지 보입니다">
-        <figcaption>64×64 · 46KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 픽셀 GIF. 담 위로 눈 덮인 후지산 꼭대기가 하얗게 보입니다">
+        <figcaption>64×64 · 34KB</figcaption>
       </figure>
     </div>
-    <p>16×16은 얼굴이 살구색 덩어리가 되고 초록 아이스크림만 겨우 보입니다. 32×32에서 얼굴 윤곽과 콘 모양이 나오고, 64×64가 돼서야 눈과 입, 손가락이 구분됩니다. 사람이 나오는 장면은 64×64로 만들고, 16×16에는 색이 분명한 물건 하나를 크게 담는 것이 좋습니다.</p>
-    <p>세 크기 모두 3초 × 초당 12장 = 36장이 그대로 나왔습니다. 손과 입이 계속 움직여서 앞 장면과 똑같아 합쳐진 장면이 없었기 때문입니다. 용량은 칸 수를 따라 커지지만 64×64도 46KB라서, 기기에 넣을 때 용량 걱정은 거의 없습니다.</p>
+    <p>16×16은 위쪽 하늘색, 아래쪽 짙은 담, 창틀 세로줄만 남고 후지산은 하늘색에 묻혀 사라집니다. 32×32에서 구름 결과 담 윤곽이 나오지만, 산은 담 위로 솟은 작은 회색 언덕 정도입니다. 64×64가 돼서야 눈 덮인 꼭대기가 하얗게 보입니다. 후지산이 화면에 작게 찍혀서, 가운데를 정사각형으로 자르면 칸 몇 개밖에 차지하지 못하기 때문입니다. 풍경처럼 주인공이 작은 장면은 64×64로 만들고, 16×16에는 화면을 꽉 채우는 물건 하나를 담는 것이 좋습니다.</p>
+    <p>세 크기 모두 3초 × 초당 12장 = 36장이 그대로 나왔습니다. 카메라가 천천히 돌아서 장면마다 조금씩 달라, 앞 장면과 똑같아 합쳐진 장면이 없었습니다. 용량은 칸 수를 따라 커지지만 64×64도 34KB라서, 기기에 넣을 때 용량 걱정은 거의 없습니다.</p>
     <button type="button" class="ex-try" data-try>해 보기</button>
   </section>
 

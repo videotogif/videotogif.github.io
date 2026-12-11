@@ -205,7 +205,7 @@
 /* ==========================================================
    2. 묶음 칸을 창처럼: 칸의 첫 제목(h2)이 제목 막대가 됨
    ========================================================== */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) {
   padding: 0 28px 28px;
   background: var(--bg-container);
   border: 1px solid var(--mac-win-edge);
@@ -213,7 +213,7 @@
   box-shadow: var(--mac-win-shadow);
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
   position: relative;
   margin: 0 -28px 24px;
   padding: 7px 84px 6px;
@@ -231,13 +231,13 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
+.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* 빨강·노랑·초록 단추: 진한 테두리, 위쪽 흰 광택, 아래쪽이 밝게 비치는 둥근 단추 */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child::before {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -249,24 +249,24 @@
 }
 
 @media (max-width: 768px) {
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) {
     padding: 0 18px 20px;
   }
 
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
     margin: 0 -18px 18px;
   }
 }
 
 /* 좁은 화면: 제목을 단추 바로 옆부터 왼쪽 정렬해서 한 줄에 더 들어가게 */
 @media (max-width: 600px) {
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child {
     padding: 7px 12px 6px 72px;
     text-align: left;
     font-size: 14px;
   }
 
-  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) > h2:first-child::before {
+  :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) > h2:first-child::before {
     top: 8px;
     transform: none;
   }
@@ -299,7 +299,7 @@
   --mac-triangle: #b7c0cf;
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.use-case-card, .story-card, .faq-item, .post-card) {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) :is(.use-case-card, .story-card, .faq-item, .post-card) {
   background: linear-gradient(var(--mac-panel-top), var(--mac-panel-bottom));
   border: 1px solid var(--mac-panel-line);
   border-radius: 6px;
@@ -307,12 +307,12 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.use-case-card, .story-card, .faq-item, .post-card) {
+.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) :is(.use-case-card, .story-card, .faq-item, .post-card) {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.use-case-card, .story-card, .faq-item, .post-card):hover,
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(a.related-card, .story-card):focus-visible,
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) :is(.use-case-card, .story-card, .faq-item, .post-card):hover,
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) :is(a.related-card, .story-card):focus-visible,
 :is(.zif-faq-preview) .faq-item[open] {
   background: linear-gradient(var(--mac-panel-hover-top), var(--mac-panel-hover-bottom));
   border-color: var(--mac-focus-line);
@@ -411,7 +411,7 @@
 }
 
 /* 흰 단추 */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .faq-link {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .faq-link {
   padding: 7px 22px;
   border: 1px solid var(--mac-btn-line);
   border-radius: 14px;
@@ -425,13 +425,13 @@
   transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .faq-link {
+.dark-mode :is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .faq-link {
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 /* 파란 기본 단추 */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .ex-try {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .ex-try {
   padding: 7px 18px;
   border: 1px solid #3a6cb0;
   border-radius: 14px;
@@ -444,17 +444,17 @@
   transition: box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .ex-try:hover {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .ex-try:hover {
   background: linear-gradient(#ddedfd 0%, #a2caf6 45%, #5aa0ee 52%, #8fc4f5 100%);
 }
 
 /* 누르는 동안 살짝 어둡게, 마우스·키보드로 고르면 파란 초점 테두리 */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.ex-try, .faq-link):active {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) :is(.ex-try, .faq-link):active {
   filter: brightness(0.9);
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .faq-link:hover,
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) :is(.ex-try, .faq-link):focus-visible {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .faq-link:hover,
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) :is(.ex-try, .faq-link):focus-visible {
   background: linear-gradient(var(--mac-btn-top) 0%, var(--mac-btn-mid-hi) 48%, var(--mac-btn-mid-lo) 52%, var(--mac-btn-bottom) 100%);
   border-color: var(--mac-focus-line);
   color: var(--mac-btn-text);
@@ -463,7 +463,7 @@
   transform: none;
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .ex-try:focus-visible {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .ex-try:focus-visible {
   background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
   color: #06203f;
 }
@@ -484,7 +484,7 @@
 }
 
 /* 표: 파인더 목록 */
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .level-table {
   border: 1px solid var(--mac-list-line);
   border-collapse: separate;
   border-spacing: 0;
@@ -492,7 +492,7 @@
   overflow: hidden;
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table th {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .level-table th {
   background: linear-gradient(var(--mac-list-head-top), var(--mac-list-head-bottom));
   border-bottom: 1px solid var(--mac-list-head-line);
   color: var(--text-primary);
@@ -502,48 +502,578 @@
   padding: 6px 12px;
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table th + th {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .level-table th + th {
   border-left: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table td {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .level-table td {
   border-bottom: 0;
   padding: 7px 12px;
 }
 
-:is(.zif-how-to, .zif-faq-preview, .zif-use-cases, .blog-window) .level-table tbody tr:nth-child(even) td {
+:is(.zif-how-to, .zif-faq-preview, .zif-use-cases) .level-table tbody tr:nth-child(even) td {
   background: var(--mac-list-stripe);
 }
 
 /* ==========================================================
    5. 블로그
-   - 블로그 목록: 글 목록 전체가 창 하나(.blog-window), 글 카드는 판
+   - 블로그 목록: 예전 사파리의 RSS 보기 창(.rss-view)
    - 글: 본문 전체가 문서 창. 제목 막대에 글 제목(_layouts/post.html의 data-title), 본문 표는 파인더 목록
    ========================================================== */
-/* 블로그 목록 */
-.blog-window .posts-grid {
-  margin-top: 4px;
+/* 블로그 목록: 예전 맥 사파리의 RSS 보기 (_includes/post-list.html, assets/js/rss-view.js)
+   - 페이지 자체가 RSS 보기(창·상자 테두리 없음): 메뉴 막대 바로 아래 화면 폭 전체 이름 띠(제목·설명·글 수)
+     → 페이지 바탕 위에 왼쪽 글 목록 + 오른쪽 조절 칸(세로 줄로만 나눔)
+   - 글: 굵은 파란 제목, 회색 날짜·분류, 요약. 새 글은 파란 점
+   - 오른쪽: 굵은 회색 항목 이름 아래 파란 글자 선택지, 고른 것은 검정 굵게(사파리처럼) */
+.rss-view {
+  --rss-banner-top: #f7f9fc;
+  --rss-banner-bottom: #dbe3ee;
+  --rss-banner-line: #b5c0cf;
+  --rss-side-bg: rgba(255, 255, 255, 0.7);
+  --rss-side-line: rgba(30, 50, 80, 0.18);
+  --rss-head: #3a4658;
+  --rss-title: #1c4b9e;
+  --rss-meta: #7b8494;
+  --rss-text: #333a45;
+  --rss-line: rgba(30, 50, 80, 0.12);
+  --rss-label: #4b5463;
+  --rss-strong: #111111;
+  --rss-choice: #2a5db5;
+  --rss-field: #ffffff;
+  --rss-field-line: #959ca7;
+  font-family: var(--mac-font);
 }
 
-.blog-window .post-card {
+.dark-mode .rss-view {
+  --rss-banner-top: #3b4353;
+  --rss-banner-bottom: #2d3442;
+  --rss-banner-line: #1b2028;
+  --rss-side-bg: rgba(255, 255, 255, 0.05);
+  --rss-side-line: rgba(255, 255, 255, 0.12);
+  --rss-head: #e3e8f0;
+  --rss-title: #9ec3ff;
+  --rss-meta: #929bab;
+  --rss-text: #d2d8e2;
+  --rss-line: rgba(255, 255, 255, 0.09);
+  --rss-label: #b8c0cd;
+  --rss-strong: #ffffff;
+  --rss-choice: #8fb8ff;
+  --rss-field: #171b21;
+  --rss-field-line: #59616e;
+}
+
+/* 이름 띠: 메뉴 막대 바로 아래, 바탕은 화면 폭 끝까지(border-image로 넓혀 가로 스크롤 없음), 글자는 본문 폭에 맞춤 */
+.rss-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: calc(-1 * var(--page-top, 72px));
+  padding: 34px 0 20px;
+  border-image: linear-gradient(
+      var(--rss-banner-top),
+      var(--rss-banner-bottom) calc(100% - 1px),
+      var(--rss-banner-line) calc(100% - 1px)
+    )
+    fill 0 / 0 / 0 100vw;
+}
+
+.rss-banner h1 {
+  margin: 0;
+  font-family: var(--mac-font);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--rss-head);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark-mode .rss-banner h1 {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.rss-desc {
+  max-width: 640px;
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--rss-meta);
+  word-break: keep-all;
+}
+
+.rss-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--rss-label);
+}
+
+#rssNew {
+  color: var(--rss-choice);
+}
+
+/* 본문: 왼쪽 글 목록 + 오른쪽 조절 칸 (페이지 바탕 그대로) */
+.rss-js .rss-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+}
+
+.rss-view:not(.rss-js) .rss-side {
+  display: none;
+}
+
+.rss-list {
+  margin: 0;
+  padding: 6px 40px 24px 0;
+  list-style: none;
+}
+
+.rss-item {
+  margin: 0;
+  padding: 20px 0 18px;
+  border-bottom: 1px solid var(--rss-line);
+}
+
+.rss-item:last-child {
+  border-bottom: 0;
+}
+
+.rss-item[hidden] {
+  display: none;
+}
+
+/* 글 한 줄: 왼쪽 대표 이미지(16:10으로 맞춰 자름) + 오른쪽 글 */
+.rss-item > article {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.rss-item > article:not(:has(.rss-thumb)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rss-thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--rss-line);
+  border-radius: 4px;
+  background: var(--rss-side-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.rss-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rss-item-title {
+  margin: 0;
+  font-family: var(--mac-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.rss-item-title a {
+  color: var(--rss-title);
+  text-decoration: none;
+}
+
+.rss-item-title a:hover {
+  text-decoration: underline;
+}
+
+/* 새 글: 메일의 읽지 않은 편지처럼 파란 점 */
+.rss-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  vertical-align: 0.14em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #b5d6ff, #3a86f7 55%, #1b5fd1);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.rss-dot[hidden] {
+  display: none;
+}
+
+.rss-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 5px 0 0;
+  font-size: 0.82rem;
+  color: var(--rss-meta);
+}
+
+.rss-item-cat::before {
+  content: "·";
+  margin-right: 10px;
+}
+
+.rss-item-text {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--rss-text);
+  word-break: keep-all;
+}
+
+.rss-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--rss-choice);
+  text-decoration: none;
+}
+
+.rss-more:hover {
+  text-decoration: underline;
+}
+
+/* 글 길이: 0 제목만 · 1 한 줄 · 2 세 줄 · 3 요약 전부 */
+.rss-view[data-len="0"] :is(.rss-item-text, .rss-more) {
+  display: none;
+}
+
+.rss-view[data-len="0"] .rss-item {
+  padding: 11px 0 10px;
+}
+
+/* 제목만 볼 때는 대표 이미지도 작게 */
+.rss-view[data-len="0"] .rss-item > article {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.rss-view:is([data-len="1"], [data-len="2"]) .rss-item-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   overflow: hidden;
 }
 
-.blog-window .post-card::before {
-  content: none;
+.rss-view[data-len="1"] .rss-item-text {
+  -webkit-line-clamp: 1;
 }
 
-.blog-window .post-card .post-category {
-  padding: 3px 11px;
-  border: 1px solid #3a6cb0;
-  border-radius: 10px;
-  background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
-  color: #06203f;
-  font-family: var(--mac-font);
-  text-transform: none;
-  letter-spacing: 0;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+.rss-filter-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 22px 40px 0 0;
+  padding: 9px 12px;
+  border: 1px solid var(--rss-side-line);
+  border-radius: 5px;
+  background: var(--rss-side-bg);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--rss-label);
+}
+
+.rss-filter-note[hidden] {
+  display: none;
+}
+
+.rss-link {
+  color: var(--rss-choice);
+  font-weight: 400;
+}
+
+.rss-empty {
+  margin: 0;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--rss-meta);
+}
+
+.rss-empty[hidden] {
+  display: none;
+}
+
+/* 오른쪽 조절 칸: 왼쪽 세로 줄로만 나누고, 스크롤해도 따라옴 */
+.rss-side {
+  position: sticky;
+  top: 44px;
+  align-self: start;
+  padding: 24px 0 8px 24px;
+  border-left: 1px solid var(--rss-side-line);
+  font-size: 0.82rem;
+  color: var(--rss-label);
+}
+
+.rss-group {
+  display: block;
+  margin: 0 0 18px;
+}
+
+.rss-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rss-label);
+}
+
+/* 검색 칸: 둥근 아쿠아 검색 칸 + 돋보기 */
+.rss-search input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  padding: 0 10px 0 25px;
+  border: 1px solid var(--rss-field-line);
+  border-radius: 12px;
+  background: var(--rss-field)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Ccircle cx='5' cy='5' r='3.6' fill='none' stroke='%23777' stroke-width='1.5'/%3E%3Cpath d='M7.7 7.7L11 11' stroke='%23777' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    9px 50% / 11px no-repeat;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  font: 0.85rem var(--mac-font);
+  color: var(--rss-text);
+  outline: none;
+}
+
+.rss-search input:focus {
+  border-color: var(--mac-focus-line);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), 0 0 0 3px var(--mac-focus-ring);
+}
+
+/* 글 길이 막대: 가는 홈 + 둥근 광택 손잡이 */
+.rss-group input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rss-group input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(#9fa4ab, #d7dade);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.rss-group input[type="range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(#9fa4ab, #d7dade);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.rss-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border: 1px solid #737a84;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #ffffff, #e4e7eb 55%, #b6bcc5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.rss-group input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #737a84;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #ffffff, #e4e7eb 55%, #b6bcc5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.rss-group input[type="range"]:focus-visible {
+  outline: none;
+}
+
+.rss-group input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--mac-focus-ring);
+}
+
+.rss-group input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--mac-focus-ring);
+}
+
+.rss-range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--rss-meta);
+}
+
+/* 선택지: 파란 글자, 고른 것은 검정 굵게 */
+.rss-choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rss-choices li {
+  margin: 0 0 3px;
+}
+
+.rss-choices :is(button, a) {
+  display: inline;
+  padding: 1px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--rss-choice);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rss-choices :is(button, a):hover {
+  text-decoration: underline;
+}
+
+.rss-choices button[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--rss-strong);
+  text-decoration: none;
+  cursor: default;
+}
+
+.rss-choices :is(button, a):focus-visible,
+.rss-disclosure:focus-visible {
+  outline: 2px solid var(--mac-focus-line);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.rss-num {
+  font-weight: 400;
+  color: var(--rss-meta);
+}
+
+.rss-num::before {
+  content: "(";
+}
+
+.rss-num::after {
+  content: ")";
+}
+
+/* 좁은 화면에서만: 펼침 삼각형 '보기 설정' */
+.rss-disclosure {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .rss-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px 0 14px;
+  }
+
+  .rss-banner h1 {
+    font-size: 1.6rem;
+  }
+
+  .rss-count {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .rss-js .rss-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rss-side {
+    position: static;
+    order: -1;
+    padding: 14px 0 6px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rss-side-line);
+  }
+
+  .rss-search {
+    margin-bottom: 8px;
+  }
+
+  .rss-disclosure {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 8px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font: 600 0.82rem var(--mac-font);
+    color: var(--rss-label);
+    cursor: pointer;
+  }
+
+  /* 예전 맥의 펼침 삼각형 */
+  .rss-disclosure::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent var(--rss-label);
+    transition: transform 0.15s ease;
+  }
+
+  .rss-disclosure[aria-expanded="true"]::before {
+    transform: rotate(90deg);
+  }
+
+  .rss-options {
+    display: none;
+  }
+
+  .options-open .rss-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    padding-top: 4px;
+  }
+
+  .options-open .rss-options .rss-group:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .rss-list {
+    padding: 0 0 14px;
+  }
+
+  .rss-filter-note {
+    margin: 14px 0 0;
+  }
+
+  .rss-item-title {
+    font-size: 1.08rem;
+  }
+
+  .rss-item > article {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .rss-view[data-len="0"] .rss-item > article {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 
 /* 글: 문서 창 */
@@ -1238,11 +1768,13 @@
   flex-direction: column;
   width: min(var(--w, 520px), 48%);
   max-width: none;
-  max-height: calc(100% - var(--y, 14px) - 104px);
+  /* --lift: 화면이 낮아 내용이 독 위에 다 안 들어가면 그만큼 창을 올림 (desk-reveal.js가 처음에 한 번 계산) */
+  max-height: calc(100% - var(--y, 14px) - 104px + var(--lift, 0px));
   margin: 0;
   left: var(--x, 0);
   top: var(--y, 14px);
-  translate: 0 var(--ty, 0);
+  translate: 0 calc(var(--ty, 0px) - var(--lift, 0px));
+  scale: var(--fit, 1);
   transform-origin: 50% 100%;
   transition:
     left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),

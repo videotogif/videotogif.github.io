@@ -1,76 +1,122 @@
 {%- comment -%}
-  블로그 글 목록. 사용법: {% include post-list.html lang="ko-KR" %} / {% include post-list.html lang="en-US" %}
-  ?tag=태그 로 들어오면 해당 태그 글만 보여 준다.
+  블로그 글 목록: 페이지 자체를 예전 맥 사파리의 RSS 보기처럼 (창·상자 테두리 없이).
+  사용법: {% include post-list.html lang="ko-KR" title="블로그" description="..." %}
+  - 메뉴 막대 바로 아래 화면 폭 전체 이름 띠부터
+  - 왼쪽: 글 목록(대표 이미지 | 제목·날짜·분류·요약·더 읽기), 오른쪽: 글 찾기·글 길이·정렬·기간·분류·동작
+  - 오른쪽 조절은 assets/js/rss-view.js가 켬(자바스크립트가 없으면 목록만 보임)
+  - ?tag=태그 로 들어오면 해당 태그 글만 보여 준다.
+  - '새 글': 최근 14일 안에 쓴 글 중 이 브라우저에서 아직 안 연 글(_layouts/post.html이 연 글을 기억)
 {%- endcomment -%}
 {%- assign list_posts = site.posts | where: "lang", include.lang -%}
 {%- assign l_en = false -%}{%- if include.lang contains "en" -%}{%- assign l_en = true -%}{%- endif -%}
-{%- if l_en -%}{%- assign l_date_fmt = "%B %-d, %Y" -%}{%- else -%}{%- assign l_date_fmt = "%Y년 %m월 %d일" -%}{%- endif %}
+{%- if l_en -%}{%- assign l_date_fmt = "%B %-d, %Y" -%}{%- else -%}{%- assign l_date_fmt = "%Y년 %-m월 %-d일" -%}{%- endif -%}
+{%- assign groups = list_posts | group_by: "category" -%}
 
-<section class="blog-window">
-  <h2>{% if l_en %}All posts{% else %}글 목록{% endif %}</h2>
-  <div class="tag-filter-bar" id="tagFilterBar" hidden>
-    <span id="tagFilterLabel"></span>
-    <a href="?" class="tag-filter-clear">{% if l_en %}Show all posts{% else %}전체 글 보기{% endif %}</a>
-  </div>
 
-  <div class="posts-grid">
-    {% for post in list_posts %}
-    <article class="post-card" data-tags="{{ post.tags | join: '|' | escape }}">
-      {% if post.image %}
-      <div class="post-thumbnail">
-        <img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
+<section class="rss-view" id="rssView" data-lang="{% if l_en %}en{% else %}ko{% endif %}" aria-labelledby="rssTitle">
+  <header class="rss-banner">
+    <div>
+      <h1 id="rssTitle">{{ include.title }}</h1>
+      <p class="rss-desc">{{ include.description }}</p>
+    </div>
+    <p class="rss-count" aria-live="polite">
+      <span id="rssCount">{% if l_en %}{{ list_posts.size }} Total{% else %}전체 {{ list_posts.size }}개{% endif %}</span>
+      <span id="rssNew" hidden></span>
+    </p>
+  </header>
+
+  <div class="rss-body">
+    <div class="rss-articles">
+      <div class="rss-filter-note" id="rssTagNote" hidden>
+        <span id="rssTagLabel"></span>
+        <a href="?" class="rss-link">{% if l_en %}Show all posts{% else %}전체 글 보기{% endif %}</a>
       </div>
-      {% endif %}
 
-      <div class="post-content">
-        <div class="post-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: l_date_fmt }}</time>
-          {% if post.category %}
-          <span class="post-category">{{ post.category }}</span>
-          {% endif %}
+      <ol class="rss-list" id="rssList">
+        {%- for post in list_posts %}
+        <li class="rss-item" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-cat="{{ post.category | escape }}" data-tags="{{ post.tags | join: '|' | escape }}" data-url="{{ post.url | relative_url }}">
+          <article>
+            {%- if post.image %}
+            <a class="rss-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image | relative_url }}" alt="" width="168" height="105" loading="lazy" decoding="async"></a>
+            {%- endif %}
+            <div class="rss-item-main">
+            <h2 class="rss-item-title"><span class="rss-dot" hidden><span class="sr-only">{% if l_en %}New: {% else %}새 글: {% endif %}</span></span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            <p class="rss-item-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: l_date_fmt }}</time>
+              {%- if post.category %}<span class="rss-item-cat">{{ post.category }}</span>{% endif %}
+            </p>
+            {%- if post.excerpt %}
+            <p class="rss-item-text">{{ post.excerpt | strip_html | strip }}</p>
+            {%- endif %}
+            <a class="rss-more" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% if l_en %}Read more…{% else %}더 읽기…{% endif %}</a>
+            </div>
+          </article>
+        </li>
+        {%- endfor %}
+      </ol>
+
+      {%- if list_posts.size == 0 %}
+      <p class="rss-empty">{% if l_en %}No posts yet.{% else %}아직 작성된 글이 없습니다.{% endif %}</p>
+      {%- endif %}
+      <p class="rss-empty" id="rssEmpty" hidden>{% if l_en %}No articles match.{% else %}조건에 맞는 글이 없습니다.{% endif %}</p>
+    </div>
+
+    <aside class="rss-side" aria-label="{% if l_en %}View options{% else %}보기 설정{% endif %}">
+      <label class="rss-group rss-search">
+        <span class="rss-label">{% if l_en %}Search Articles:{% else %}글 찾기:{% endif %}</span>
+        <input type="search" id="rssSearch" autocomplete="off" spellcheck="false" placeholder="{% if l_en %}Search{% else %}검색{% endif %}">
+      </label>
+
+      <button type="button" class="rss-disclosure" id="rssMore" aria-expanded="false" aria-controls="rssOptions">{% if l_en %}View options{% else %}보기 설정{% endif %}</button>
+
+      <div class="rss-options" id="rssOptions">
+        <div class="rss-group">
+          <label class="rss-label" for="rssLength">{% if l_en %}Article Length:{% else %}글 길이:{% endif %}</label>
+          <input type="range" id="rssLength" min="0" max="3" step="1" value="2">
+          <div class="rss-range-ends" aria-hidden="true"><span>{% if l_en %}Titles{% else %}제목만{% endif %}</span><span>{% if l_en %}Full{% else %}전부{% endif %}</span></div>
         </div>
 
-        <h2 class="post-title">
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h2>
+        <div class="rss-group">
+          <span class="rss-label" id="rssSortLabel">{% if l_en %}Sort By:{% else %}정렬:{% endif %}</span>
+          <ul class="rss-choices" role="group" aria-labelledby="rssSortLabel" data-key="sort">
+            <li><button type="button" data-value="date" aria-pressed="true">{% if l_en %}Date{% else %}날짜{% endif %}</button></li>
+            <li><button type="button" data-value="title" aria-pressed="false">{% if l_en %}Title{% else %}제목{% endif %}</button></li>
+            <li><button type="button" data-value="cat" aria-pressed="false">{% if l_en %}Category{% else %}분류{% endif %}</button></li>
+          </ul>
+        </div>
 
-        {% if post.excerpt %}
-        <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
-        {% endif %}
+        <div class="rss-group">
+          <span class="rss-label" id="rssWhenLabel">{% if l_en %}Recent Articles:{% else %}기간:{% endif %}</span>
+          <ul class="rss-choices" role="group" aria-labelledby="rssWhenLabel" data-key="when">
+            <li><button type="button" data-value="all" aria-pressed="true">{% if l_en %}All{% else %}전체{% endif %}</button></li>
+            <li><button type="button" data-value="week" aria-pressed="false">{% if l_en %}Last Seven Days{% else %}최근 7일{% endif %}</button></li>
+            <li><button type="button" data-value="month" aria-pressed="false">{% if l_en %}This Month{% else %}이번 달{% endif %}</button></li>
+            <li><button type="button" data-value="lastmonth" aria-pressed="false">{% if l_en %}Last Month{% else %}지난달{% endif %}</button></li>
+          </ul>
+        </div>
 
-        <a href="{{ post.url | relative_url }}" class="read-more">{% if l_en %}Read more{% else %}더 읽기{% endif %}</a>
+        <div class="rss-group">
+          <span class="rss-label" id="rssCatLabel">{% if l_en %}Category:{% else %}분류:{% endif %}</span>
+          <ul class="rss-choices" role="group" aria-labelledby="rssCatLabel" data-key="cat">
+            <li><button type="button" data-value="" aria-pressed="true">{% if l_en %}All{% else %}전체{% endif %} <span class="rss-num">{{ list_posts.size }}</span></button></li>
+            {%- for g in groups %}{% if g.name != "" %}
+            <li><button type="button" data-value="{{ g.name | escape }}" aria-pressed="false">{{ g.name }} <span class="rss-num">{{ g.size }}</span></button></li>
+            {%- endif %}{% endfor %}
+          </ul>
+        </div>
+
+        <div class="rss-group">
+          <span class="rss-label">{% if l_en %}Actions:{% else %}동작:{% endif %}</span>
+          <ul class="rss-choices rss-actions">
+            {%- unless l_en %}
+            <li><a href="{{ '/rss.xml' | relative_url }}">RSS로 구독하기</a></li>
+            {%- endunless %}
+            <li><button type="button" id="rssCopy" data-done="{% if l_en %}Link copied{% else %}링크를 복사했습니다{% endif %}">{% if l_en %}Copy Link to This Page{% else %}이 페이지 링크 복사{% endif %}</button></li>
+          </ul>
+        </div>
       </div>
-    </article>
-    {% endfor %}
-  </div>
-
-  {% if list_posts.size == 0 %}
-  <div class="no-posts">
-    <p>{% if l_en %}No posts yet.{% else %}아직 작성된 글이 없습니다.{% endif %}</p>
-  </div>
-  {% endif %}
-
-  <div class="no-posts" id="noTagPosts" hidden>
-    <p>{% if l_en %}There are no posts with this tag.{% else %}이 태그가 붙은 글이 없습니다.{% endif %}</p>
+    </aside>
   </div>
 </section>
 
-<script>
-  (function () {
-    var tag = new URLSearchParams(window.location.search).get('tag');
-    if (!tag) return;
-    var cards = document.querySelectorAll('.post-card[data-tags]');
-    var shown = 0;
-    cards.forEach(function (card) {
-      var tags = (card.getAttribute('data-tags') || '').split('|');
-      var match = tags.indexOf(tag) !== -1;
-      card.hidden = !match;
-      if (match) shown++;
-    });
-    var bar = document.getElementById('tagFilterBar');
-    var label = document.getElementById('tagFilterLabel');
-    label.textContent = {% if l_en %}'Posts tagged #' + tag{% else %}'#' + tag + ' 태그 글'{% endif %} + ' (' + shown + ')';
-    bar.hidden = false;
-    if (shown === 0) document.getElementById('noTagPosts').hidden = false;
-  })();
-</script>
+<script src="{{ '/assets/js/rss-view.js' | relative_url }}" defer></script>
