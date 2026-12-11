@@ -1,0 +1,173 @@
+{%- comment -%}
+  소개 페이지 바탕화면. 문구와 창 위치는 _data/about_desk.json에서 가져온다.
+  사용법: {% include about-desk.html lang="ko" %} / {% include about-desk.html lang="en" %}
+  - data-edit="경로": 로컬 편집 모드에서 고칠 수 있는 문구 (경로 = about_desk.json 안 위치)
+  - data-pos="이름": 끌어서 옮길 수 있는 창 (위치 = positions.이름)
+{%- endcomment -%}
+{%- assign D = site.data.about_desk -%}
+{%- assign T = D[include.lang] -%}
+{%- assign P = D.positions -%}
+{%- if include.lang == "en" -%}
+  {%- assign base = "/en" -%}{%- assign blog_url = "/en/blog/" -%}
+{%- else -%}
+  {%- assign base = "" -%}{%- assign blog_url = "/blog/" -%}
+{%- endif -%}
+<div class="desk" id="desk" data-lang="{{ include.lang }}">
+  <div class="desk-stage">
+    <nav class="desk-icons" aria-label="{% if include.lang == 'en' %}Tools{% else %}도구 바로 가기{% endif %}">
+      {%- if include.lang == "en" %}
+      <a class="desk-icon" href="{{ '/en/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">🎬</span><span class="desk-icon-label">Video to GIF</span></a>
+      <a class="desk-icon" href="{{ '/en/gif-trim/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">✂️</span><span class="desk-icon-label">Trim GIF</span></a>
+      <a class="desk-icon" href="{{ '/en/gif-compress/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">🗜️</span><span class="desk-icon-label">Compress GIF</span></a>
+      <a class="desk-icon" href="{{ '/en/pixel-gif/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">👾</span><span class="desk-icon-label">Pixel GIF</span></a>
+      <a class="desk-icon" href="{{ '/en/video-to-image/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">🎞️</span><span class="desk-icon-label">Video to Image</span></a>
+      <a class="desk-icon" href="{{ '/en/blog/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">📝</span><span class="desk-icon-label">Blog</span></a>
+      {%- else %}
+      <a class="desk-icon" href="{{ '/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">🎬</span><span class="desk-icon-label">동영상 GIF 변환</span></a>
+      <a class="desk-icon" href="{{ '/gif-trim/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">✂️</span><span class="desk-icon-label">GIF 자르기</span></a>
+      <a class="desk-icon" href="{{ '/gif-compress/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">🗜️</span><span class="desk-icon-label">GIF 용량 줄이기</span></a>
+      <a class="desk-icon" href="{{ '/pixel-gif/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">👾</span><span class="desk-icon-label">픽셀 GIF</span></a>
+      <a class="desk-icon" href="{{ '/video-to-image/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">🎞️</span><span class="desk-icon-label">장면 캡처</span></a>
+      <a class="desk-icon" href="{{ '/blog/' | relative_url }}"><span class="desk-icon-img" aria-hidden="true">📝</span><span class="desk-icon-label">블로그</span></a>
+      {%- endif %}
+    </nav>
+
+    <section class="desk-window win-about" data-pos="about" style="--x: {{ P.about.x }}%; --y: {{ P.about.y }}%; --w: {{ P.about.w }}px" aria-labelledby="about-name">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <p class="win-title" data-edit="about.title">{{ T.about.title }}</p>
+      </div>
+      <div class="win-body about-box">
+        <span class="finder-app-icon" aria-hidden="true"></span>
+        <h1 id="about-name" data-edit="about.name">{{ T.about.name }}</h1>
+        <p class="about-sub" data-edit="about.sub">{{ T.about.sub }}</p>
+        <p class="about-meta" data-edit="about.meta">{{ T.about.meta }}</p>
+        <div class="about-why" id="why">
+          <h2 data-edit="about.why_title">{{ T.about.why_title }}</h2>
+          {%- for p in T.about.why %}
+          <p data-edit="about.why.{{ forloop.index0 }}">{{ p }}</p>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-window win-features" id="features" data-pos="features" style="--x: {{ P.features.x }}%; --y: {{ P.features.y }}%; --w: {{ P.features.w }}px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title" data-edit="features.title">{{ T.features.title }}</h2>
+      </div>
+      <div class="win-body win-prose">
+        {%- for p in T.features.paras %}
+        <p data-edit="features.paras.{{ forloop.index0 }}">{{ p }}</p>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section class="desk-window win-cando" id="can-do" data-pos="cando" style="--x: {{ P.cando.x }}%; --y: {{ P.cando.y }}%; --w: {{ P.cando.w }}px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title" data-edit="cando.title">{{ T.cando.title }}</h2>
+      </div>
+      <div class="win-body win-list">
+        <div class="finder-listview-head" aria-hidden="true" data-edit="cando.head">{{ T.cando.head }}</div>
+        <ul class="finder-listview">
+          {%- for li in T.cando.items %}
+          <li data-edit="cando.items.{{ forloop.index0 }}">{{ li }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="win-status">{% if include.lang == "en" %}{{ T.cando.items.size }} items{% else %}{{ T.cando.items.size }}개 항목{% endif %}</div>
+    </section>
+
+    <section class="desk-window win-how" id="how" data-pos="how" style="--x: {{ P.how.x }}%; --y: {{ P.how.y }}%; --w: {{ P.how.w }}px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title" data-edit="how.title">{{ T.how.title }}</h2>
+      </div>
+      <div class="win-body">
+        <div class="finder-table-wrap">
+          <table class="finder-table">
+            <thead><tr>{% for c in T.how.cols %}<th data-edit="how.cols.{{ forloop.index0 }}">{{ c }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {%- for r in T.how.rows %}
+              <tr><td data-edit="how.rows.{{ forloop.index0 }}.name">{{ r.name }}</td><td data-edit="how.rows.{{ forloop.index0 }}.desc">{{ r.desc }}</td></tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p data-edit="how.note">{{ T.how.note }}</p>
+      </div>
+    </section>
+
+    <section class="desk-window win-compare" id="compare" data-pos="compare" style="--x: {{ P.compare.x }}%; --y: {{ P.compare.y }}%; --w: {{ P.compare.w }}px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title" data-edit="compare.title">{{ T.compare.title }}</h2>
+      </div>
+      <div class="win-body">
+        <div class="finder-table-wrap">
+          <table class="finder-table">
+            <thead><tr>{% for c in T.compare.cols %}<th data-edit="compare.cols.{{ forloop.index0 }}">{{ c }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {%- for r in T.compare.rows %}{% assign ri = forloop.index0 %}
+              <tr>{% for cell in r %}<td data-edit="compare.rows.{{ ri }}.{{ forloop.index0 }}">{{ cell }}</td>{% endfor %}</tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-window win-privacy" id="privacy" data-pos="privacy" style="--x: {{ P.privacy.x }}%; --y: {{ P.privacy.y }}%; --w: {{ P.privacy.w }}px">
+      <div class="win-titlebar">
+        <span class="win-lights" aria-hidden="true"></span>
+        <h2 class="win-title" data-edit="privacy.title">{{ T.privacy.title }}</h2>
+      </div>
+      <div class="win-body">
+        <p data-edit="privacy.intro">{{ T.privacy.intro }}</p>
+        <ul class="mac-checks">
+          {%- for it in T.privacy.items %}
+          <li><span class="mac-check" aria-hidden="true"></span><div><strong data-edit="privacy.items.{{ forloop.index0 }}.title">{{ it.title }}</strong><span data-edit="privacy.items.{{ forloop.index0 }}.desc">{{ it.desc }}</span></div></li>
+          {%- endfor %}
+        </ul>
+        <p data-edit="privacy.note">{{ T.privacy.note }}</p>
+      </div>
+      <div class="win-lockbar"><span aria-hidden="true">🔒</span><span data-edit="privacy.lock">{{ T.privacy.lock }}</span></div>
+    </section>
+
+    <section class="desk-window win-alert" aria-labelledby="start-title">
+      <div class="alert-body">
+        <img src="{{ '/assets/img/why-i-made-cutout-pixel.png' | relative_url }}" alt="" width="368" height="312" loading="lazy">
+        <div>
+          <h2 id="start-title" data-edit="alert.title">{{ T.alert.title }}</h2>
+          <p data-edit="alert.text">{{ T.alert.text }}</p>
+        </div>
+      </div>
+      <div class="alert-buttons">
+        <a href="{{ T.alert.btn_other_href | relative_url }}" class="mac-button-plain" data-edit="alert.btn_other">{{ T.alert.btn_other }}</a>
+        <a href="{{ T.alert.btn_start_href | relative_url }}" class="mac-button" data-edit="alert.btn_start">{{ T.alert.btn_start }}</a>
+      </div>
+    </section>
+
+    <div class="desk-dock" role="group" aria-label="{% if include.lang == 'en' %}Minimized windows{% else %}최소화한 창{% endif %}">
+      {%- assign dock = "🎬,💎,✅,⚙️,📊,🔒" | split: "," -%}
+      {%- assign dock_titles = "" | split: "" -%}
+      {%- assign dock_titles = dock_titles | push: T.about.title | push: T.features.title | push: T.cando.title | push: T.how.title | push: T.compare.title | push: T.privacy.title -%}
+      {%- for e in dock %}
+      <button type="button" class="dock-item" data-win="{{ forloop.index0 }}" title="{{ dock_titles[forloop.index0] | strip_html }}"><span aria-hidden="true">{{ e }}</span><span class="sr-only">{{ dock_titles[forloop.index0] | strip_html }}</span></button>
+      {%- endfor %}
+    </div>
+    <p class="desk-hint" aria-hidden="true" data-edit="hint">{{ T.hint }}</p>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/desk-reveal.js' | relative_url }}" defer></script>
+<script>
+  // 편집 도구는 이 컴퓨터의 미리보기 주소에서만 불러옴 (실제 사이트에서는 안 보임)
+  if (["127.0.0.1", "localhost"].includes(location.hostname)) {
+    var s = document.createElement("script");
+    s.src = "{{ '/assets/js/about-editor.js' | relative_url }}";
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+</script>

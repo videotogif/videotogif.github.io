@@ -1,0 +1,335 @@
+{
+  "note": "소개 페이지(about.html, en/about.html)의 창 위치와 문구. 로컬 미리보기의 편집 모드에서 저장하면 이 파일이 바뀝니다. 위치 x·y는 화면 폭·높이의 %, w는 창 폭(px). 화면에는 앞뒤 두 창만 같이 보입니다.",
+  "positions": {
+    "about": {
+      "x": 31.5,
+      "y": 16.5,
+      "w": 500
+    },
+    "features": {
+      "x": 45.4,
+      "y": 9,
+      "w": 540
+    },
+    "cando": {
+      "x": 3.1,
+      "y": 28.1,
+      "w": 502
+    },
+    "how": {
+      "x": 40.2,
+      "y": 37.5,
+      "w": 755
+    },
+    "compare": {
+      "x": 17.5,
+      "y": 12.3,
+      "w": 751
+    },
+    "privacy": {
+      "x": 56,
+      "y": 22,
+      "w": 520
+    }
+  },
+  "ko": {
+    "about": {
+      "title": "Video to GIF에 관하여",
+      "name": "Video to GIF converter",
+      "sub": "안전하고 빠른 동영상 GIF 변환 서비스",
+      "meta": "무료! 설치할거 없음!",
+      "why_title": "이 사이트를 만든 이유?",
+      "why": [
+        "gif 변환 사이트는 이미 많은데 굳이, 이 사이트를 만든 이유가 <strong><em>있습니다</em></strong>.<br> 보안을 사랑하는 한국인으로서, Video to GIF는 <br>정말 안전한 사이트입니다. <br><br>파일을 서버에 올리지 않고 지금 쓰고 계신 브라우저 안에서 변환하거든요.당연히 무료고, 회원가입이나 설치도 필요 없습니다.",
+        "쓰던 변환 사이트들이 파일을 외국 서버에 올려야 했고 <br>색감도 아쉬워서 직접 만들게 됐습니다. <br>자세한 이야기는 <a href=\"/blog/why-i-built-video-to-gif/\">이 글</a>에 적어 두었습니다."
+      ]
+    },
+    "features": {
+      "title": "신경 써서 만든 부분",
+      "paras": [
+        "파일이 내 컴퓨터를 떠나지 않습니다. 변환은 브라우저 안에서 끝납니다. <br>정말 업로드가 안 되는지 의심된다면 <a href=\"/blog/how-browser-conversion-works/\">이것을 읽어주세요</a>.",
+        "색감에 신경을 썼습니다. FFmpeg, 네이버 블로그 앱보다 좋습니다. <br>비교 과정은 <a href=\"/blog/gifski-256-colors/\">여기</a>에 있습니다.",
+        "설정은 마음대로 정할 수 있습니다. 영상 길이와 해상도에 맞춘 설정에서 시작해서, 눈금 하나로 저사양~고사양을 고르거나 '직접 설정하기'에서 크기·초당 장수·품질·재생 속도를 정할 수 있습니다. 각 값이 무엇을 바꾸는지는 <a href=\"/blog/gif-settings-guide/\">설정 정리 글</a>에 있습니다.",
+        "필요한 기능이 있으면 <a href=\"/contact/\">문의하기</a>로 알려 주세요!"
+      ]
+    },
+    "cando": {
+      "title": "지금 할 수 있는 것",
+      "head": "이름",
+      "items": [
+        "✅ MP4, MOV, WebM 등 브라우저에서 재생되는 동영상을 GIF로 변환",
+        "✅ 영상에 맞춘 자동 설정, 저사양~고사양 5단계 눈금",
+        "✅ 어느 단계든 원본과 같은 속도로 재생",
+        "✅ 고사양에서 긴 쪽 최대 900px (<a href=\"/blog/why-900px/\">이유</a>)",
+        "✅ GIF에 글자 넣기, 끌어서 위치 옮기기",
+        "✅ 만든 GIF에서 원하는 구간만 남기고 재생 속도 바꾸기 (<a href=\"/gif-trim/\">GIF 자르기</a>)",
+        "✅ 디스코드·X·슬랙 이모지 용량에 맞춰 GIF 줄이기 (<a href=\"/gif-compress/\">GIF 용량 줄이기</a>)",
+        "✅ 사진·동영상으로 도트 그림과 픽셀 GIF 만들기 (<a href=\"/pixel-gif/\">픽셀 GIF</a>)",
+        "✅ 영상에서 고른 장면을 원본 화질 사진으로 저장 (<a href=\"/video-to-image/\">장면 캡처</a>)",
+        "✅ 한국어 / <a href=\"/en/\">English</a> 페이지"
+      ]
+    },
+    "how": {
+      "title": "어떻게 동작하나요?",
+      "cols": [
+        "이름",
+        "하는 일"
+      ],
+      "rows": [
+        {
+          "name": "HTML5 Video + Canvas",
+          "desc": "고른 파일을 브라우저 안에서만 통하는 임시 주소로 열고, 프레임 간격마다 그 시점의 장면을 캔버스에 원하는 크기로 그려서 떠 둡니다."
+        },
+        {
+          "name": "gifski-wasm",
+          "desc": "Rust로 만든 GIF 인코더 gifski를 WebAssembly로 컴파일한 버전입니다. 장면마다 팔레트를 따로 잡아서 256색 한계 안에서도 색을 잘 살립니다."
+        },
+        {
+          "name": "WebAssembly",
+          "desc": "브라우저에서 기계어에 가까운 속도로 코드를 돌리는 기술입니다. 덕분에 서버 없이도 인코딩을 할 수 있습니다."
+        },
+        {
+          "name": "Jekyll + GitHub Pages",
+          "desc": "사이트는 정적 페이지로 만들어 GitHub Pages에 올려 두었습니다. 변환을 서버에서 하지 않으니 따로 서버가 필요 없습니다."
+        }
+      ],
+      "note": "순서대로 자세히 적은 글: <a href=\"/blog/how-browser-conversion-works/\">업로드 없이 브라우저에서 GIF가 만들어지는 과정</a>"
+    },
+    "compare": {
+      "title": "다른 서비스와의 비교",
+      "cols": [
+        "기능",
+        "Video to GIF",
+        "일반적인 온라인 변환기",
+        "데스크톱 소프트웨어"
+      ],
+      "rows": [
+        [
+          "프라이버시",
+          "✅ 로컬 처리",
+          "⚠️ 서버 업로드 필요",
+          "✅ 로컬 처리"
+        ],
+        [
+          "변환 속도",
+          "✅ 업로드 대기 없음 (기기 성능에 따라 다름)",
+          "⚠️ 느림 (네트워크 의존)",
+          "✅ 빠름"
+        ],
+        [
+          "설치 필요",
+          "✅ 불필요 (브라우저만)",
+          "✅ 불필요",
+          "❌ 필요"
+        ],
+        [
+          "비용",
+          "✅ 완전 무료",
+          "⚠️ 제한적 무료/유료",
+          "⚠️ 대부분 유료"
+        ],
+        [
+          "품질 제어",
+          "✅ 세밀한 조정",
+          "⚠️ 제한적",
+          "✅ 전문적 제어"
+        ],
+        [
+          "모바일 지원",
+          "✅ 지원 (짧은 영상 권장)",
+          "✅ 지원",
+          "❌ 미지원"
+        ],
+        [
+          "파일 크기 제한",
+          "⚠️ 기기 메모리 의존",
+          "❌ 엄격한 제한",
+          "✅ 제한 없음"
+        ]
+      ]
+    },
+    "privacy": {
+      "title": "개인정보 보호",
+      "intro": "Video to GIF converter는 사용자의 개인정보를 최우선으로 보호합니다.",
+      "items": [
+        {
+          "title": "서버 업로드 없음",
+          "desc": "비디오 파일은 절대 서버로 전송되지 않습니다."
+        },
+        {
+          "title": "로컬 처리",
+          "desc": "모든 변환 작업은 브라우저에서만 이루어집니다."
+        },
+        {
+          "title": "자동 삭제",
+          "desc": "페이지를 닫으면 모든 데이터가 자동으로 삭제됩니다."
+        },
+        {
+          "title": "로그 기록 없음",
+          "desc": "변환 이력이나 파일 정보를 저장하지 않습니다."
+        }
+      ],
+      "note": "자세한 내용은 <a href=\"/privacy/\">개인정보처리방침</a>을 참고해주세요.",
+      "lock": "이 설정은 바꿀 수 없습니다."
+    },
+    "alert": {
+      "title": "햄스터를 믿고, 지금 바로 시작하세요!",
+      "text": "동영상을 고르면 GIF가 만들어집니다.",
+      "btn_other": "블로그 보기",
+      "btn_other_href": "/blog/",
+      "btn_start": "GIF 변환 시작하기",
+      "btn_start_href": "/"
+    },
+    "hint": "스크롤하면 창이 더 열립니다 ⌄"
+  },
+  "en": {
+    "about": {
+      "title": "About Video to GIF",
+      "name": "About Video to GIF",
+      "sub": "A video to GIF converter that keeps your files on your device",
+      "meta": "Free · No install · No upload",
+      "why_title": "What this site is",
+      "why": [
+        "Video to GIF is a free web tool that turns videos into GIFs. Your file isn't uploaded anywhere; the conversion happens inside the browser you're using right now. No sign-up and nothing to install.",
+        "The converters I used to rely on made me upload files to servers I knew nothing about, and the colors were never quite right, so I made my own. The longer story is in <a href=\"/en/blog/why-i-built-video-to-gif/\">this post</a>."
+      ]
+    },
+    "features": {
+      "title": "What I paid attention to",
+      "paras": [
+        "Your file never leaves your computer. Conversion finishes inside your browser. If you want to check for yourself that nothing gets uploaded, I wrote down <a href=\"/en/blog/how-browser-conversion-works/\">how to verify it with DevTools</a>.",
+        "I also cared about color. I converted the same video with FFmpeg, the Naver Blog app and gifski, compared the results, and picked gifski. The comparison is in <a href=\"/en/blog/gifski-256-colors/\">the gifski post</a>.",
+        "You can set things your own way. It starts from settings picked for each video's length and resolution. Move one slider from Low-spec to High-spec, or open Custom to set the size, frames per second, quality and playback speed yourself. <a href=\"/en/blog/gif-settings-guide/\">The settings guide</a> explains what each value changes.",
+        "If there's a feature you need, let me know through the <a href=\"/en/contact/\">contact page</a>."
+      ]
+    },
+    "cando": {
+      "title": "What it can do today",
+      "head": "Name",
+      "items": [
+        "✅ Convert any video your browser can play (MP4, MOV, WebM and more) to GIF",
+        "✅ Automatic settings for each video, with a 5-step Low-spec to High-spec slider",
+        "✅ Every level plays at the original speed",
+        "✅ Longer side up to 900px at High-spec (<a href=\"/en/blog/why-900px/\">here's why</a>)",
+        "✅ Add text to the GIF and drag it into place",
+        "✅ Keep only the part you want from a GIF and change its speed (<a href=\"/en/gif-trim/\">Trim GIF</a>)",
+        "✅ Shrink a GIF to fit Discord, X or Slack emoji limits (<a href=\"/en/gif-compress/\">Compress GIF</a>)",
+        "✅ Turn photos and videos into pixel art and pixel GIFs (<a href=\"/en/pixel-gif/\">Pixel GIF</a>)",
+        "✅ Save any frame of a video as a full-resolution image (<a href=\"/en/video-to-image/\">Video to Image</a>)",
+        "✅ English / <a href=\"/\">Korean</a> pages"
+      ]
+    },
+    "how": {
+      "title": "How it works",
+      "cols": [
+        "Name",
+        "What it does"
+      ],
+      "rows": [
+        {
+          "name": "HTML5 Video + Canvas",
+          "desc": "The file you pick is opened through a temporary address that only exists inside your browser. At every frame interval, the frame at that moment is drawn onto a canvas at the size you chose and saved."
+        },
+        {
+          "name": "gifski-wasm",
+          "desc": "gifski is a GIF encoder written in Rust; this is the version compiled to WebAssembly. It builds a separate palette for each frame, which keeps colors looking good despite GIF's 256-color limit."
+        },
+        {
+          "name": "WebAssembly",
+          "desc": "Lets the browser run code at close to native speed. That's what makes encoding possible without a server."
+        },
+        {
+          "name": "Jekyll + GitHub Pages",
+          "desc": "The site is a set of static pages hosted on GitHub Pages. Since nothing is converted on a server, there's no server to run."
+        }
+      ],
+      "note": "The step-by-step version: <a href=\"/en/blog/how-browser-conversion-works/\">How a GIF gets made in your browser without uploading anything</a>"
+    },
+    "compare": {
+      "title": "Compared with other options",
+      "cols": [
+        "Feature",
+        "Video to GIF",
+        "Typical online converter",
+        "Desktop software"
+      ],
+      "rows": [
+        [
+          "Privacy",
+          "✅ Processed locally",
+          "⚠️ Requires uploading",
+          "✅ Processed locally"
+        ],
+        [
+          "Speed",
+          "✅ No upload wait (depends on your device)",
+          "⚠️ Slow (depends on network)",
+          "✅ Fast"
+        ],
+        [
+          "Installation",
+          "✅ Not needed (just a browser)",
+          "✅ Not needed",
+          "❌ Required"
+        ],
+        [
+          "Cost",
+          "✅ Free",
+          "⚠️ Limited free tier / paid",
+          "⚠️ Mostly paid"
+        ],
+        [
+          "Quality control",
+          "✅ Fine-grained settings",
+          "⚠️ Limited",
+          "✅ Professional controls"
+        ],
+        [
+          "Mobile",
+          "✅ Works (short clips recommended)",
+          "✅ Works",
+          "❌ No"
+        ],
+        [
+          "File size limit",
+          "⚠️ Depends on device memory",
+          "❌ Strict limits",
+          "✅ None"
+        ]
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Protecting your data comes first:",
+      "items": [
+        {
+          "title": "No server uploads",
+          "desc": "Your video is never sent to a server."
+        },
+        {
+          "title": "Local processing",
+          "desc": "All conversion happens in your browser."
+        },
+        {
+          "title": "Gone when you close it",
+          "desc": "Closing the page clears everything automatically."
+        },
+        {
+          "title": "No conversion logs",
+          "desc": "Conversion history and file details are never stored."
+        }
+      ],
+      "note": "For details, see the <a href=\"/en/privacy/\">privacy policy</a>.",
+      "lock": "These settings can't be changed. It was built from the start to never send your files to a server."
+    },
+    "alert": {
+      "title": "Get started now",
+      "text": "Pick a video and the GIF is made right there.",
+      "btn_other": "Read the blog",
+      "btn_other_href": "/en/blog/",
+      "btn_start": "Start converting to GIF",
+      "btn_start_href": "/en/"
+    },
+    "hint": "Scroll to open more windows ⌄"
+  }
+}

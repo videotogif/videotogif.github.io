@@ -654,3 +654,847 @@
     text-align: left;
   }
 }
+
+/* ==========================================================
+   6. 소개 페이지: 바탕화면에 창이 하나씩 열림 (about.html, desk-reveal.js)
+   - 첫 화면엔 '…에 관하여' 창 하나만. 스크롤하면 다음 창이 예전 맥처럼 살짝 커지며 열림
+   - 창은 왼쪽·오른쪽으로 엇갈리고 가장자리가 조금씩 겹침(뒤 창의 아래쪽 여백·상태 막대만 가림)
+   - 창마다 종류가 다름: 아이콘 보기, 목록 보기, 표, 시스템 환경설정(보안), 알림 대화상자
+   - 넓은 화면 오른쪽 위엔 도구 바로 가기가 바탕화면 아이콘으로
+   - 신경 써서 만든 부분(아이콘 보기)엔 마우스 효과 없음
+   ========================================================== */
+:root {
+  --mac-status-top: #e8e8e8;
+  --mac-status-bottom: #cfcfcf;
+  --mac-status-line: #a3a3a3;
+  --mac-status-text: #444444;
+  --mac-dialog-top: #f2f2f2;
+  --mac-dialog-bottom: #e2e2e2;
+}
+
+.dark-mode {
+  --mac-status-top: #475164;
+  --mac-status-bottom: #343d4c;
+  --mac-status-line: #141a23;
+  --mac-status-text: #cfd6e2;
+  --mac-dialog-top: #3d4657;
+  --mac-dialog-bottom: #313949;
+}
+
+.desk {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.desk-stage {
+  position: relative;
+}
+
+/* '스크롤하면 창이 더 열립니다': 화면이 멈춰 있을 때(.desk-pinned)만 보임 */
+.desk-hint {
+  display: none;
+  margin: 0;
+  font-family: var(--mac-font);
+  font-size: 12px;
+  color: var(--page-text-muted);
+  animation: desk-hint 1.8s ease-in-out infinite;
+}
+
+@keyframes desk-hint {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+
+/* 창 */
+.desk-window {
+  position: relative;
+  width: 100%;
+  background: var(--bg-container);
+  border: 1px solid var(--mac-win-edge);
+  border-radius: 7px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.dark-mode .desk-window {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.win-titlebar {
+  position: relative;
+  min-height: 28px;
+  padding: 5px 84px 4px;
+  text-align: center;
+  background: linear-gradient(var(--mac-title-top), var(--mac-title-bottom));
+  border-bottom: 1px solid var(--mac-title-line);
+  border-radius: 7px 7px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.dark-mode .win-titlebar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.win-lights {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 54px;
+  height: 14px;
+  background: var(--mac-lights) 0 0 / 54px 14px no-repeat;
+}
+
+.win-title {
+  margin: 0;
+  font-family: var(--mac-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--mac-title-text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark-mode .win-title {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.win-body {
+  padding: 22px 26px 24px;
+}
+
+.win-body p {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--page-text-secondary);
+}
+
+.win-body p:last-child {
+  margin-bottom: 0;
+}
+
+.win-status {
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  font-family: var(--mac-font);
+  font-size: 12px;
+  color: var(--mac-status-text);
+  background: linear-gradient(var(--mac-status-top), var(--mac-status-bottom));
+  border-top: 1px solid var(--mac-status-line);
+  border-radius: 0 0 7px 7px;
+}
+
+/* 1. …에 관하여 */
+.win-about {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.about-box {
+  padding: 28px 34px 26px;
+  text-align: center;
+}
+
+.finder-app-icon {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+  border: 1px solid #557a3a;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 72% 46% at 50% 20%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 100%, #e2f6c9 0%, #a0c878 45%, #618c41 100%);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25), inset 0 -3px 8px rgba(255, 255, 255, 0.35);
+}
+
+.finder-app-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  clip-path: polygon(40% 29%, 40% 71%, 73% 50%);
+  opacity: 0.95;
+}
+
+.about-box h1 {
+  margin: 0 0 4px;
+  font-family: var(--mac-font);
+  font-size: 1.6rem;
+  letter-spacing: -0.3px;
+  color: var(--page-text);
+}
+
+.about-sub {
+  font-size: 1rem;
+}
+
+.win-body .about-meta {
+  margin-bottom: 18px;
+  font-family: var(--mac-font);
+  font-size: 0.82rem;
+  color: var(--page-text-muted);
+}
+
+.about-why {
+  padding-top: 16px;
+  border-top: 1px solid var(--page-border);
+  text-align: left;
+}
+
+.about-why h2 {
+  margin: 0 0 8px;
+  font-family: var(--mac-font);
+  font-size: 1rem;
+  color: var(--page-text);
+}
+
+.about-why p {
+  font-size: 0.93rem;
+  line-height: 1.75;
+}
+
+/* 2. 신경 써서 만든 부분: 줄글 */
+.win-prose p {
+  margin-bottom: 14px;
+}
+
+/* 3. 목록 보기: 머리줄 + 줄무늬 (창 가장자리까지 꽉 차게) */
+.win-body.win-list {
+  padding: 0;
+}
+
+.finder-listview-head {
+  padding: 4px 14px;
+  background: linear-gradient(var(--mac-list-head-top), var(--mac-list-head-bottom));
+  border-bottom: 1px solid var(--mac-list-head-line);
+  font-family: var(--mac-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--page-text);
+}
+
+.finder-listview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.finder-listview li {
+  padding: 7px 14px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--page-text-secondary);
+}
+
+.finder-listview li:nth-child(even) {
+  background: var(--mac-list-stripe);
+}
+
+/* 4·5. 표 */
+.finder-table-wrap {
+  overflow-x: auto;
+}
+
+.win-body .finder-table-wrap + p {
+  margin-top: 14px;
+}
+
+.finder-table {
+  width: 100%;
+  border: 1px solid var(--mac-list-line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.finder-table th {
+  padding: 5px 12px;
+  background: linear-gradient(var(--mac-list-head-top), var(--mac-list-head-bottom));
+  border-bottom: 1px solid var(--mac-list-head-line);
+  font-family: var(--mac-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--page-text);
+}
+
+.finder-table th + th {
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.finder-table td {
+  padding: 8px 12px;
+  vertical-align: top;
+  line-height: 1.6;
+  color: var(--page-text-secondary);
+}
+
+.finder-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--page-text);
+}
+
+.finder-table tbody tr:nth-child(even) td {
+  background: var(--mac-list-stripe);
+}
+
+/* 6. 시스템 환경설정 '보안': 체크된 확인란, 아래쪽 자물쇠 막대 */
+.mac-checks {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 4px 0 14px;
+  padding: 0;
+}
+
+.mac-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mac-check {
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  border: 1px solid #3a6cb0;
+  border-radius: 3px;
+  background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.mac-check::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 4px;
+  height: 8px;
+  border: solid #0b2a52;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.mac-checks strong {
+  display: block;
+  font-family: var(--mac-font);
+  font-size: 0.96rem;
+  color: var(--page-text);
+}
+
+.mac-checks span:not(.mac-check) {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--page-text-secondary);
+}
+
+.win-lockbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: var(--mac-font);
+  font-size: 12px;
+  color: var(--mac-status-text);
+  background: linear-gradient(var(--mac-status-top), var(--mac-status-bottom));
+  border-top: 1px solid var(--mac-status-line);
+  border-radius: 0 0 7px 7px;
+}
+
+.win-lockbar span[aria-hidden] {
+  font-size: 18px;
+}
+
+/* 7. 알림 대화상자: 제목 막대 없이, 왼쪽 큰 아이콘 + 글, 오른쪽 아래 단추 */
+.win-alert {
+  max-width: 460px;
+  background: linear-gradient(var(--mac-dialog-top), var(--mac-dialog-bottom));
+}
+
+.alert-body {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 22px 8px;
+}
+
+.alert-body img {
+  flex: none;
+  width: 72px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.alert-body h2 {
+  margin: 4px 0 6px;
+  font-family: var(--mac-font);
+  font-size: 1.05rem;
+  color: var(--page-text);
+}
+
+.alert-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--page-text-secondary);
+}
+
+.alert-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 22px 18px;
+}
+
+.mac-button,
+.mac-button-plain {
+  display: inline-block;
+  padding: 5px 20px;
+  border-radius: 12px;
+  font-family: var(--mac-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mac-button {
+  border: 1px solid #3a6cb0;
+  background: linear-gradient(#d3e7fc 0%, #93c1f4 45%, #4f96ea 52%, #82bbf3 100%);
+  color: #06203f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.mac-button-plain {
+  border: 1px solid var(--mac-btn-line);
+  background: linear-gradient(var(--mac-btn-top) 0%, var(--mac-btn-mid-hi) 48%, var(--mac-btn-mid-lo) 52%, var(--mac-btn-bottom) 100%);
+  color: var(--mac-btn-text);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.mac-button:active,
+.mac-button-plain:active {
+  filter: brightness(0.9);
+}
+
+.mac-button:focus-visible,
+.mac-button-plain:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--mac-focus-ring);
+}
+
+/* 바탕화면 아이콘 (넓은 화면 오른쪽 위) */
+.desk-icons {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .desk-icons {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    gap: 14px;
+    width: 96px;
+    z-index: 0;
+  }
+
+  .desk-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  .desk-icon-img {
+    font-size: 36px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+  }
+
+  .desk-icon-label {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.75);
+    font-family: var(--mac-font);
+    font-size: 11.5px;
+    line-height: 1.35;
+    text-align: center;
+    color: #1d1d1d;
+  }
+
+  .dark-mode .desk-icon-label {
+    background: rgba(20, 26, 36, 0.75);
+    color: #e6ebf2;
+  }
+
+  /* 고른 아이콘처럼 이름에 파란 띠 */
+  .desk-icon:hover .desk-icon-label,
+  .desk-icon:focus-visible .desk-icon-label {
+    background: #3875d7;
+    color: #ffffff;
+  }
+
+  .desk-icon:focus-visible {
+    outline: none;
+  }
+}
+
+/* 화면이 멈추지 않을 때(낮은 화면·자바스크립트 없음): 창을 차례로, 서로 가리지 않게 */
+.desk-window + .desk-window {
+  margin-top: 24px;
+}
+
+@media (min-width: 900px) {
+  .desk:not(.desk-pinned) .desk-window {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .desk:not(.desk-pinned) .win-compare {
+    max-width: 820px;
+  }
+
+  .desk:not(.desk-pinned) .win-alert {
+    max-width: 460px;
+  }
+}
+
+/* 좁은 화면: 겹치지 않게 차례로 */
+@media (max-width: 899px) {
+  .desk {
+    padding: 0 0 30px;
+  }
+
+  .win-body {
+    padding: 18px 16px 20px;
+  }
+
+  .about-box {
+    padding: 22px 18px 20px;
+  }
+
+}
+
+/* 창이 열리는 움직임 (자바스크립트가 .js-desk를 붙였을 때만, 움직임 줄이기 설정이면 없음) */
+.js-desk .desk-window {
+  opacity: 0;
+  transform: translateY(26px) scale(0.92);
+  transform-origin: 50% 0;
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.18, 0.9, 0.25, 1.06);
+}
+
+.js-desk .desk-window.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-hint {
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   화면 멈춤 모드 (.desk-pinned, desk-reveal.js가 넓고 높은 화면에서만 붙임)
+   - .desk가 길게 늘어나고, 그 안의 .desk-stage(바탕화면 한 화면)는 메뉴 막대 아래에 붙어 움직이지 않음
+   - 스크롤한 만큼 창이 하나씩 열리고(.is-open), 거꾸로 올리면 닫힘
+   - 창은 화면 안 정해진 자리에 겹쳐서 놓이고, 너무 길면 창 안에서 스크롤
+   ========================================================== */
+.desk.desk-pinned {
+  /* 화면 멈춤일 땐 브라우저 폭 전체를 바탕화면으로 (--desk-vw: 스크롤 막대를 뺀 폭, desk-reveal.js).
+     위쪽 여백(main의 --page-top)을 없애서 처음부터 메뉴 막대 바로 아래에 붙어 있게 → 스크롤해도 창이 움직이지 않음 */
+  width: var(--desk-vw, 100vw);
+  max-width: none;
+  height: var(--desk-height, 400vh);
+  margin-top: calc(-1 * var(--page-top, 72px));
+  margin-left: calc(50% - var(--desk-vw, 100vw) / 2);
+  padding: 0;
+}
+
+.desk-pinned .desk-stage {
+  position: sticky;
+  top: var(--desk-top, 31px);
+  height: calc(100vh - var(--desk-top, 31px));
+  overflow: hidden;
+}
+
+.desk-pinned .desk-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--w, 520px), 48%);
+  max-width: none;
+  max-height: calc(100% - var(--y, 14px) - 104px);
+  margin: 0;
+  left: var(--x, 0);
+  top: var(--y, 14px);
+  translate: 0 var(--ty, 0);
+  transform-origin: 50% 100%;
+  transition:
+    left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s ease,
+    transform 0.42s cubic-bezier(0.18, 0.9, 0.25, 1.06),
+    visibility 0s linear 0s;
+}
+
+.desk-pinned .desk-window > .win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.desk-pinned .desk-window > :is(.win-titlebar, .win-status, .win-lockbar, .alert-buttons) {
+  flex: none;
+}
+
+/* 창 자리: 각 창의 style에 있는 --x·--y(화면 폭·높이의 %)와 --w(창 폭 px). 값은 _data/about_desk.json의 positions.
+   로컬 편집 모드에서 끌어서 바꾸고 저장할 수 있음. 같이 보이는 앞뒤 두 창은 반대쪽에 두면 서로 가리지 않음 */
+
+/* 마지막 대화상자: 독 바로 위 가운데 (화면을 채우며 커지는 출발점) */
+.desk-pinned .win-alert {
+  --w: 460px;
+  left: calc(50% - min(230px, 24%));
+  top: calc(100% - 100px);
+  translate: 0 -100%;
+  max-height: none;
+}
+
+/* 창은 처음 열린 자리에서 움직이지 않음 (첫 창도 저장된 자리에서 시작) */
+
+/* 아직 안 열린 창 */
+.desk-pinned .desk-window:not(.is-open) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.9);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+}
+
+/* 독으로 내려간 창: 아래로 작아지며 사라짐 */
+.desk-pinned .desk-window.is-min {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(55%) scale(0.12);
+  transition: opacity 0.35s ease 0.05s, transform 0.4s cubic-bezier(0.5, 0, 0.75, 0), visibility 0s linear 0.4s;
+}
+
+/* 독: 내려간 창이 아이콘으로 놓이는 반투명 선반 */
+.desk-dock {
+  display: none;
+}
+
+.desk-pinned .desk-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.45));
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: opacity 0.3s ease;
+}
+
+.dark-mode .desk-pinned .desk-dock {
+  background: linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.desk-pinned .desk-dock:not(:has(.dock-item.in-dock)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-item {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 28px;
+  line-height: 44px;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+  transition: transform 0.15s ease;
+}
+
+.dock-item.in-dock {
+  display: block;
+  animation: dock-in 0.35s ease;
+}
+
+.dock-item:hover,
+.dock-item:focus-visible {
+  transform: translateY(-4px) scale(1.12);
+  outline: none;
+}
+
+@keyframes dock-in {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.desk-pinned .desk-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: block;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+/* 한 번 스크롤하면 안내 문구와 바탕화면 아이콘은 감춤 (창 자리가 필요해서) */
+.desk-pinned.scrolled .desk-hint,
+.desk-pinned.scrolled .desk-icons {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.desk-pinned .desk-hint,
+.desk-pinned .desk-icons {
+  transition: opacity 0.3s ease;
+}
+
+.desk-pinned.scrolled .desk-hint {
+  animation: none;
+}
+
+.desk-pinned .desk-icons {
+  top: 8px;
+  right: 6px;
+}
+
+/* 마지막 창이 화면을 채우며 커지는 동안 (desk-reveal.js가 --zoom 0~1과 transform을 직접 줌) */
+.desk-pinned.zooming .win-alert {
+  transform-origin: 50% 50%;
+  transition: opacity 0.3s ease, visibility 0s;
+  z-index: 50;
+}
+
+.desk-pinned.zooming .desk-dock {
+  opacity: calc(1 - var(--zoom, 0) * 2.5);
+}
+
+/* ==========================================================
+   로컬 편집 모드 (about-editor.js, 이 컴퓨터의 미리보기에서만)
+   ========================================================== */
+.desk.is-editing .desk-window {
+  transition: opacity 0.3s ease, transform 0.42s ease, visibility 0s;
+}
+
+.desk.is-editing [data-edit] {
+  outline: 1px dashed rgba(56, 117, 215, 0.6);
+  outline-offset: 2px;
+  border-radius: 2px;
+  cursor: text;
+}
+
+.desk.is-editing [data-edit]:focus {
+  outline: 2px solid #3875d7;
+  background: rgba(56, 117, 215, 0.06);
+}
+
+.desk.is-editing .desk-pinned .win-titlebar,
+.desk.is-editing.desk-pinned .desk-window[data-pos] > .win-titlebar {
+  cursor: move;
+}
+
+.edit-resize {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(56, 117, 215, 0.7) 50%);
+  border-bottom-right-radius: 7px;
+  z-index: 2;
+}
+
+.edit-palette {
+  position: fixed;
+  top: 44px;
+  right: 14px;
+  z-index: 1000;
+  width: 250px;
+  background: #f4f4f4;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 7px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  font-family: var(--mac-font);
+  font-size: 12px;
+  color: #222;
+}
+
+.edit-palette .win-titlebar {
+  min-height: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #333;
+}
+
+.edit-palette-body {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.edit-palette label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-palette p {
+  margin: 0;
+  line-height: 1.5;
+  color: #555;
+}
+
+.edit-palette .edit-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.edit-palette button {
+  font-family: var(--mac-font);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.edit-palette button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.edit-status {
+  min-height: 1.5em;
+  color: #2f66d8 !important;
+}

@@ -1,0 +1,182 @@
+// 소개 페이지 바탕화면
+// - 넓고 높은 화면(.desk-pinned): 바탕화면 한 화면이 메뉴 막대 아래에 멈춰 있고, 스크롤한 만큼 창이 하나씩 열림.
+//   창은 여기저기(위·가운데·아래 × 왼쪽·오른쪽) 열리고, 화면엔 늘 앞뒤 두 개만(서로 반대쪽이라 가리지 않음).
+//   새 창이 열리면 가장 오래된 창은 아래 독으로 내려가고, 독의 아이콘을 누르면 그 창이 열려 있던 위치로 스크롤.
+//   창은 저장된 자리(_data/about_desk.json)에서 열리고 스크롤해도 그 자리에서 움직이지 않음. 마지막 창('지금 바로 시작하세요')은 다른 창을 모두 독으로 보내고
+//   가운데 아래에서 떠오른 뒤, 더 내리면 점점 커지며 가운데로 와서 화면을 채우면 홈으로 이동.
+//   (홈에서 뒤로 오면 처음부터 보이고, 직접 끝까지 내려야만 이동)
+// - 좁거나 낮은 화면: 창이 차례로 놓이고, 화면에 들어올 때 하나씩 열림(.js-desk)
+// - 자바스크립트가 없거나 '동작 줄이기' 설정이면 모든 창이 처음부터 보임
+(() => {
+  const desk = document.getElementById("desk");
+  if (!desk) return;
+  const wins = [...desk.querySelectorAll(".desk-window")];
+  if (wins.length < 2) return;
+  const dockItems = [...desk.querySelectorAll(".dock-item")];
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  const STEP = 0.55; // 창 하나가 열리는 데 필요한 스크롤 (화면 높이의 비율)
+  const HOLD = 0.35; // 마지막 창이 떠오른 뒤 커지기 시작할 때까지 (STEP의 비율)
+  const ZOOM = 1.1; // 마지막 창이 화면을 채울 때까지 필요한 스크롤 (화면 높이의 비율)
+  const last = wins[wins.length - 1];
+  const stage = desk.querySelector(".desk-stage");
+  const home = last.querySelector(".mac-button")?.getAttribute("href") || "/";
+  let armed = false; // 이 페이지에서 사용자가 직접 스크롤해서 끝 전에 있었던 적이 있어야 홈으로 이동
+  let userInput = false;
+  let leaving = false;
+  const wide = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+  let pinned = false;
+  let io = null;
+
+  function headerHeight() {
+    return document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+  }
+
+  // 열린 창 수(count)에 따라 창마다 상태를 정함
+  function applyPinned(count) {
+    const final = count >= wins.length; // 마지막 창만 남기고 모두 독으로
+    const keep = final ? 1 : 2;
+    wins.forEach((w, i) => {
+      const opened = i < count;
+      const minimized = opened && i < count - keep; // 화면엔 마지막 두 개만(마지막 단계는 하나만)
+      w.classList.toggle("is-open", opened);
+      w.classList.toggle("is-min", minimized);
+    });
+    dockItems.forEach((b) => {
+      const i = Number(b.dataset.win);
+      b.classList.toggle("in-dock", i < count - keep);
+    });
+    desk.classList.toggle("scrolled", count > 1);
+    desk.classList.toggle("all-open", count >= wins.length);
+  }
+
+  // 바탕화면이 멈춘 뒤 얼마나 내려왔는지로 열린 창 수를 정함
+  function update() {
+    if (!pinned) return;
+    const scrolled = headerHeight() - desk.getBoundingClientRect().top;
+    const step = window.innerHeight * STEP;
+    const count = 1 + Math.max(0, Math.floor(scrolled / step + 0.2));
+    applyPinned(Math.min(wins.length, count));
+    // 마지막 창이 떠오른 뒤부터 커지는 정도(0~1)
+    const zoomStart = (wins.length - 1 + HOLD) * step;
+    const p = Math.min(1, Math.max(0, (scrolled - zoomStart) / (window.innerHeight * ZOOM)));
+    applyZoom(count >= wins.length ? p : 0);
+  }
+
+  function applyZoom(p) {
+    if (p < 0.97 && userInput) armed = true;
+    if (p <= 0) {
+      desk.classList.remove("zooming");
+      last.style.removeProperty("transform");
+      desk.style.removeProperty("--zoom");
+      return;
+    }
+    desk.classList.add("zooming");
+    desk.style.setProperty("--zoom", String(p));
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    const w = last.offsetWidth;
+    const h = last.offsetHeight;
+    // 쉬는 자리: 독 바로 위 가운데(아래 끝 = sh - 100). 목표: 화면 가운데에서 화면을 덮을 만큼
+    const restCenter = sh - 100 - h / 2;
+    const fill = Math.max(sw / w, sh / h) * 1.06;
+    const e = p * p; // 처음엔 천천히, 끝에 빠르게
+    const dy = (sh / 2 - restCenter) * Math.min(1, p * 1.6);
+    last.style.transform = `translateY(${dy}px) scale(${1 + (fill - 1) * e})`;
+    if (p >= 1 && armed && !leaving && !desk.classList.contains("is-editing")) {
+      leaving = true;
+      window.location.assign(home);
+    }
+  }
+
+  // 창 i가 가장 최근에 열린 창이 되는 스크롤 위치
+  function scrollToWindow(i) {
+    const deskTop = desk.getBoundingClientRect().top + window.scrollY - headerHeight();
+    window.scrollTo({ top: deskTop + i * window.innerHeight * STEP + 1, behavior: "smooth" });
+  }
+
+  function setMode() {
+    pinned = wide.matches;
+    desk.classList.toggle("desk-pinned", pinned);
+    if (pinned) {
+      if (io) {
+        io.disconnect();
+        io = null;
+      }
+      desk.classList.remove("js-desk");
+      const head = headerHeight();
+      desk.style.setProperty("--desk-top", `${head}px`);
+      desk.style.setProperty("--desk-vw", `${document.documentElement.clientWidth}px`);
+      const extra = ((wins.length - 1 + HOLD) * STEP + ZOOM + 0.15) * 100;
+      desk.style.setProperty("--desk-height", `calc(100vh - ${head}px + ${extra}vh)`);
+      update();
+      return;
+    }
+    // 차례로 놓인 창: 화면에 들어오면 열림 (창 크기가 바뀌어 다시 불려도 감시는 하나만)
+    desk.style.removeProperty("--desk-height");
+    wins.forEach((w) => w.classList.remove("is-min"));
+    last.style.removeProperty("transform");
+    desk.classList.remove("scrolled", "all-open", "zooming");
+    if (!("IntersectionObserver" in window)) return;
+    if (io) io.disconnect();
+    desk.classList.add("js-desk");
+    wins[0].classList.add("is-open");
+    io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("is-open");
+          io.unobserve(e.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
+    wins.slice(1).forEach((w) => {
+      if (!w.classList.contains("is-open")) io.observe(w);
+    });
+  }
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", () => {
+    setMode();
+    update();
+  });
+  dockItems.forEach((b) => b.addEventListener("click", () => scrollToWindow(Number(b.dataset.win))));
+
+  // 사용자가 직접 움직였을 때만 홈 이동을 허용 (스크롤 위치 복원으로 끝에 와 있는 경우는 제외)
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((t) =>
+    window.addEventListener(t, () => (userInput = true), { passive: true })
+  );
+  // 홈에서 뒤로 왔을 때: 처음부터 다시
+  if ("scrollRestoration" in history && wide.matches) history.scrollRestoration = "manual";
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    leaving = false;
+    armed = false;
+    userInput = false;
+    window.scrollTo(0, 0);
+    update();
+  });
+
+  setMode();
+
+  // 주소에 #칸이름이 있으면 그 창이 열리는 위치로
+  if (location.hash && pinned) {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const idx = el ? wins.indexOf(el.closest(".desk-window")) : -1;
+    if (idx > 0) scrollToWindow(idx);
+  }
+})();
