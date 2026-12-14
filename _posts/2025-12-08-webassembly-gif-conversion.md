@@ -8,7 +8,7 @@ category: "기술 설명"
 tags: [WebAssembly, gifski, 브라우저, 개인정보, 개발]
 excerpt: "파일을 올리지 않는데 어떻게 GIF가 나오는지, 이 사이트 코드가 실제로 하는 일을 순서대로 적었습니다. 정말 업로드가 안 되는지 직접 확인하는 방법도 같이 넣었습니다."
 description: "Video to GIF가 서버 업로드 없이 브라우저 안에서 동영상을 GIF로 바꾸는 과정과, 개발자 도구로 업로드가 없는지 직접 확인하는 방법"
-image: /assets/img/og-image.png
+image: /assets/img/how-it-works-frames.jpg
 redirect_from:
   - /기술 설명/2025/12/08/webassembly-gif-conversion/
   - /기술 설명/2025/01/14/webassembly-gif-conversion/
@@ -23,6 +23,15 @@ permalink: /blog/how-browser-conversion-works/
 
 ## 순서대로 보면
 
+전체 흐름을 그림으로 먼저 보면 이렇습니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/how-it-works-flow.png" alt="내 브라우저라고 적힌 큰 상자 안에 영상 열기, 장면 뽑기, 글자 얹기, GIF로 굽기, 저장의 다섯 단계가 위에서 아래로 이어져 있다. 오른쪽 사이트 서버로 가는 화살표에는 X 표시와 함께 영상 업로드 없음이라고 적혀 있고, 서버에서 브라우저로 오는 화살표에는 처음 한 번 인코더(.wasm) 내려받기라고 적혀 있다" width="1200" height="1604" loading="lazy" style="max-width:560px">
+    <figcaption>다섯 단계 모두 브라우저 안에서 일어납니다. 서버에서는 처음 한 번 인코더 파일을 받을 뿐, 영상을 보내는 단계는 없습니다.</figcaption>
+  </figure>
+</div>
+
 ### 1. 영상 열기
 
 파일을 고르면 브라우저가 그 파일을 가리키는 임시 주소(`blob:`로 시작하는 주소)를 만들고, 페이지 안에 숨겨 둔 `<video>` 태그에 연결합니다. 이 주소는 내 브라우저 안에서만 통하는 주소라서, 다른 사람이 열어도 아무것도 안 나옵니다.
@@ -30,6 +39,15 @@ permalink: /blog/how-browser-conversion-works/
 ### 2. 장면 뽑기
 
 영상을 프레임 간격만큼씩 건너뛰면서(화질 단계에 따라 0.04~0.2초) 그 시점으로 이동시키고, 화면을 `<canvas>`에 그린 다음 PNG 이미지로 떠 둡니다. 4.5초 영상을 "균형" 단계(간격 0.1초)로 만들면 45장이 생기는 식입니다. 간격과 크기는 영상 길이·해상도와 고른 단계를 보고 자동으로 정해지고, 크기 조절도 여기서 같이 됩니다. 캔버스에 그릴 때 원하는 크기로 그리는 거라 별도 처리 과정은 없습니다.
+
+실제로 뽑힌 장면을 보면 이렇습니다. 후지산이 보이는 창가 영상(1920×1080)을 '균형' 단계로 바꾼 GIF에는 0.1초마다 한 장씩 모두 43장이 들어 있었고, 크기는 540×304로 줄어 있었습니다. 그중 0.5초마다 하나씩 꺼내 놓았습니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/how-it-works-frames.jpg" alt="GIF에서 꺼낸 장면 여덟 장을 두 장씩 네 줄로 놓은 그림. 1번째 0.0초부터 36번째 3.5초까지 0.5초 간격이며, 첫 장면은 창에 가까이 붙어 있고 0.5초부터 창밖으로 후지산이 보이면서 화면이 조금씩 넓어진다" width="864" height="1158" loading="lazy" style="max-width:560px">
+    <figcaption>변환기가 뽑은 43장 중 여덟 장 (번호는 GIF 안의 순서)</figcaption>
+  </figure>
+</div>
 
 ### 3. 글자 얹기 (텍스트를 넣었을 때만)
 

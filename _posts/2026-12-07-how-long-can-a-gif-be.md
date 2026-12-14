@@ -7,6 +7,7 @@ category: "GIF 제작 가이드"
 tags: [GIF길이, 움짤길이, GIF용량, 디스코드GIF, 트위터GIF, 슬랙이모지]
 excerpt: "GIF 파일 자체에는 길이 제한이 없지만, 올리는 곳마다 용량 제한이 있습니다. 디스코드·X·깃허브와 이모지에 가로 크기별로 몇 초까지 들어가는지 직접 만든 GIF 용량으로 계산했습니다."
 description: "GIF 최대 길이 정리: GIF 형식에는 시간 제한이 없고 실제 한계는 업로드 용량입니다. 디스코드(20MB), X(15MB·350장), 깃허브(10MB), 슬랙·디스코드 이모지에 들어가는 길이를 실측 용량으로 계산한 글."
+image: /assets/img/how-long-gif-by-platform.png
 permalink: /blog/how-long-can-a-gif-be/
 ---
 
@@ -15,6 +16,15 @@ permalink: /blog/how-long-can-a-gif-be/
 ## GIF 형식에는 길이 제한이 없습니다
 
 GIF는 여러 장의 장면을 이어 붙이고, 장마다 보여 줄 시간을 적어 둔 파일입니다. 형식에는 장면 수 제한이 없고, 한 장을 최대 655.35초까지 보여 줄 수도 있습니다. 보여 줄 시간을 100분의 1초 단위의 16비트 숫자로 저장하기 때문입니다. 이론상으로는 몇 시간짜리 GIF도 만들 수 있습니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/how-long-gif-frames-delays.png" alt="540×304 후지산 GIF에서 1, 2, 3, 37번째 장면을 나란히 놓고 각 장면 아래에 저장된 시간 0.10초를 적은 그림. 아래에 합계 37장 × 0.10초 = 3.7초 재생, 반복 횟수 무한 반복이라고 적혀 있습니다" width="1200" height="548" loading="lazy">
+    <figcaption>이 사이트의 GIF 자르기 예시로 만든 후지산 GIF를 열어, 장면마다 적힌 시간을 그대로 읽었습니다</figcaption>
+  </figure>
+</div>
+
+GIF의 재생 길이는 이렇게 장면마다 적힌 시간을 더한 값입니다. 이 GIF는 37장 모두 0.10초라 3.7초입니다. 장면 수를 늘리거나 장면마다 시간을 길게 적으면 그만큼 길어집니다.
 
 발목을 잡는 건 용량입니다. GIF는 장면을 거의 한 장씩 따로 압축하고, 바뀌지 않는 부분을 아끼는 방법도 단순합니다. 그래서 1초 늘릴 때마다 파일이 그만큼 커집니다. 같은 장면도 GIF로 만들면 MP4보다 몇 배는 커지는 게 보통입니다. 실제로는 10초만 넘어도 긴 GIF입니다.
 
@@ -40,6 +50,13 @@ GIF는 여러 장의 장면을 이어 붙이고, 장마다 보여 줄 시간을 
 | [디스코드](/blog/discord-gif-size-limit/) 채팅 (무료) | 20MB | 약 6초 | 약 17초 | 약 30초 |
 | [X(트위터)](/blog/twitter-gif-size-limit/) | 15MB, 350장 | 약 4.8초 | 약 12초 | 약 22초 |
 | [깃허브](/blog/github-gif/) 이슈·README | 10MB | 약 3초 | 약 8초 | 약 15초 |
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/how-long-gif-by-platform.png" alt="디스코드 채팅(무료 20MB), X(15MB), 깃허브(10MB)에 가로 900px, 540px, 400px GIF가 몇 초까지 들어가는지 묶음 막대로 비교한 차트. 디스코드 약 6·17·30초, X 약 4.8·12·22초, 깃허브 약 3·8·15초" width="1200" height="844" loading="lazy">
+    <figcaption>위 표를 막대로 그렸습니다. 같은 제한이라도 900px과 400px은 들어가는 길이가 5배 가까이 차이 납니다</figcaption>
+  </figure>
+</div>
 
 X에는 제한이 하나 더 있습니다. **장면 350장**입니다. 초당 10장이면 35초라서 위 크기에서는 15MB에 먼저 걸립니다. 하지만 초당 25장으로 부드럽게 만들면 14초에서 장면 수 제한에 걸립니다.
 

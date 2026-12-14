@@ -7,6 +7,7 @@ category: "GIF 제작 가이드"
 tags: [구글슬라이드, 파워포인트, PPT, PPTGIF, 움짤, GIF안움직임]
 excerpt: "구글 슬라이드와 파워포인트(PPT)에서 움직이는 GIF를 넣는 곳, 발표 중 GIF가 안 움직이는 경우(웹용 PowerPoint, 정지 GIF, Windows 애니메이션 설정), 슬라이드에 맞는 GIF 크기를 정리했습니다."
 description: "구글 슬라이드(컴퓨터에서 업로드, URL 사용, GIF 및 스티커 검색)와 파워포인트(Windows·Mac·웹)에 GIF 넣는 법, GIF가 안 움직이는 이유(웹용 PowerPoint는 GIF 재생 불가), 동영상으로 슬라이드용 GIF를 만드는 설정을 정리한 글."
+image: /assets/img/gif-in-slides-converter-balance.jpg
 permalink: /blog/gif-in-google-slides-powerpoint/
 ---
 
@@ -76,12 +77,28 @@ Windows에서는 **온라인 그림 삽입**(버전에 따라 **클립 아트 �
 | 540px | 5.20MB |
 | 400px | 2.96MB |
 
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/gif-in-slides-size-by-width.png" alt="4.5초 GIF 한 개의 용량을 가로 크기별 막대로 비교한 차트. 900px 13.98MB, 720px 9.12MB, 540px 5.20MB, 400px 2.96MB이고 540px 막대가 강조돼 있습니다" width="1200" height="580" loading="lazy">
+    <figcaption>위 표를 막대로 그렸습니다. 540px은 900px 용량의 40%가 안 됩니다</figcaption>
+  </figure>
+</div>
+
 900픽셀 GIF 몇 개만 넣어도 파일이 금방 커집니다. 그래서 슬라이드를 꽉 채우는 GIF가 아니면 저는 540픽셀로 만듭니다. 순서는 이렇습니다.
 
 1. [변환기](/)에 동영상을 넣습니다. 브라우저 안에서 변환돼서 파일이 어디에도 올라가지 않습니다.
 2. PC에서 처음 만들어지는 **균형** 단계(긴 쪽 540px, 초당 10장)가 대부분의 슬라이드에 맞습니다. 슬라이드를 꽉 채울 GIF라면 화질 눈금을 고사양 쪽으로 옮기세요.
 3. 짧게 만듭니다. **2~5초**면 됩니다. 나머지는 [GIF 자르기](/gif-trim/)로 잘라 내세요.
 4. 구글 슬라이드는 **삽입 > 이미지 > 컴퓨터에서 업로드**, 파워포인트는 **삽입 > 그림**으로 넣습니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/gif-in-slides-converter-balance.jpg" alt="PC 크롬에서 후지산 영상을 넣었을 때 변환기 화면. 만들어진 GIF 아래에 GIF 다운로드 버튼과 화질 조절 탭이 있고, 화질 눈금이 가운데 '균형'에 놓여 있으며 맨 아래에 '540×304px · 4.3초 · 2.6MB'가 나옵니다" width="1480" height="1144" loading="lazy">
+    <figcaption>PC 크롬에 4.2초 가로 영상을 넣자마자 나온 화면. 눈금은 '균형', 결과는 540×304px · 4.3초 · 2.6MB입니다</figcaption>
+  </figure>
+</div>
+
+2번에서 말한 **균형** 단계가 이 화면입니다. 따로 손대지 않아도 가로 540픽셀로 만들어지고, 맨 아래 줄에서 용량을 바로 확인할 수 있습니다. 같은 540픽셀이라도 용량은 영상 내용에 따라 달라지니, 넣기 전에 이 줄을 한 번 보세요.
 
 ## 정리
 

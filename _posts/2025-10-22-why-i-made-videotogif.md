@@ -56,6 +56,15 @@ permalink: /blog/why-i-built-video-to-gif/
 - **설정은 알아서 맞춰 줍니다.** 처음에는 프레임 간격, 크기, 품질, FPS를 직접 넣게 했는데, 써 보니 숫자 네 개를 맞추는 것부터가 일이었습니다. 지금은 영상 길이와 해상도에 맞춰 자동으로 정하고, "저사양~고사양" 눈금 하나만 옮기면 되게 바꿨습니다. 각 단계가 어떻게 정해지는지는 [설정 정리 글]({% post_url 2025-10-30-gif-settings-guide %})에 적어 뒀습니다.
 - **무료입니다.** 서버에서 변환을 하지 않으니 운영비가 거의 안 듭니다. 사이트 유지를 위해 광고가 붙어 있지만, 기능을 막아 두는 일은 없을 것입니다.
 
+지금은 영상을 고르면 아래처럼 GIF가 바로 만들어지고, 설정 칸에는 눈금 하나만 남아 있습니다. 숫자를 하나도 넣지 않고 나온 결과입니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/why-i-made-auto-settings.jpg" alt="변환기에 후지산이 보이는 창가 영상을 넣은 뒤의 화면. 만들어진 GIF 아래에 GIF 다운로드 버튼과 화질 조절, 텍스트, 자르기 탭이 있고, 저사양부터 고사양까지의 눈금이 균형에 놓여 있으며 540×304px · 4.3초 · 2.6MB라고 표시되어 있다" width="795" height="1191" loading="lazy" style="max-width:420px">
+    <figcaption>1920×1080 영상을 넣자 '균형' 단계로 바로 만들어진 화면 (540×304px · 4.3초 · 2.6MB)</figcaption>
+  </figure>
+</div>
+
 ## 기술적으로는 어떻게?
 
 처음에는 ffmpeg를 WebAssembly로 컴파일한 ffmpeg.wasm을 생각했는데, 여러 방법을 직접 비교해 보다가 지금은 **gifski**라는 GIF 인코더를 쓰고 있습니다. 색감 차이가 꽤 났습니다. 그 과정은 개발기에 정리해 두었습니다.
@@ -73,6 +82,15 @@ permalink: /blog/why-i-built-video-to-gif/
 - 정사각형, 세로형 같은 비율 프리셋
 - 여러 파일 한 번에 변환
 - GIF 합치기
+
+GIF 자르기는 이렇게 생겼습니다. 아래 띠에서 양쪽 손잡이를 끌어 남길 구간을 고르면, 빗금 친 부분이 잘려 나갑니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/why-i-made-gif-trim.jpg" alt="GIF 자르기 화면. 위에 후지산 창가 GIF 미리보기와 재생 막대가 있고, 아래 장면 띠의 양쪽 끝이 빨간 빗금으로 표시되어 있으며, 구간 남기기 단추, 재생 속도 0.5X부터 3X까지의 단추, 원본 길이 4.3초에서 지금 길이 2.3초라는 표시가 보인다" width="795" height="1158" loading="lazy" style="max-width:420px">
+    <figcaption>4.3초짜리 GIF의 앞뒤를 잘라 2.3초만 남기는 중인 GIF 자르기 화면</figcaption>
+  </figure>
+</div>
 
 써 보시다가 "이게 있으면 좋겠다" 싶은 기능이 생기면 알려 주세요. 요청이 많은 것부터 하나씩 만들어 보겠습니다.
 

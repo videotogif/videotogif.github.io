@@ -8,7 +8,7 @@ category: "GIF 제작 가이드"
 tags: [GIF, MP4, WebP, 포맷비교, videotogif]
 excerpt: "움직이는 걸 보여 줘야 할 때 GIF와 MP4 중 무엇을 고를지. 용량, 호환성, 자동 재생 기준으로 정리했습니다."
 description: "GIF와 MP4(동영상) 중 무엇을 써야 할지 용량, 호환성, 자동 재생, 화질 기준으로 정리한 글"
-image: /assets/img/og-image.png
+image: /assets/img/gif-vs-video-size.png
 redirect_from:
   - /gif 제작 가이드/2025/11/26/gif-vs-video/
 permalink: /blog/gif-vs-video/
@@ -26,6 +26,17 @@ permalink: /blog/gif-vs-video/
 ## GIF가 큰 이유
 
 GIF는 1987년에 나온 이미지 포맷입니다. 한 장에 최대 256색만 쓸 수 있고, 장면과 장면 사이에서 바뀐 부분만 똑똑하게 저장하는 압축이 거의 없습니다. 반면 MP4 같은 동영상 포맷은 바로 그 "바뀐 부분만 저장"이 핵심이라, 같은 장면이면 보통 MP4가 훨씬 작습니다.
+
+얼마나 차이 나는지 후지산이 보이는 창가 영상(1920×1080, 4.2초)으로 직접 만들어 봤습니다. 크기는 모두 가로 540px로 맞췄습니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/gif-vs-video-size.png" alt="같은 영상을 GIF와 MP4로 만든 용량을 비교한 막대그래프. 이 사이트 변환기 GIF 2.6MB, ffmpeg GIF 4.1MB, ffmpeg MP4 초당 10장 138KB, 초당 30장 164KB" width="1280" height="936" loading="lazy" style="max-width:640px">
+    <figcaption>GIF는 2.6MB(이 사이트 변환기)와 4.1MB(ffmpeg), MP4는 초당 30장으로 만들어도 164KB였습니다.</figcaption>
+  </figure>
+</div>
+
+MP4는 장면 수가 세 배인데도 변환기로 만든 GIF의 16분의 1 정도였습니다. 장면 사이에 바뀐 부분만 저장하느냐 아니냐가 이만큼 차이를 만듭니다.
 
 [FFmpeg 글]({% post_url 2025-10-25-4 %})에서 아무 옵션 없이 GIF로 바꿨더니 83.6MB가 나왔던 것도 같은 이유입니다. 팔레트를 잘 잡으면 많이 줄어들긴 하지만, 길이가 길어지면 결국 감당이 안 됩니다.
 
@@ -49,6 +60,21 @@ GIF는 그냥 이미지라서 이미지가 들어가는 곳이면 거의 다 됩
 - **소리가 필요한 경우**: GIF는 소리를 못 담습니다.
 - **노을, 피부, 그림자처럼 그라데이션이 많은 실사 영상**: 256색으로 줄이면 줄무늬가 생기기 쉽습니다.
 - **인스타그램, 유튜브 같은 동영상 중심 서비스**: 인스타그램 피드는 GIF 파일 업로드를 받지 않아서 어차피 동영상으로 올려야 합니다.
+
+그라데이션 차이는 위 용량 비교에 쓴 파일로도 확인할 수 있습니다. 두 파일에서 1초 지점의 같은 부분을 잘라 4배로 확대했습니다.
+
+<div class="gif-compare">
+  <figure>
+    <img src="/assets/img/gif-vs-video-crop-mp4.png" alt="MP4에서 자른 창가 왼쪽 벽 부분을 4배로 확대한 장면. 흰 김이 매끈하게 퍼져 있다" width="480" height="400" loading="lazy">
+    <figcaption>MP4 (ffmpeg H.264)</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/gif-vs-video-crop-gif.png" alt="같은 순간을 GIF에서 잘라 4배로 확대한 장면. 흰 김이 퍼진 부분에 잔 점들이 흩어져 자글자글해 보인다" width="480" height="400" loading="lazy">
+    <figcaption>GIF (이 사이트 변환기, 균형)</figcaption>
+  </figure>
+</div>
+
+GIF는 256색 안에서 부드러운 그라데이션을 내려고 색이 다른 점을 흩뿌려 섞는(디더링) 방식을 써서, 뿌연 벽이 자글자글해졌습니다. 이 영상은 확대하지 않으면 잘 티가 안 나는 정도였지만, 그라데이션이 화면의 대부분을 차지하는 영상일수록 이렇게 자글자글한 부분도 넓어집니다.
 
 ## 내 사이트에 직접 넣는다면
 
