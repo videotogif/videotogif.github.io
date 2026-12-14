@@ -8,6 +8,79 @@ description: "Turn a video into a 16×16, 32×32 or 64×64 pixel art GIF, or a p
 permalink: /en/pixel-gif/
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I turn a photo into pixel art too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add a JPG, PNG, WebP or iPhone HEIC photo and you get one still piece of pixel art as a PNG. For photos, the Start, Length and Frames per second settings are hidden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn an animated GIF into a pixel GIF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A GIF is handled like a photo, as a single image, so you get one PNG. To make a moving pixel GIF, add the original video (MP4 and so on) instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it make a transparent background?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every cell in the result is filled with a color. When I added a PNG with a transparent background, the transparent part was painted deep navy. If you need transparency, erase the background color in an image editor after saving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why doesn't it use dithering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On purpose. Dithering mixes two colors in a dot pattern to fake an in-between color, but on a small grid like 16×16 those dots just look like noise, and in a video the pattern changes every frame and sparkles. So each cell gets exactly one palette color."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the saved GIF the same as the preview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The colors are the same, because the preview and the GIF share one palette. The preview is drawn while the video plays, though, and the GIF steps through exact times one frame at a time, so the moment each frame is taken can differ slightly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to make the GIF again after changing a palette color?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If you change a color after making it, the tool rebuilds the file right away by repainting the same frames with the new color, without pulling the frames again. If you changed other settings like size, length or frame rate, press Make again to apply them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my files uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Videos and photos are processed only inside your browser and never uploaded anywhere. The HEIC reader is loaded from this site and also runs in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My pixel display app won't take the GIF.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apps may limit the number of frames or the file size. Shorten the length or drop to 8 fps. In the example above, the 32×32 GIF was 36 frames and 11 KB at 12 fps, and 24 frames and 7 KB at 8 fps. Put the original-size file on the device, not the large one."
+      }
+    }
+  ]
+}
+</script>
+
 <div class="page-container">
   <header class="page-hero">
     <h1 class="page-title">Pixel GIF Maker</h1>
@@ -109,7 +182,7 @@ permalink: /en/pixel-gif/
   {% include ad-unit.html slot="home" %}
 
   <section class="zif-how-to zif-examples" id="examples">
-    <h2>Example: a Mt. Fuji clip at 16, 32 and 64 pixels</h2>
+    <h2>Example: one Mt. Fuji clip at different sizes, colors and frame rates</h2>
     <p>I used the same Mt. Fuji clip as the <a href="{{ '/en/mp4-to-gif/' | relative_url }}#examples">MP4 to GIF example</a> (1920×1080, 60 frames per second, 4.2 seconds). The first 0.6 seconds are washed out in white while the camera turns toward the window, so I moved only the start to 0.6 seconds. I kept the other starting settings (Fill (crop), Center, 3 seconds long, 12 frames per second, 16 colors, Vivid colors on) and changed only the size.</p>
     <div class="table-scroll">
       <table class="level-table">
@@ -137,6 +210,89 @@ permalink: /en/pixel-gif/
     </div>
     <p>At 16×16 all that's left is light blue sky on top, a dark wall below and the vertical window frame; Mt. Fuji blends into the sky. At 32×32 you get the texture of the clouds and the outline of the wall, but the mountain is just a small gray bump above the wall. Only at 64×64 does the snow-capped peak show up in white. The mountain is small in the shot, so after a square center crop it covers only a few cells. For scenery where the subject is small, go with 64×64. For 16×16, fill the frame with one object.</p>
     <p>All three sizes came out with 3 seconds × 12 frames per second = 36 frames. The camera keeps turning slowly, so every frame differs a little from the one before and none were merged. File size grows with the grid, but even 64×64 is 34 KB, so size is rarely a problem for a display device.</p>
+
+    <div class="ex-case">
+      <h3>Try 8, 16 and 32 colors</h3>
+      <p>At 64×64, the first size where the mountain shows up, I changed only the number of colors. Everything else is the same as above.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th>Colors</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
+          <tbody>
+            <tr><td>8</td><td>36</td><td>23 KB</td><td>512×512 · 275 KB</td></tr>
+            <tr><td>16 (default)</td><td>36</td><td>34 KB</td><td>512×512 · 415 KB</td></tr>
+            <tr><td>32</td><td>36</td><td>43 KB</td><td>512×512 · 519 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ex-media">
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64-8c.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 8 colors. The sky is painted in just light blue and white, and Mt. Fuji disappears into it">
+          <figcaption>8 colors · 23 KB</figcaption>
+        </figure>
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 16 colors. The snow on the peak shows as a white outline above the wall">
+          <figcaption>16 colors · 34 KB</figcaption>
+        </figure>
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64-32c.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 32 colors. The snowy mountain is clearly split into white and blue-gray">
+          <figcaption>32 colors · 43 KB</figcaption>
+        </figure>
+      </div>
+      <p>With 8 colors the sky gets only two shades, light blue and white, and the white snow on the mountain is grouped into the same colors as the sky, so Mt. Fuji disappears. With 16 colors the snow on the peak survives as a white outline. Only at 32 colors do the snowy part and the shaded slope split into white and blue-gray, so the mountain reads clearly. The wall below goes the same way: 8 colors paint it flat in two or three browns, while 32 colors add more steps of brown and more texture.</p>
+      <p>The file nearly doubled, from 23 KB at 8 colors to 43 KB at 32. A GIF stores a color number for every pixel, and with 8 colors each number is 3 bits while with 32 colors it's 5 bits, so there's more data before compression even starts. More colors also means fewer runs of the same color, so it compresses less. Pick 8 colors for a bold, simple retro look, 16 for most things, and 32 for scenery with lots of similar colors.</p>
+    </div>
+
+    <div class="ex-case">
+      <h3>Try it with Vivid colors off</h3>
+      <p>Same 64×64 with 16 colors, with only Vivid colors turned off. When it's on, the tool raises saturation 1.35× and contrast 1.12× before grouping the colors.</p>
+      <div class="ex-media">
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with Vivid colors on. The sky is clear light blue and the wall is dark brown">
+          <figcaption>On (default) · 34 KB</figcaption>
+        </figure>
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64-plain.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with Vivid colors off. The sky is a pale grayish blue and the wall is close to gray">
+          <figcaption>Off · 33 KB</figcaption>
+        </figure>
+      </div>
+      <p>With it off, the sky turns a pale, grayish blue and the brown wall goes close to gray. I measured the most-used colors in the middle frame, and the saturation of the wall's browns dropped to about half. Because the sky and the mountain both get paler, the mountain's outline shows a little more, but on a tiny screen the whole picture looks washed out. For real-world video, leave it on; turn it off only when you want to keep the original colors as they are.</p>
+      <p>In both results the window frame is painted mostly in a deep navy (RGB 15, 14, 27) rather than pure black. The rule that turns a near-black darkest color into deep navy applies whether Vivid colors is on or off.</p>
+    </div>
+
+    <div class="ex-case">
+      <h3>Try Show all instead of Fill</h3>
+      <p>At 64, I picked Show all instead of Fill (crop). The clip is 1920×1080, so the long side (width) gets 64 cells and the height gets 64 × 1080 ÷ 1920 = 36, giving a 64×36 GIF: 36 frames, 23 KB, and 512×288 · 284 KB for the large file.</p>
+      <div class="ex-media">
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF made with Fill (crop). Only the center square goes in, and the peak of Mt. Fuji shows">
+          <figcaption>Fill (crop) 64×64 · 34 KB</figcaption>
+        </figure>
+        <figure>
+          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64x36.gif' | relative_url }}" width="64" height="36" loading="lazy" alt="64×36 pixel GIF. The whole frame fits, including the window frames on the left and right, and Mt. Fuji is barely visible">
+          <figcaption>Show all 64×36 · 23 KB</figcaption>
+        </figure>
+      </div>
+      <p>The whole frame fits, window frames on both sides included, but squeezing a wider view into the same 64 cells made Mt. Fuji almost invisible. Fill uses only the center 1080×1080, so the mountain comes out bigger. Use Show all when a square crop would cut off something important, or when you want to keep the feel of the whole scene.</p>
+    </div>
+
+    <div class="ex-case">
+      <h3>Try 4, 8, 12 and 24 frames per second</h3>
+      <p>At 32×32 with 16 colors, I changed only the frame rate. All four are 3 seconds long.</p>
+      <div class="table-scroll">
+        <table class="level-table">
+          <thead><tr><th>Frames per second</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
+          <tbody>
+            <tr><td>4</td><td>12</td><td>4 KB</td><td>256×256 · 44 KB</td></tr>
+            <tr><td>8</td><td>24</td><td>7 KB</td><td>256×256 · 88 KB</td></tr>
+            <tr><td>12 (default)</td><td>36</td><td>11 KB</td><td>256×256 · 132 KB</td></tr>
+            <tr><td>24</td><td>72</td><td>22 KB</td><td>256×256 · 264 KB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Frame count and file size grew almost in step with the frame rate. The camera never stops turning, so not a single frame was merged. A clip with still moments, like one shot on a tripod, gets frames merged and ends up smaller. The frame rate has nothing to do with the palette, so all four used exactly the same 16 colors.</p>
+    </div>
+
+    <p>Try it with your own video or photo. The button takes you up to the upload box.</p>
     <button type="button" class="ex-try" data-try>Try it</button>
   </section>
 
@@ -145,40 +301,188 @@ permalink: /en/pixel-gif/
     <ol class="how-to-steps">
       <li>
         <strong>Add a video or photo</strong>
-        <p>Drop a video or photo (JPG, PNG, HEIC) on the box above or click to choose one. It's processed inside your browser and never uploaded.</p>
+        <p>Drop a video or photo (JPG, PNG, WebP, HEIC) on the box above or click to choose one. It's processed inside your browser and never uploaded.</p>
       </li>
       <li>
         <strong>Pick the size and the moment</strong>
         <p>Choose 16×16, 32×32 or 64×64 to match your display. Drag on the original to move the square that goes into the GIF, then set the start and length. The preview on the right loops the real result as you change things. Fewer colors give bolder, simpler pixel art.</p>
       </li>
       <li>
+        <strong>Touch up the palette (optional)</strong>
+        <p>Under the preview you'll see the colors in use, from darkest to lightest. Click one to swap it for another color, and the preview updates right away. You can make the sky bluer or the shadows purple, and Reset colors puts everything back.</p>
+      </li>
+      <li>
         <strong>Make and save</strong>
-        <p>Press Make and save it. You get the original-size file and a large copy with each pixel scaled up.</p>
+        <p>Press Make and save it. You get the original-size file and a large copy with each pixel scaled up. If you change a palette color after making it, the file is rebuilt right away without pulling the frames again.</p>
       </li>
     </ol>
   </section>
 
   <section class="zif-how-to">
+    <h2>Settings at a glance</h2>
+    <p>Every control on the page in one place. Start, Length and Frames per second only appear for videos.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Setting</th><th>What it does</th><th>Options</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td>Size</td><td>The grid. Each cell becomes one pixel of the GIF.</td><td>16×16 · 32×32 · 64×64</td><td>16×16 (your last choice is remembered in this browser)</td></tr>
+          <tr><td>Fit</td><td>Fill (crop) cuts a square out of the original. Show all keeps the original shape with no cropping, with the long side at the size you picked.</td><td>Fill (crop) · Show all</td><td>Fill (crop)</td></tr>
+          <tr><td>Crop position</td><td>Moves the square left and right on a landscape video, or up and down on a portrait one. You can also drag on the original. Shown only with Fill when the original isn't square.</td><td>0–100% (1% steps)</td><td>Center (50%)</td></tr>
+          <tr><td>Start</td><td>Where the GIF begins.</td><td>0 s to just before the end (0.1 s steps)</td><td>0 s</td></tr>
+          <tr><td>Length</td><td>How much time goes into the GIF. If it runs past the end of the video, it stops at the end.</td><td>0.5–10 s (0.5 s steps)</td><td>3 s</td></tr>
+          <tr><td>Frames per second</td><td>How many frames go into each second. Frame count = length × frames per second.</td><td>4 · 8 · 12 · 24</td><td>12</td></tr>
+          <tr><td>Colors</td><td>The size of the palette. Every frame shares these colors.</td><td>8 · 16 · 32</td><td>16</td></tr>
+          <tr><td>Vivid colors</td><td>Raises saturation 1.35× and contrast 1.12× before grouping colors.</td><td>On · Off</td><td>On</td></tr>
+          <tr><td>Palette</td><td>Click a color to change it. Reset colors puts them back.</td><td>One swatch per color</td><td>Picked automatically</td></tr>
+          <tr><td>Save GIF</td><td>The original-size file, one pixel per cell. Use it on a device. Photos are saved as PNG.</td><td>Same as the size (e.g. 64×64)</td><td>-</td></tr>
+          <tr><td>Save large</td><td>Each cell scaled up by a whole number. Use it for chats and social media.</td><td>16×16 → 256×256<br>32×32 → 256×256<br>64×64 → 512×512</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Changing Size, Fit, Crop position, Start, Length, Colors or Vivid colors makes the tool look at the clip again and pick a new palette. Frames per second has nothing to do with the palette, so the colors stay put when you change it. Colors you edited carry over to a new palette if it still has a color almost the same as the original one; otherwise they go back to normal.</p>
+    <p>With Show all, a vertical video at 64 comes out as something like 36×64, with the long side at 64, and the large file is scaled 8× to 288×512. If you need an exact square for your screen, use Fill.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Which size for what</h2>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Size</th><th>Cells</th><th>Save large</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td>16×16</td><td>256</td><td>256×256</td><td>16×16 displays, emoji, one simple shape</td></tr>
+          <tr><td>32×32</td><td>1,024</td><td>256×256</td><td>32×32 displays, emoji, pets and characters, game art</td></tr>
+          <tr><td>64×64</td><td>4,096</td><td>512×512</td><td>64×64 displays, profile pictures, people from the chest up, scenery</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Pixel displays.</strong> Match the size to the number of LEDs on your screen. The product page lists it as 16×16, 32×32 or 64×64, and some devices have it right in the name, like the Divoom Pixoo-64. Making it at the same size lets you see in the preview exactly which color each pixel will be. Put the original-size file on the device. Displays like Divoom load GIFs through their app, and apps may limit the number of frames or the file size, so if it won't load, shorten it or drop to 8 fps.</p>
+    <p><strong>Slack and Discord emoji.</strong> Emoji show up about the size of a letter inside a message, so the detail of 64×64 is mostly lost. Make it at 16×16 or 32×32 with Fill (square), and upload the large file. In the example above, the 16×16 large file is 256×256, 36 frames and 97 KB, which fits both Slack's guideline (128 KB or less recommended, 50 frames max) and the 256 KB usually quoted for Discord emoji. The 32×32 large file is 132 KB, a little over Slack's recommendation, but at 8 fps it came out at 88 KB. Slack allows 50 frames, so at 12 fps the limit is 4 seconds (48 frames).</p>
+    <p><strong>Profile pictures and icons.</strong> Add a photo, make it at 32×32 or 64×64, and use the large PNG (256×256 or 512×512). Faces start to be recognizable at 32×32, and 64×64 is better if you want the expression to show. If you upload the tiny original-size file, the app scales it up smoothly and the pixel edges blur. Many sites crop profile pictures into a circle, so keep your subject in the middle.</p>
+    <p><strong>Game characters and items.</strong> 16×16 and 32×32 have long been common sizes for game characters and items (sprites). This tool doesn't make transparent backgrounds, though, so to use the result in a game you'll need to erase the background in an image editor. Changing the palette to match your other game art makes it easier to keep working on it.</p>
+    <p><strong>Scenery.</strong> As in the example, a landscape with a small subject only reads at 64×64. Going up to 32 colors separates similar colors like sky and mountain.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Videos that turn into good pixel art</h2>
+    <ul>
+      <li><strong>Fill the square with your subject.</strong> Just like Mt. Fuji vanished at 16×16, anything small in the shot shrinks to a few cells and gets lost. Get closer when you shoot, or move the crop position so the subject is big.</li>
+      <li><strong>Pick scenes where the subject stands out in color.</strong> Similar colors get grouped into one. That's what happened in the 8-color example, where the snowy mountain was grouped into the same colors as the sky. A red mailbox under a blue sky, or a white ball on green grass, stays clear even with few colors.</li>
+      <li><strong>Go for simple, bold shapes.</strong> If you crop a 1080×1080 square down to 16×16, each cell covers about 67×67 pixels of the original (1080 ÷ 16 = 67.5). Thin wires, text and fine patterns are thinner than one cell, so they vanish or break up. At 16×16, faces and text are hard to read too.</li>
+      <li><strong>Bright, even light works best.</strong> In a dark or backlit video, most of the palette ends up as dark colors. Blown-out white areas, on the other hand, clump into one color. That's why the example skips the first 0.6 seconds, where the frame is washed out.</li>
+      <li><strong>Keep the camera still.</strong> On a tripod or leaning on something, the background cells stay the same color from frame to frame. This tool keeps the previous frame's color when it still fits well enough, and merges frames that don't differ by a single pixel, so both flicker and frame count go down. When the camera moves, like in the example, cells change a little in every frame and nothing gets merged.</li>
+      <li><strong>Choose a short, repeating motion.</strong> GIFs loop forever. Pick a stretch where the last frame looks like the first, like a wave of the hand or a blinking light, and it loops without a visible seam.</li>
+      <li><strong>You don't need a high-resolution original.</strong> Even at 64×64, the tool shrinks the chosen area to 512×512 before painting the cells. Anything bigger gets shrunk to the same size, so shooting in 4K won't make the pixels more detailed. A 60 fps video is also sampled only at the frame rate you pick.</li>
+    </ul>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>How this differs from just shrinking</h2>
+    <p>Shrinking a picture fills each cell with the average color of that area, so you get a blurry mosaic. This tool follows the rules pixel artists use, in this order.</p>
+    <ol>
+      <li><strong>Lock the palette first.</strong> It takes 12 frames spread evenly across your clip, collects their colors, and groups colors that look alike to the human eye into 8, 16 or 32. Every frame shares that one palette, so colors don't shift from frame to frame.</li>
+      <li><strong>One color per cell, the one that covers most of it.</strong> The picture is shrunk to 8 times the grid, then the 8×8 = 64 points inside each cell vote for a palette color, and the winner paints the cell. It isn't an average, so edges change cleanly from one cell to the next.</li>
+      <li><strong>Shift the hues a little.</strong> Light colors move up to 18° toward warm yellow and dark colors up to 16° toward cool blue. If the darkest color is close to black, it becomes a deep navy so shadows still have life.</li>
+      <li><strong>Clean up stray pixels.</strong> A cell whose top, bottom, left and right neighbors are all a different color looks like noise, so it takes the most common neighbor color.</li>
+      <li><strong>Cut down flicker.</strong> If the previous frame's color got at least 60% as many votes as the winner, the cell keeps the previous color. Calm backgrounds don't flicker from frame to frame.</li>
+      <li><strong>Merge identical frames.</strong> A frame that doesn't differ from the one before by a single pixel is merged into it and shown longer. Pauses in the motion get held, and you get fewer frames and a smaller file.</li>
+      <li><strong>Save without dithering.</strong> The GIF is written with the palette colors exactly, with no dot patterns. The large file scales each cell by a whole number too, so every cell is the same size.</li>
+    </ol>
+    <p>A table showing how a cell's color differs between averaging and picking the most common color is in the <a href="{% post_url 2026-11-16-en-photo-to-pixel-art %}">photo to pixel art guide</a>.</p>
+  </section>
+
+  <section class="zif-how-to">
     <h2>Good to know</h2>
     <ul>
-      <li>A photo becomes a single still piece of pixel art (PNG), with no motion. iPhone HEIC photos work as they are.</li>
-      <li>Show all keeps the video's own shape with no empty bars. A vertical video at 64 comes out as something like 36×64, with the long side at 64. If you need an exact square for your screen, use Fill.</li>
-      <li>16×16 is only 256 pixels, so faces and text are hard to read. Big, simple shapes with a clear color difference from the background work best. Move the square while watching the preview.</li>
       <li>Pixel animation is usually made at 12 frames per second, half of film's 24. 8 fps is the minimum that still reads as smooth, 4 fps is a deliberately choppy retro look, and 24 fps is overkill unless it's a fast effect like a splash. For a device, start with 12 fps and 2 to 4 seconds.</li>
-      <li>A frame that doesn't differ from the one before by a single pixel is merged into it and shown longer. Moments where motion stops get held, and you get fewer frames and a smaller file.</li>
-      <li>A plain resize just gives you a blurry mosaic. This tool follows the rules pixel artists use instead.
-        <ul>
-          <li>Colors from the whole clip are grouped into 8, 16 or 32, and every frame shares that one palette.</li>
-          <li>Each pixel takes the single color that covers most of it, not the average, so edges change cleanly from one pixel to the next.</li>
-          <li>Light colors shift slightly warm and dark colors slightly cool, and the darkest color is a deep navy instead of pure black.</li>
-          <li>Stray single pixels are cleaned up, and pixels that barely changed keep the previous frame's color to cut down flicker.</li>
-        </ul>
-      </li>
-      <li>Pixel displays like Divoom can load a GIF from their app. Making it at the same size as the screen lets you see exactly which color each pixel will be. Apps may limit the number of frames or the file size, so if it won't load, shorten it or drop to 8 fps.</li>
-      <li>Tips for turning a photo into pixel art, and for picking a photo that works, are in <a href="{{ '/en/blog/photo-to-pixel-art/' | relative_url }}">this guide</a>.</li>
-      <li>Need a regular-size GIF? Use the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a>.</li>
+      <li>GIFs store frame timing in hundredths of a second. At 12 fps one frame is 0.0833… seconds, which doesn't divide evenly, so the tool mixes 0.08 and 0.09 second frames to land exactly on 12 frames per second.</li>
+      <li>A photo becomes a single still piece of pixel art (PNG), with no motion. iPhone HEIC photos work as they are.</li>
+      <li>While you drag on the original, the preview is drawn with the current palette; when you let go, it picks a new palette for the new spot. That's why the colors may shift slightly after you release.</li>
+      <li>To turn just one moment of a video into a still piece of pixel art, save that frame as a PNG with <a href="{{ '/en/video-to-image/' | relative_url }}">Video to Image</a>, then add it here as a photo.</li>
     </ul>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Limits to know up front</h2>
+    <ul>
+      <li>There are three sizes only: 16×16, 32×32 and 64×64. Other grids like 48×48 or 128×128 aren't available.</li>
+      <li>One GIF can be up to 10 seconds long at up to 24 fps, so 240 frames at most.</li>
+      <li>There's no sound. GIF can't hold audio.</li>
+      <li>Videos your browser can't play won't open. Some HEVC (H.265) videos and ProRes MOV files are like that. Convert them to MP4 (H.264) first; the <a href="{{ '/en/mp4-to-gif/' | relative_url }}">MP4 to GIF</a> page explains how.</li>
+      <li>The result uses only the palette colors, so smooth gradients like a sky turn into a few steps. That's normal for pixel art, but if you need smooth gradients, the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a> is the better fit.</li>
+      <li>The large file's scale is fixed per size (16× or 8×). For a different scale, enlarge the original-size file in an image editor with nearest-neighbor scaling and the cells will stay sharp.</li>
+    </ul>
+  </section>
+
+  <section class="zif-faq-preview">
+    <h2>Pixel GIF Maker FAQ</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Can I turn a photo into pixel art too?</summary>
+        <p>Yes. Add a JPG, PNG, WebP or iPhone HEIC photo and you get one still piece of pixel art as a PNG. For photos, the Start, Length and Frames per second settings are hidden.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I turn an animated GIF into a pixel GIF?</summary>
+        <p>No. A GIF is handled like a photo, as a single image, so you get one PNG. To make a moving pixel GIF, add the original video (MP4 and so on) instead.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can it make a transparent background?</summary>
+        <p>No. Every cell in the result is filled with a color. When I added a PNG with a transparent background, the transparent part was painted deep navy. If you need transparency, erase the background color in an image editor after saving.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why doesn't it use dithering?</summary>
+        <p>On purpose. Dithering mixes two colors in a dot pattern to fake an in-between color, but on a small grid like 16×16 those dots just look like noise, and in a video the pattern changes every frame and sparkles. So each cell gets exactly one palette color.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the saved GIF the same as the preview?</summary>
+        <p>The colors are the same, because the preview and the GIF share one palette. The preview is drawn while the video plays, though, and the GIF steps through exact times one frame at a time, so the moment each frame is taken can differ slightly.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I have to make the GIF again after changing a palette color?</summary>
+        <p>No. If you change a color after making it, the tool rebuilds the file right away by repainting the same frames with the new color, without pulling the frames again. If you changed other settings like size, length or frame rate, press Make again to apply them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are my files uploaded to a server?</summary>
+        <p>No. Videos and photos are processed only inside your browser and never uploaded anywhere. The HEIC reader is loaded from this site and also runs in your browser.</p>
+      </details>
+      <details class="faq-item">
+        <summary>My pixel display app won't take the GIF.</summary>
+        <p>Apps may limit the number of frames or the file size. Shorten the length or drop to 8 fps. In the example above, the 32×32 GIF was 36 frames and 11 KB at 12 fps, and 24 frames and 7 KB at 8 fps. Put the original-size file on the device, not the large one.</p>
+      </details>
+    </div>
+    <div class="faq-cta">
+      <a href="{{ '/en/faq/' | relative_url }}" class="faq-link">More questions →</a>
+    </div>
+  </section>
+
+  <section class="zif-use-cases">
+    <h2>Related tools and guides</h2>
+    <div class="use-cases-grid">
+      <a class="use-case-card related-card" href="{% post_url 2026-11-16-en-photo-to-pixel-art %}">
+        <h3>👾 How to turn a photo into pixel art</h3>
+        <p>Why a plain resize turns into a blurry mosaic, and how to pick a photo that works.</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/' | relative_url }}">
+        <h3>🎬 Video to GIF converter</h3>
+        <p>For a regular-size GIF instead of a pixel grid.</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/video-to-image/' | relative_url }}">
+        <h3>🖼️ Video to Image</h3>
+        <p>Save any frame of a video as a full-resolution PNG or JPG.</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/mp4-to-gif/' | relative_url }}">
+        <h3>🎞️ MP4 to GIF</h3>
+        <p>The same Mt. Fuji clip as a high-quality GIF, plus what to do when an MP4 won't open.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-11-26-en-slack-gif-emoji %}">
+        <h3>💬 Slack GIF emoji</h3>
+        <p>How to make an animated emoji that fits 128 KB and 50 frames.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-11-11-en-discord-gif-size-limit %}">
+        <h3>🎮 Discord GIF size limits</h3>
+        <p>How to fit chat GIFs and emoji into Discord's limits.</p>
+      </a>
+    </div>
   </section>
 </div>
 
-<script type="module" src="{{ '/assets/js/pixel-gif.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/pixel-gif.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

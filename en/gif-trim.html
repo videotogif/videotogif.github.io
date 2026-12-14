@@ -8,6 +8,55 @@ description: "Keep only the part of a GIF you need, cut out a section in the mid
 permalink: /en/gif-trim/
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does trimming a GIF lower its quality?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The width, height and the picture in every frame are taken from the original as they are. But the GIF is re-encoded with gifski (quality 90) when it's saved, which picks the colors again, so it isn't a pixel-for-pixel copy of the original." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does trimming make the file smaller?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually, yes. Fewer frames means a smaller file, but because the GIF is re-encoded, the size isn't exactly proportional to the number of frames. In the first example on this page, cutting 14% of the frames made the file 32% smaller, because the frames cut were ones where the whole picture changed." }
+    },
+    {
+      "@type": "Question",
+      "name": "If I play a GIF at 2X, is the file half the size?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Speed only changes how long each frame is shown; the pictures stay the same, so the size barely changes. In the second example on this page, the 2X GIF went from 912 KB to 882 KB. The size only drops noticeably when frames get skipped, such as when a GIF that is already fast is set to 3X." }
+    },
+    {
+      "@type": "Question",
+      "name": "I picked 3X and it says frames were skipped. Is that a problem?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, it's on purpose. A GIF can't show a frame for less than 0.02 seconds, and if you write a shorter time, browsers actually play that frame slower, at 0.1 seconds. So some frames are skipped to reach the speed you picked. If you want to keep every frame, choose one step slower. The note disappears when nothing is skipped." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I trim a video (MP4) here?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This tool only takes GIF files. Turn the video into a GIF with the video to GIF converter first, then bring that GIF here to trim it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It works on a phone if the browser supports the feature that reads GIF frames (ImageDecoder). If it doesn't, a message appears as soon as you add a GIF; in that case, open the page in the latest Chrome or Edge on a computer. GIFs with many frames can be slow or stall on phones with little memory." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set how many times the GIF loops?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There's no setting for it. The GIF is always saved to loop forever, even if the original was set to play a fixed number of times." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my GIF uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The file never leaves your device. Reading the frames and making the new GIF both happen inside your browser." }
+    }
+  ]
+}
+</script>
+
 <div class="page-container">
   <header class="page-hero">
     <h1 class="page-title">Trim GIF · Change Speed</h1>
@@ -183,24 +232,162 @@ permalink: /en/gif-trim/
       </li>
       <li>
         <strong>Trim and save</strong>
-        <p>Each time you keep, cut, or change the speed, a new GIF is made right away. Save it with Download GIF.</p>
+        <p>Each time you keep, cut, or change the speed, a new GIF is made right away. Click Download GIF to save it as trimmed.gif.</p>
       </li>
     </ol>
   </section>
 
+  <section class="zif-how-to" id="settings">
+    <h2>Settings at a glance</h2>
+    <p>What each button and bar on the tool does, with its range and starting value. Every value here is taken from the tool's code.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Control</th><th>What it does</th><th>Range · default</th></tr></thead>
+        <tbody>
+          <tr><td>Upload box</td><td>Picks the GIF to trim. Every frame is read and laid out as a thumbnail strip on the timeline.</td><td>One GIF file. If you drop several, only the first is used.</td></tr>
+          <tr><td>Trim mode</td><td>"Keep range" keeps only the part you select. "Cut middle" removes the part you select and joins what comes before and after.</td><td>Starts on Keep range</td></tr>
+          <tr><td>Timeline handles</td><td>Set the start and end of the part to keep or remove. Whatever will be removed is shown with red stripes.</td><td>Move one frame at a time; the selected part is at least 2 frames. Keep range starts with the handles at both ends; Cut middle starts with roughly the middle third selected (for GIFs with 4 or more frames).</td></tr>
+          <tr><td>Check / trash button</td><td>Appears above the selected part. Click it to apply the edit and make a new GIF right away.</td><td>Hidden while the handles are still at both ends, or if fewer than 2 frames would be left.</td></tr>
+          <tr><td>Playback speed</td><td>Divides or stretches how long each frame is shown. Applies to both the preview and the GIF you save.</td><td>0.5X · 1X · 1.5X · 2X · 3X, default 1X. Resets to 1X when you add a new GIF.</td></tr>
+          <tr><td>Skipped-frames note</td><td>Tells you how many frames were skipped because they would have been shorter than 0.02 seconds at the speed you picked.</td><td>Only shown when frames are skipped</td></tr>
+          <tr><td>Original → Now</td><td>The length of the GIF you added, and the length of the GIF you'd get if you clicked the check or trash button now.</td><td>Shown to 0.1 s</td></tr>
+          <tr><td>Preview player</td><td>Plays or pauses the result; drag the bar to jump to any frame.</td><td>One frame per step; shows elapsed / total time</td></tr>
+          <tr><td>Undo</td><td>Takes back one applied trim at a time and makes the GIF again for that state.</td><td>No limit, all the way back to the GIF you added. It doesn't undo speed changes.</td></tr>
+          <tr><td>Download GIF</td><td>Saves the most recently made GIF.</td><td>Saved as trimmed.gif. Not shown if nothing has been trimmed and the speed is 1X, since there's nothing new to save.</td></tr>
+          <tr><td>Fixed values</td><td>Settings with no control.</td><td>Width and height same as the original, quality 90 (gifski), loops forever</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="zif-how-to">
-    <h2>Good to know</h2>
+    <h2>When this tool helps</h2>
+    <p><strong>Cutting dead time at the start or end.</strong> Many GIFs open with a shaky second after you hit record or end with the camera coming down. Nobody needs those frames, and as the first example above shows, frames where the whole picture changes are also the heaviest ones. In Keep range, move both handles at once and click the check a single time.</p>
+    <p><strong>Getting under an upload limit.</strong> Discord takes up to 20 MB on a free account, X (Twitter) allows 15 MB and 350 frames, and a Slack emoji can have at most 50 frames. The number of frames grows with length, so cutting length first gets you closer to a limit without touching quality. The limits are covered in the <a href="{% post_url 2026-11-11-en-discord-gif-size-limit %}">Discord</a>, <a href="{% post_url 2026-11-26-en-twitter-gif-size-limit %}">X (Twitter)</a> and <a href="{% post_url 2026-11-26-en-slack-gif-emoji %}">Slack emoji</a> guides. If you'd rather keep the full length and shrink size, frames and quality instead, use <a href="{{ '/en/gif-compress/' | relative_url }}">Compress GIF</a>.</p>
+    <p><strong>Choosing the first frame for email or slides.</strong> In some places, like Outlook depending on the recipient's settings, a GIF doesn't move and only its first frame shows. Then that one frame stands in for the whole GIF. Trim the start so it opens on a frame that explains itself, and the message still gets across when it's frozen. More in <a href="{% post_url 2026-12-02-en-gif-in-outlook-email %}">How to put a GIF in an Outlook email</a>; for slides, <a href="{% post_url 2026-12-02-en-gif-in-google-slides-powerpoint %}">the Google Slides and PowerPoint guide</a> suggests keeping GIFs to 2–5 seconds.</p>
+    <p><strong>Removing the waiting from a screen recording.</strong> When you record how to use an app, there's often a stretch in the middle where you wait for a page to load or hunt for a menu. Select it in Cut middle and delete it, and the steps before and after join up into a GIF that's easier to follow. The full process is in <a href="{% post_url 2026-11-11-en-screen-recording-to-gif %}">How to turn a screen recording into a GIF</a>.</p>
+    <p><strong>Slowing down a quick motion.</strong> For a hand movement or a click sequence that flies by, pick 0.5X. The pictures stay the same and each frame is shown twice as long. For a GIF that drags, 1.5X or 2X makes it shorter; if the original frames are 0.04 seconds or longer, every frame survives up to 2X (see the table below).</p>
+    <p><strong>Making the loop seamless.</strong> A GIF jumps back to the start when it ends. If the last frame looks very different from the first, you see a hard cut at that moment. The preview loops continuously, so nudge the end handle until the GIF ends on a frame that looks like its first one, and the seam becomes much less visible.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>What each speed does to frame timing</h2>
+    <p>The speed buttons never change the pictures, only how long each frame is shown. But GIF stores timing in steps of 0.01 seconds and can't show a frame for less than 0.02 seconds, so the result depends on the original frame timing. The table below was calculated by running this tool's speed code on GIFs where every frame has the same duration. The labels in brackets are the default settings of this site's converter levels.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Original frame time</th><th>0.5X</th><th>1.5X</th><th>2X</th><th>3X</th></tr></thead>
+        <tbody>
+          <tr><td>0.2 s (5 fps, level 1)</td><td>0.4 s</td><td>0.13–0.14 s</td><td>0.1 s</td><td>0.06–0.07 s</td></tr>
+          <tr><td>0.1 s (10 fps, levels 2–3)</td><td>0.2 s</td><td>0.06–0.07 s</td><td>0.05 s</td><td>0.03–0.04 s</td></tr>
+          <tr><td>0.05 s (20 fps, level 4)</td><td>0.1 s</td><td>0.03–0.04 s</td><td>0.02–0.03 s</td><td>0.02–0.03 s, 1 in 3 frames skipped</td></tr>
+          <tr><td>0.04 s (25 fps, level 5)</td><td>0.08 s</td><td>0.02–0.03 s</td><td>0.02 s</td><td>0.02–0.03 s, about 1 in 3 frames skipped</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A range like 0.13–0.14 s means the time doesn't divide evenly into 0.01-second steps, so the two values alternate. That keeps the total length within 0.01 seconds of the speed you picked.</p>
+    <p>The rule is simple: if the original frame time divided by the speed is 0.02 seconds or more, nothing is skipped. Frames of 0.04 seconds or longer all survive up to 2X, and frames of 0.06 seconds or longer survive up to 3X. At 0.5X every frame always stays and the GIF just gets twice as long. You don't need to know the original timing in advance: if any frames are skipped, the note under the speed buttons tells you how many.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Tips for a clean trim</h2>
     <ul>
-      <li>At 1X, the original duration of every frame is kept, so the trimmed GIF plays at the same speed as the original.</li>
-      <li>Changing the speed keeps the frames and size as they are. Only how long each frame is shown changes. Slowing down keeps the same number of frames and just makes the GIF longer.</li>
-      <li>A GIF can't show a frame for less than 0.02 seconds. So when you speed up a GIF that is already fast to 2x or 3x, some frames are skipped to reach that speed. The note under the speed buttons tells you how many.</li>
-      <li>The selected part is re-encoded, so the file size isn't exactly proportional to the original.</li>
-      <li>Reading GIF frames relies on a browser feature (ImageDecoder). It works best in the latest Chrome or Edge.</li>
-      <li>Don't have a GIF yet? Make one with the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a> first, then trim it here. Cutting the length is the most reliable way to shrink a GIF.</li>
+      <li><strong>Trim both ends in one go.</strong> Every click on the check or trash button makes the whole GIF again. Cutting the start and then the end means waiting twice, so in Keep range, move both handles first and click the check once. In the first example above, making one 540×304 GIF with 37 frames took 6.8 seconds.</li>
+      <li><strong>Hold the handle to see the exact frame.</strong> While you drag a handle, playback pauses and the large preview shows the frame under the handle. Thumbnails on the timeline are small and neighboring frames look alike, so watch the preview to land on the right one. When you let go, the preview goes back to the start of the result.</li>
+      <li><strong>Click the timeline to look at a frame.</strong> Clicking a frame that will be kept moves the preview there. Clicking a frame that will be removed pauses playback and shows just that frame.</li>
+      <li><strong>Remove several middle parts one at a time.</strong> After you click the trash button, the timeline is rebuilt from the frames that are left and the handles go back to both ends. Move them to the next part to remove and click again. Clicking the Cut middle button again re-selects the middle third.</li>
+      <li><strong>To save space, cut length rather than changing speed.</strong> Changing the speed leaves the pictures alone, so the file size barely moves. In the second example above, the 2X GIF went from 912 KB to 882 KB. Removing frames is what actually shrinks the file. More ways to cut size are in <a href="{% post_url 2026-11-11-en-reduce-gif-size %}">How to reduce GIF file size</a>.</li>
+      <li><strong>Made a mistake? Undo.</strong> Undo takes back one trim at a time. If you go all the way back to the original and the speed is 1X, there's nothing new to save, so the download button disappears.</li>
     </ul>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Limits and things to know</h2>
+    <ul>
+      <li><strong>GIF files only.</strong> Dropping an MP4 or WebP file does nothing. Turn videos into a GIF first with the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a> or <a href="{{ '/en/mp4-to-gif/' | relative_url }}">MP4 to GIF</a>. If you only need one still frame from a video, <a href="{{ '/en/video-to-image/' | relative_url }}">Video to Image</a> is the right tool.</li>
+      <li><strong>The result needs at least 2 frames.</strong> You can't trim down to a single frame, and a still, one-frame GIF has nothing to trim.</li>
+      <li><strong>Cut middle removes at least 2 frames at a time.</strong> The handles always select at least 2 frames, so you can't remove a single frame from the middle.</li>
+      <li><strong>At 1X, each frame keeps its original duration</strong>, so a trimmed GIF plays at the same speed as before. One exception: frames stored as 0 or 0.01 seconds are read as 0.1 seconds. Browsers also play such frames at 0.1 seconds, so the saved GIF runs at the speed you saw in your browser.</li>
+      <li><strong>The GIF is re-encoded when saved.</strong> Frame pictures and dimensions stay the same, but gifski picks the colors again at quality 90 to make the new GIF. So it isn't a pixel-for-pixel copy, and the file size isn't exactly proportional to the frames left. This tool can't make a GIF smaller in width or height; for that, use <a href="{{ '/en/gif-compress/' | relative_url }}">Compress GIF</a>.</li>
+      <li><strong>It always loops forever.</strong> That's true even if the original was set to play a fixed number of times.</li>
+      <li><strong>Long GIFs use a lot of memory.</strong> Every frame of your GIF is kept as a PNG, and when a new GIF is made, each frame is expanded to width × height × 4 bytes. By that math, an 87-frame 720×476 GIF takes about 119 MB for this step alone, and the data is copied into one block once more before it's handed to the encoder, so the real peak is more than twice that. A large GIF with hundreds of frames can freeze the tab or fail on a phone or an older computer with little memory. In that case, it's better to make the original GIF shorter or smaller first.</li>
+      <li><strong>Let it finish before clicking more.</strong> While a new GIF is being made, the mode buttons, the check and trash button, and Undo don't respond. You can change the speed while it's working, though: when the current GIF is done, it's made once more at the new speed.</li>
+      <li><strong>It needs a browser feature called ImageDecoder</strong> to read GIF frames. In a browser without it, a message appears as soon as you add a GIF and the frames aren't read. It works best in the latest Chrome or Edge.</li>
+      <li><strong>Nothing is uploaded.</strong> Reading the frames and making the new GIF both happen inside your browser. How to check this yourself is in <a href="{% post_url 2025-12-08-en-how-browser-conversion-works %}">How your browser makes a GIF without uploading anything</a>.</li>
+    </ul>
+  </section>
+
+  <section class="zif-faq-preview">
+    <h2>Trim GIF FAQ</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Does trimming a GIF lower its quality?</summary>
+        <p>The width, height and the picture in every frame are taken from the original as they are. But the GIF is re-encoded with gifski (quality 90) when it's saved, which picks the colors again, so it isn't a pixel-for-pixel copy of the original.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does trimming make the file smaller?</summary>
+        <p>Usually, yes. Fewer frames means a smaller file, but because the GIF is re-encoded, the size isn't exactly proportional to the number of frames. In the first example on this page, cutting 14% of the frames made the file 32% smaller, because the frames cut were ones where the whole picture changed.</p>
+      </details>
+      <details class="faq-item">
+        <summary>If I play a GIF at 2X, is the file half the size?</summary>
+        <p>No. Speed only changes how long each frame is shown; the pictures stay the same, so the size barely changes. In the second example on this page, the 2X GIF went from 912 KB to 882 KB. The size only drops noticeably when frames get skipped, such as when a GIF that is already fast is set to 3X.</p>
+      </details>
+      <details class="faq-item">
+        <summary>I picked 3X and it says frames were skipped. Is that a problem?</summary>
+        <p>No, it's on purpose. A GIF can't show a frame for less than 0.02 seconds, and if you write a shorter time, browsers actually play that frame slower, at 0.1 seconds. So some frames are skipped to reach the speed you picked. If you want to keep every frame, choose one step slower. The note disappears when nothing is skipped.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I trim a video (MP4) here?</summary>
+        <p>This tool only takes GIF files. Turn the video into a GIF with the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a> first, then bring that GIF here to trim it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work on a phone?</summary>
+        <p>It works on a phone if the browser supports the feature that reads GIF frames (ImageDecoder). If it doesn't, a message appears as soon as you add a GIF; in that case, open the page in the latest Chrome or Edge on a computer. GIFs with many frames can be slow or stall on phones with little memory.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I set how many times the GIF loops?</summary>
+        <p>There's no setting for it. The GIF is always saved to loop forever, even if the original was set to play a fixed number of times.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my GIF uploaded to a server?</summary>
+        <p>No. The file never leaves your device. Reading the frames and making the new GIF both happen inside your browser.</p>
+      </details>
+    </div>
+    <div class="faq-cta">
+      <a href="{{ '/en/faq/' | relative_url }}" class="faq-link">More questions →</a>
+    </div>
+  </section>
+
+  <section class="zif-use-cases">
+    <h2>Related tools and guides</h2>
+    <div class="use-cases-grid">
+      <a class="use-case-card related-card" href="{{ '/en/' | relative_url }}">
+        <h3>🎬 Video to GIF</h3>
+        <p>Turn MP4, MOV and WebM videos into GIFs, then fine-tune them here.</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/gif-compress/' | relative_url }}">
+        <h3>📦 Compress GIF</h3>
+        <p>Pick where you're posting, like Discord, X or a Slack emoji, and the GIF is fitted to that size limit.</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/mp4-to-gif/' | relative_url }}">
+        <h3>🎥 MP4 to GIF · high quality</h3>
+        <p>Make sharp GIFs from MP4, up to 900 pixels wide and 25 frames per second.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-11-11-en-reduce-gif-size %}">
+        <h3>📉 Reduce GIF size</h3>
+        <p>I made the same GIF 14 times and ranked what shrinks it most.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-12-02-en-how-long-can-a-gif-be %}">
+        <h3>⏱️ How long can a GIF be?</h3>
+        <p>How many seconds fit on Discord, X, GitHub and Slack, worked out from file sizes.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-11-26-en-slack-gif-emoji %}">
+        <h3>💬 Slack GIF emoji</h3>
+        <p>How to make an animated emoji that fits 128 KB and 50 frames.</p>
+      </a>
+    </div>
   </section>
 </div>
 
 <canvas id="trimCanvas" style="display:none;"></canvas>
 
-<script type="module" src="{{ '/assets/js/gif-trim.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/gif-trim.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

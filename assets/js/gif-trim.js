@@ -316,7 +316,7 @@ ready(() => {
     buildTimeline(); // 손잡이는 양 끝으로: 미리보기는 적용된 결과 전체를 재생
     updateTrimUI();
     resetPlayer();
-    await makeGif();
+    await requestMake(); // 만드는 중에 속도를 바꾸면 끝난 뒤 새 속도로 한 번 더
   }
   trimApply?.addEventListener("click", applyEdit);
 
@@ -328,7 +328,7 @@ ready(() => {
     buildTimeline();
     updateTrimUI();
     resetPlayer();
-    if (history.length || speed !== 1) await makeGif();
+    if (history.length || speed !== 1) await requestMake();
     else if (trimDownloadLink) trimDownloadLink.style.display = "none"; // 원본으로 돌아오면 받을 게 없음
   }
   trimUndo?.addEventListener("click", undo);

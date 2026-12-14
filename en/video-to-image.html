@@ -8,6 +8,60 @@ description: "Pick any frame from a video and save it as a PNG or JPG at the vid
 permalink: /en/video-to-image/
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What resolution are the captured images?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The video's own resolution. A 1080p video gives you 1920×1080, and a 4K (3840×2160) video gives you 3840×2160. It doesn't matter how small the video looks on screen or how narrow your window is, and there's no setting to shrink or enlarge the image." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my video uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The video only opens inside your browser, and the browser makes the image file itself. I loaded this page, switched the browser to offline, then opened a video and captured a frame, and everything still worked." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I extract many frames at once, like one every second?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There's no automatic extraction at fixed intervals; you click \"Capture this frame\" for each one. There's no limit on how many you capture, though, and the list stays when you open another video, so you can collect frames from several videos and save them together." }
+    },
+    {
+      "@type": "Question",
+      "name": "Will a vertical phone video be saved as a vertical image?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Videos shot vertically on a phone usually carry rotation information that tells players to turn them upright. I added 90-degree rotation information to a 1920×1080 landscape video and opened it in Chrome: it played vertically, and the capture was saved as a vertical 1080×1920 image. What you see in the player is what you get." }
+    },
+    {
+      "@type": "Question",
+      "name": "The 1 frame button doesn't change the picture, or skips two frames. Why?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Until the frame rate has been measured, or in browsers that can't measure it, the buttons assume 30 frames per second. A 60 fps video then moves two frames per click, and a 24 fps video sometimes stays on the same frame. Play the video for a second or two and pause; the tool measures the real frame rate while it plays. Videos with uneven frame timing, like some phone recordings, may still be off by one now and then, so just click once more." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are sound and subtitles included?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It's a still image, so there's no sound. Subtitles burned into the picture are included as they are; subtitles you turn on and off in a player are not." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the JPG quality?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. JPG is saved at a fixed quality of 92 out of 100. A 1920×1080 Mount Fuji frame came out at 2.5 MB as PNG and 255 KB as JPG, and I couldn't see a difference even at 2x zoom. If you need a smaller file, resize the saved image in a photo editor." }
+    },
+    {
+      "@type": "Question",
+      "name": "It says \"This browser can't open this video.\" What can I do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your browser can't play the video's compression format (codec). When I opened a ProRes MOV in Chrome on a Mac, this message appeared along with a suggestion to use Safari. On a Mac, open this page in Safari; otherwise, convert the video to an H.264 MP4 and try again." }
+    },
+    {
+      "@type": "Question",
+      "name": "My captured frames disappeared.",
+      "acceptedAnswer": { "@type": "Answer", "text": "Captured frames only live inside this page and aren't stored anywhere. They're gone when you reload or close the page, so save the ones you need with their save buttons right away." }
+    }
+  ]
+}
+</script>
+
 <div class="page-container">
   <header class="page-hero">
     <h1 class="page-title">Video to Image</h1>
@@ -92,6 +146,46 @@ permalink: /en/video-to-image/
     <button type="button" class="ex-try" data-try>Try it</button>
   </section>
 
+  <section class="zif-how-to zif-examples" id="example-landscape">
+    <h2>Example: capturing one frame from a 1080p 60 fps landscape video</h2>
+    <p>I opened the Mount Fuji clip from the <a href="{{ '/en/mp4-to-gif/' | relative_url }}#examples">MP4 to GIF example</a> (1920×1080, 60 fps, 4.2 seconds, H.264 MP4). I set the seek bar to 2.00 seconds, clicked "1 frame ▶" three times and "◀ 1 frame" once, and the time display read 2.03 → 2.04 → 2.06 → 2.04 seconds. The tool had measured 60 fps when the video opened, so each click moved 1/60 of a second (about 0.017 seconds). The display rounds to hundredths of a second, which is why the numbers change by 0.01 or 0.02. I then captured that 2.04-second frame once as PNG and once as JPG, in Chrome on a 2019 MacBook Pro (Intel i9).</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Format</th><th>Size</th><th>File size</th><th>File name</th></tr></thead>
+        <tbody>
+          <tr><td>PNG · lossless</td><td>1920×1080</td><td>2.5 MB</td><td>fuji_00-02-04.png</td></tr>
+          <tr><td>JPG · smaller</td><td>1920×1080</td><td>255 KB</td><td>fuji_00-02-04.jpg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The JPG came out at about one tenth the size of the PNG. How big the gap is depends on the scene, so if the place you're posting to has a size limit, check the file size: each capture shows its time, dimensions, format and file size right below it.</p>
+    <div class="ex-media">
+      <figure>
+        <img src="{{ '/assets/examples/fuji-capture.jpg' | relative_url }}" width="1920" height="1080" loading="lazy" alt="Mount Fuji seen through a hotel window, captured as a JPG">
+        <figcaption>The 2.04-second frame captured as JPG · 1920×1080 · 255 KB (the file exactly as the tool saved it)</figcaption>
+      </figure>
+    </div>
+
+    <div class="ex-case">
+      <h3>PNG and JPG side by side at 2x</h3>
+      <p>I cut the same 180×180-pixel area around the summit out of both captures and enlarged it 2x. Both crops are saved as lossless PNG so the comparison isn't blurred by another round of compression. I couldn't find a difference on the snowy ridges or the roof edge, and across the whole frame the two files differed by 0.9 on average (on a 0–255 scale per color channel).</p>
+      <p>The notice taped to the door on the right was unreadable even in the PNG. A capture can only give you what's in the video, so text that's blurry in the video won't become sharp by saving it as PNG.</p>
+      <div class="ex-media">
+        <figure>
+          <img src="{{ '/assets/examples/fuji-capture-zoom-png.png' | relative_url }}" width="360" height="360" loading="lazy" alt="Summit of Mount Fuji from the PNG capture, enlarged 2x">
+          <figcaption>PNG capture (2.5 MB), 2x zoom</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/examples/fuji-capture-zoom-jpg.png' | relative_url }}" width="360" height="360" loading="lazy" alt="Summit of Mount Fuji from the JPG capture, enlarged 2x">
+          <figcaption>JPG capture (255 KB), 2x zoom</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p>Try it with your own video. The button takes you back up to the upload box.</p>
+    <button type="button" class="ex-try" data-try>Try it</button>
+  </section>
+
   <section class="zif-how-to">
     <h2>How to save a frame from a video</h2>
     <ol class="how-to-steps">
@@ -111,16 +205,185 @@ permalink: /en/video-to-image/
   </section>
 
   <section class="zif-how-to">
+    <h2>Settings at a glance</h2>
+    <p>What you can choose and what's fixed in this tool, exactly as the page behaves.</p>
+    <div class="table-scroll">
+      <table class="level-table">
+        <thead><tr><th>Item</th><th>In this tool</th></tr></thead>
+        <tbody>
+          <tr><td>Input</td><td>One video file</td></tr>
+          <tr><td>Size or length limit</td><td>None</td></tr>
+          <tr><td>Navigation</td><td>Seek bar, ±1 s, ±1 frame</td></tr>
+          <tr><td>Frame step</td><td>Measured fps (30 until measured)</td></tr>
+          <tr><td>Time display</td><td>0.01 s steps</td></tr>
+          <tr><td>Formats</td><td>PNG (default), JPG</td></tr>
+          <tr><td>JPG quality</td><td>92, fixed</td></tr>
+          <tr><td>Output size</td><td>The video's own resolution</td></tr>
+          <tr><td>File name</td><td>videoname_00-02-04.png</td></tr>
+          <tr><td>Captures</td><td>No limit</td></tr>
+          <tr><td>Remembers</td><td>Last format chosen</td></tr>
+          <tr><td>Upload</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A little more detail: any video your browser can play works (MP4, MOV, WebM and so on), and if you drop several files, only the first one opens. The ±1 s and ±1 frame buttons pause the video and move it while paused. The frame step follows the frame rate measured from your video; before it's measured, or in browsers that can't measure it, 30 fps is assumed. The file name ends with the capture time in minutes, seconds and hundredths, and past one hour the hour comes first, as in trip_1-02-03-42.png. The newest capture goes on top, each with its own save and remove buttons. The last format you chose is remembered in this browser only.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>How to land on the exact frame</h2>
+    <p>A video is a run of still pictures, dozens per second. A 30 fps video gives you 30 different frames to choose from in every second. Narrow it down in this order and you'll get there quickly.</p>
+    <ol class="how-to-steps">
+      <li>
+        <strong>Get close with the seek bar</strong>
+        <p>Drag the bar, or play the video and pause near the moment you want. You can also click "Capture this frame" while the video is playing: it pauses the video and saves the frame it stopped on. But the video keeps moving while your hand reacts, so pause first if you want a precise moment.</p>
+      </li>
+      <li>
+        <strong>Look around with −1s and +1s</strong>
+        <p>These pause the video and jump one second at a time. Use them to go back when you've overshot, or to compare similar moments a second apart.</p>
+      </li>
+      <li>
+        <strong>Fine-tune with ◀ 1 frame and 1 frame ▶</strong>
+        <p>Each click moves to the neighboring frame. The tool lands in the middle of that frame rather than on its edge, so you don't get stuck on the same frame at a boundary.</p>
+      </li>
+      <li>
+        <strong>Check the time display</strong>
+        <p>The numbers between the buttons show the current time and the total length. They're in hundredths of a second, so on a 60 fps video they change by 0.01 or 0.02 per frame, and on very high frame rate video, such as 120 fps, they sometimes don't change at all for a single step. In that case, watch the picture instead.</p>
+      </li>
+    </ol>
+    <p><strong>How the frame step is set.</strong> Videos hold different numbers of frames per second (24, 30, 60 and so on). When you open a video, the tool quietly plays a hidden, muted copy for a moment (up to 3 seconds) to measure the gap between frames, and keeps refining the measurement while you play the video yourself. If the result is close to a common rate such as 23.976, 29.97 or 59.94, it snaps to that rate. Browsers without the feature that reports each displayed frame (requestVideoFrameCallback) fall back to 30 fps. Videos with uneven frame timing, like some phone recordings, may occasionally be off by one; just click again.</p>
+    <p><strong>Avoiding motion blur.</strong> Every frame is a picture taken over a short instant, so fast movement smears. The moments where motion changes direction, like a ball at the top of its arc or a head that has just stopped turning, are often the sharpest, so step back and forth around them and pick the clearest frame.</p>
+    <p><strong>Using the keyboard.</strong> The tool has no shortcuts of its own. Press Tab to move to a button and Enter or Space to press it. Keyboard controls of the video player itself vary by browser.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>PNG or JPG: which to choose</h2>
+    <p>Both formats are saved at the video's full resolution. The differences are file size and how much room you have for editing later. PNG keeps the frame exactly as it comes out of the video, so the file is large. JPG is compressed at quality 92, so it's much smaller and looks almost the same.</p>
+    <p><strong>JPG is better when you're</strong></p>
+    <ul>
+      <li>Posting to a chat app, blog or social network: smaller files upload faster, and you'll hardly see a difference.</li>
+      <li>Attaching it to an email or posting it somewhere with a size limit: in the Mount Fuji example, the JPG was about one tenth the size of the PNG.</li>
+    </ul>
+    <p><strong>PNG is better when you're</strong></p>
+    <ul>
+      <li>Cropping or retouching it in a photo editor and saving again: JPG loses a little more each time it's saved. Keep the lossless PNG as your original and pick the final format at the end.</li>
+      <li>Grabbing a screen recording frame full of text, tables or code: JPG can leave smudges around crisp text edges.</li>
+    </ul>
+    <p>Many chat apps recompress photos when you send them, so a PNG may not look any better than a JPG on the other end. If you're not sure, keep the default PNG, and capture again as JPG only if the file turns out too big where you're posting. The tool remembers the last format you chose in this browser, so it's already selected the next time you open the page.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>What people use it for</h2>
+    <ul>
+      <li><strong>Video thumbnails and cover images.</strong> Pick the frame you want as the cover when you post your own video. The image has no player controls on it and is full size, so you can use it as a thumbnail as is. If there's a size limit, JPG is the safe choice.</li>
+      <li><strong>Screenshots for blog posts and guides.</strong> Pull the exact moment an error message flashed or a menu was open out of a screen recording. You can record with the built-in Mac and Windows tools described in <a href="{% post_url 2026-11-11-en-screen-recording-to-gif %}">how to turn a screen recording into a GIF</a>. For text-heavy screens, use PNG.</li>
+      <li><strong>Reference stills for drawing or form checks.</strong> Step through a dance move, a workout form or an animal in motion one frame at a time and stop on the exact pose.</li>
+      <li><strong>The best shot from a video.</strong> Film kids or pets, where the right moment is hard to catch with a photo, then pick the frame where the eyes are open and the expression is right.</li>
+      <li><strong>Sharing a single scene.</strong> Send one frame instead of the whole video. As a JPG it's small enough to send right away.</li>
+      <li><strong>Material for pixel art.</strong> Drop a captured frame into the <a href="{{ '/en/pixel-gif/' | relative_url }}">Pixel GIF Maker</a> to turn it into 16×16, 32×32 or 64×64 pixel art.</li>
+    </ul>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>When a video won't open or a capture fails</h2>
+    <p>This tool takes frames out with your browser's built-in video player, so it can only open videos that browser can play. What matters is the compression format (codec) inside, more than the file extension (MP4, MOV and so on). MP4s saved as H.264 open in nearly every browser.</p>
+    <p><strong>"This browser can't open this video."</strong> If you're on a Mac in a browser other than Safari (Chrome, Edge and so on), the message suggests opening the page in Safari; elsewhere it suggests converting to MP4 (H.264). I saved one second of the Mount Fuji clip as a ProRes MOV and opened it in Chrome on a Mac, and this is the message I got. If a video won't open in Chrome (an iPhone MOV, for example), try Safari on a Mac or convert it to MP4 first. Ways to convert HEVC videos are in "When an MP4 won't open" on the <a href="{{ '/en/mp4-to-gif/' | relative_url }}">MP4 to GIF</a> page.</p>
+    <p><strong>"Couldn't read the length of this video."</strong> Some videos, like certain WebM files, don't store their length. The tool jumps to the end to find it, and shows this message if it can't within 4 seconds. Re-save the video with another program or convert it to MP4.</p>
+    <p><strong>"Couldn't capture this frame."</strong> Play the video for a moment and try again. Very large videos may also fail to turn into an image file, depending on your device's memory.</p>
+    <p><strong>HDR videos may look a little different.</strong> Even for high-dynamic-range video, like HDR clips shot on an iPhone, the PNG or JPG is saved in the standard (SDR) range, so brightness and color may look slightly different from what you saw in the player.</p>
+    <p><strong>Captures disappear when you close the page.</strong> Captured frames only live inside this page and aren't stored anywhere. Save the ones you need before you reload or close it. Opening another video doesn't clear the list.</p>
+  </section>
+
+  <section class="zif-how-to">
+    <h2>Your video never leaves your browser</h2>
+    <p>When you choose a video, your browser reads the file directly from your device and plays it. When you click "Capture this frame", the current frame is drawn onto a canvas inside the browser at the video's full size, then turned into a PNG or JPG file. No step in that process sends your file to a server.</p>
+    <p>You can check this yourself. I loaded this page, switched the browser to offline, then opened the Mount Fuji clip and captured a frame: the video opened and the PNG was saved as usual. Unlike the GIF converter, there's no encoder to download, so once the page has loaded it works without an internet connection. How to check with your browser's developer tools is explained in <a href="{% post_url 2025-12-08-en-how-browser-conversion-works %}">how your browser makes a GIF without uploading anything</a>.</p>
+    <p>The only thing this tool remembers is the last format you chose (PNG or JPG), stored in this browser. It doesn't keep your video or your captures.</p>
+  </section>
+
+  <section class="zif-how-to">
     <h2>Good to know</h2>
     <ul>
       <li>Unlike a screenshot, the picture has no play button or progress bar on it, and it's saved at the video's own resolution (for example 1920×1080), no matter how big your screen is.</li>
-      <li>PNG keeps the frame exactly as it comes out of the video, so the file is large. JPG is much smaller and looks almost the same. Use PNG if you'll edit it further, and JPG for chat apps and blogs.</li>
-      <li>The video itself is already compressed, so saving as PNG won't make the frame sharper than the video. Fast motion can look blurry, so step one frame at a time to find the clearest one.</li>
-      <li>The 1 frame buttons measure the video's frame rate (24, 30, 60 fps and so on) when you open it, so each click moves exactly one frame. Videos with uneven frame timing, like some phone recordings, may occasionally be off by one.</li>
-      <li>If a video won't open in Chrome (an iPhone MOV, for example), try Safari on a Mac or convert it to MP4 first.</li>
+      <li>The video itself is already compressed, so saving as PNG won't make the frame sharper than the video. Small blurry text or a distant sign in the video will be just as hard to read in the capture.</li>
+      <li>When you need a still image, capture it here rather than pulling it from a GIF. GIFs on this site are at most 900 pixels on the long side and have up to 256 colors per frame, so a capture straight from the full-size video is sharper.</li>
       <li>Want a short moving clip instead of a still? Use the <a href="{{ '/en/' | relative_url }}">video to GIF converter</a>.</li>
     </ul>
   </section>
+
+  <section class="zif-faq-preview">
+    <h2>Video to image FAQ</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What resolution are the captured images?</summary>
+        <p>The video's own resolution. A 1080p video gives you 1920×1080, and a 4K (3840×2160) video gives you 3840×2160. It doesn't matter how small the video looks on screen or how narrow your window is, and there's no setting to shrink or enlarge the image.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my video uploaded to a server?</summary>
+        <p>No. The video only opens inside your browser, and the browser makes the image file itself. I loaded this page, switched the browser to offline, then opened a video and captured a frame, and everything still worked.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I extract many frames at once, like one every second?</summary>
+        <p>There's no automatic extraction at fixed intervals; you click "Capture this frame" for each one. There's no limit on how many you capture, though, and the list stays when you open another video, so you can collect frames from several videos and save them together.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will a vertical phone video be saved as a vertical image?</summary>
+        <p>Yes. Videos shot vertically on a phone usually carry rotation information that tells players to turn them upright. I added 90-degree rotation information to a 1920×1080 landscape video and opened it in Chrome: it played vertically, and the capture was saved as a vertical 1080×1920 image. What you see in the player is what you get.</p>
+      </details>
+      <details class="faq-item">
+        <summary>The 1 frame button doesn't change the picture, or skips two frames. Why?</summary>
+        <p>Until the frame rate has been measured, or in browsers that can't measure it, the buttons assume 30 frames per second. A 60 fps video then moves two frames per click, and a 24 fps video sometimes stays on the same frame. Play the video for a second or two and pause; the tool measures the real frame rate while it plays. Videos with uneven frame timing, like some phone recordings, may still be off by one now and then, so just click once more.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are sound and subtitles included?</summary>
+        <p>It's a still image, so there's no sound. Subtitles burned into the picture are included as they are; subtitles you turn on and off in a player are not.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I change the JPG quality?</summary>
+        <p>No. JPG is saved at a fixed quality of 92 out of 100. A 1920×1080 Mount Fuji frame came out at 2.5 MB as PNG and 255 KB as JPG, and I couldn't see a difference even at 2x zoom. If you need a smaller file, resize the saved image in a photo editor.</p>
+      </details>
+      <details class="faq-item">
+        <summary>It says "This browser can't open this video." What can I do?</summary>
+        <p>Your browser can't play the video's compression format (codec). When I opened a ProRes MOV in Chrome on a Mac, this message appeared along with a suggestion to use Safari. On a Mac, open this page in Safari; otherwise, convert the video to an H.264 MP4 and try again.</p>
+      </details>
+      <details class="faq-item">
+        <summary>My captured frames disappeared.</summary>
+        <p>Captured frames only live inside this page and aren't stored anywhere. They're gone when you reload or close the page, so save the ones you need with their save buttons right away.</p>
+      </details>
+    </div>
+    <div class="faq-cta">
+      <a href="{{ '/en/faq/' | relative_url }}" class="faq-link">See more questions →</a>
+    </div>
+  </section>
+
+  <section class="zif-use-cases">
+    <h2>Related tools and guides</h2>
+    <div class="use-cases-grid">
+      <a class="use-case-card related-card" href="{{ '/en/' | relative_url }}">
+        <h3>🎬 Video to GIF</h3>
+        <p>Keep a short moment as a moving GIF instead of a single still.</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/mp4-to-gif/' | relative_url }}">
+        <h3>📼 MP4 to GIF</h3>
+        <p>What a 1080p MP4 turns into, and how to fix an MP4 that won't open (HEVC).</p>
+      </a>
+      <a class="use-case-card related-card" href="{{ '/en/pixel-gif/' | relative_url }}">
+        <h3>👾 Pixel GIF Maker</h3>
+        <p>Turn a captured frame into 16×16, 32×32 or 64×64 pixel art.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-11-11-en-screen-recording-to-gif %}">
+        <h3>🖥️ Screen recording to GIF</h3>
+        <p>Record your screen with built-in Mac and Windows tools and keep text sharp.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2026-11-16-en-phone-video-to-gif %}">
+        <h3>📱 GIFs from phone videos</h3>
+        <p>Trim iPhone and Android videos and turn them into GIFs, no app needed.</p>
+      </a>
+      <a class="use-case-card related-card" href="{% post_url 2025-12-08-en-how-browser-conversion-works %}">
+        <h3>🔒 How nothing gets uploaded</h3>
+        <p>Check for yourself, with developer tools or offline, that your files stay on your device.</p>
+      </a>
+    </div>
+  </section>
 </div>
 
-<script type="module" src="{{ '/assets/js/video-frame.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/video-frame.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
