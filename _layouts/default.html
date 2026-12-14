@@ -26,7 +26,7 @@
 <head>
     {% include head.html %}
 
-    <script type="module" src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
     <!-- Theme init: run before paint -->
     <script>
@@ -114,7 +114,7 @@
     </footer>
 
     <!-- 푸터 아래 한 번만 로드 -->
-    <script src="{{ '/assets/js/darkmode-toggle.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/darkmode-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
     <!-- 언어 국기: 누르면 고른 언어를 기억하고(다음 방문도 그 언어로), 다음 국기로 바꾼다.
          뒤로 가기로 돌아오면 원래 국기로 -->

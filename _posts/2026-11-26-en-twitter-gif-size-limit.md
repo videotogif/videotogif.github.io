@@ -3,14 +3,16 @@ layout: post
 lang: en-US
 locale: en_US
 ref: twitter-gif-size-limit
-title: "X (Twitter) GIF Size Limits: 15MB, 350 Frames, and How to Fit Them"
+title: "Twitter GIF Size Limit: 15MB, 1280×1080, 350 Frames (X, 2026)"
 date: 2026-11-26 14:10:00 +0900
 category: "Guide"
 tags: [X, Twitter, TwitterGIF, GIFSizeLimit, ReduceGIFSize]
-excerpt: "GIFs on X (Twitter) have limits beyond 15MB: 350 frames and 1280×1080. Here's how many seconds fit in 15MB at each width, worked out from GIFs I actually made."
-description: "X (Twitter) GIF upload limits (15MB, 350 frames, 1280×1080, one per post), how long a GIF fits in 15MB at each width, and the settings that keep a GIF within the limits, with measured file sizes."
+excerpt: "The Twitter (X) GIF size limit is 15MB, but there are also limits of 350 frames and 1280×1080. Here's how many seconds fit in 15MB at each width, worked out from GIFs I actually made."
+description: "Twitter (X) GIF limits: 15MB max, up to 1280×1080 pixels, 350 frames, one GIF per post. How many seconds fit in 15MB at each width, measured from real GIFs."
 permalink: /en/blog/twitter-gif-size-limit/
 ---
+
+Short answer: a GIF on Twitter (X) can be up to **15MB**, **1280×1080 pixels** and **350 frames**, and you can attach one GIF per post.
 
 When a GIF fails to post on X (Twitter), file size is the first suspect. But X also has separate limits on frame count and resolution. Here are the limits from X's developer documentation and how to make a GIF that fits them, as of November 2026.
 

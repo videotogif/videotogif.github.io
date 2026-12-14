@@ -161,7 +161,7 @@
   </div>
 </div>
 
-<script src="{{ '/assets/js/desk-reveal.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/desk-reveal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script>
   // 편집 도구는 이 컴퓨터의 미리보기 주소에서만 불러옴 (실제 사이트에서는 안 보임)
   if (["127.0.0.1", "localhost"].includes(location.hostname)) {

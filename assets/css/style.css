@@ -1,5 +1,3 @@
-@import "./blog.css";
-@import "./post.css";
 
 :root {
   --bg-body: linear-gradient(135deg, #f3f3f3 0%, #dce6f8 100%);
