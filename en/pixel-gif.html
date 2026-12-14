@@ -74,7 +74,7 @@ permalink: /en/pixel-gif/
       "name": "My pixel display app won't take the GIF.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Apps may limit the number of frames or the file size. Shorten the length or drop to 8 fps. In the example above, the 32×32 GIF was 36 frames and 11 KB at 12 fps, and 24 frames and 7 KB at 8 fps. Put the original-size file on the device, not the large one."
+        "text": "Apps may limit the number of frames or the file size. Shorten the length or drop to 8 fps. In the example above, the 32×32 GIF was 36 frames and 13 KB at 12 fps, and 24 frames and 8 KB at 8 fps. Put the original-size file on the device, not the large one."
       }
     }
   ]
@@ -182,64 +182,66 @@ permalink: /en/pixel-gif/
   {% include ad-unit.html slot="home" %}
 
   <section class="zif-how-to zif-examples" id="examples">
-    <h2>Example: one Mt. Fuji clip at different sizes, colors and frame rates</h2>
-    <p>I used the same Mt. Fuji clip as the <a href="{{ '/en/mp4-to-gif/' | relative_url }}#examples">MP4 to GIF example</a> (1920×1080, 60 frames per second, 4.2 seconds). The first 0.6 seconds are washed out in white while the camera turns toward the window, so I moved only the start to 0.6 seconds. I kept the other starting settings (Fill (crop), Center, 3 seconds long, 12 frames per second, 16 colors, Vivid colors on) and changed only the size.</p>
+    <h2>Example: a scene from the animated short "Spring" at different sizes, colors and frame rates</h2>
+    <p>I used a scene from "Spring" (2019, directed by Andy Goralczyk), a short film made by Blender Studio. On a sunny mountain ridge, a girl in a red coat stands with her back to us, then turns around to face the camera and smiles, holding her wooden staff. A small dark dog sits on a mossy rock on the right, with a snowy blue mountain range and sky behind. The clip is 2048×858, 24 frames per second and exactly 3 seconds long, and the center 858×858 square holds both the girl and the dog. I kept the starting settings (Fill (crop), Center, start 0 s, 3 seconds long, 12 frames per second, 16 colors, Vivid colors on) and changed only the size.</p>
+    <p class="ex-note">Video: <a href="https://studio.blender.org/films/spring/" target="_blank" rel="noopener">"Spring"</a> © Blender Foundation | studio.blender.org, licensed under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener">CC BY 4.0</a>. I cut 3 seconds starting at 6:30 from the <a href="https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm" target="_blank" rel="noopener">original file on Wikimedia Commons</a>, converted it to MP4 (H.264), and turned it into pixel GIFs with this tool.</p>
     <div class="table-scroll">
       <table class="level-table">
         <thead><tr><th>Size</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
         <tbody>
-          <tr><td>16×16</td><td>36</td><td>4 KB</td><td>256×256 · 97 KB</td></tr>
-          <tr><td>32×32</td><td>36</td><td>11 KB</td><td>256×256 · 132 KB</td></tr>
-          <tr><td>64×64</td><td>36</td><td>34 KB</td><td>512×512 · 415 KB</td></tr>
+          <tr><td>16×16</td><td>36</td><td>4 KB</td><td>256×256 · 101 KB</td></tr>
+          <tr><td>32×32</td><td>36</td><td>13 KB</td><td>256×256 · 147 KB</td></tr>
+          <tr><td>64×64</td><td>36</td><td>37 KB</td><td>512×512 · 450 KB</td></tr>
         </tbody>
       </table>
     </div>
     <div class="ex-media">
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 pixel GIF. Only the sky, the wall and the window frame show as blocks; Mt. Fuji is gone">
+        <img class="pixelated" src="{{ '/assets/examples/spring-pixel-16.gif' | relative_url }}" width="16" height="16" loading="lazy" alt="16×16 pixel GIF. The girl is a few cells in a column at the left edge; her head cells change from dark brown to pale yellow, which is all that shows she turns around. The dog is a few dark cells">
         <figcaption>16×16 · 4 KB</figcaption>
       </figure>
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 pixel GIF. Clouds and the outline of the wall show; the mountain is a small gray bump">
-        <figcaption>32×32 · 11 KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/spring-pixel-32.gif' | relative_url }}" width="32" height="32" loading="lazy" alt="32×32 pixel GIF. The girl's hair, face and body outline show, and the dog is a dark blob on the right of the rock. Her coat is painted brown">
+        <figcaption>32×32 · 13 KB</figcaption>
       </figure>
       <figure>
-        <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF. The snow-capped peak of Mt. Fuji shows in white above the wall">
-        <figcaption>64×64 · 34 KB</figcaption>
+        <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF. The girl turns to show her face, and her orange-red coat, the staff and the dog's silhouette with pointed ears all show">
+        <figcaption>64×64 · 37 KB</figcaption>
       </figure>
     </div>
-    <p>At 16×16 all that's left is light blue sky on top, a dark wall below and the vertical window frame; Mt. Fuji blends into the sky. At 32×32 you get the texture of the clouds and the outline of the wall, but the mountain is just a small gray bump above the wall. Only at 64×64 does the snow-capped peak show up in white. The mountain is small in the shot, so after a square center crop it covers only a few cells. For scenery where the subject is small, go with 64×64. For 16×16, fill the frame with one object.</p>
-    <p>All three sizes came out with 3 seconds × 12 frames per second = 36 frames. The camera keeps turning slowly, so every frame differs a little from the one before and none were merged. File size grows with the grid, but even 64×64 is 34 KB, so size is rarely a problem for a display device.</p>
+    <p>At 16×16 the girl shrinks to a few cells in a column at the left edge. You can still tell she turns around, because her head cells start out dark brown (the back of her hair) and change to pale yellow (her face). The dog is just a few dark cells at the upper right of the rock, the rock is a pale yellow diagonal, and the mountains are a dark blue band. At 32×32 her face, hair and body outline appear, and the dog shows up as a dark blob on the right of the rock. Only at 64×64 do you get the orange-red of her coat, the staff she holds at an angle, the dog's silhouette with pointed ears, and sunlit specks on the mountains.</p>
+    <p>At 32×32 the red coat came out brown. Checking the palettes, 16×16 got a dark reddish brown and 64×64 got an orange-red, but in the 16 colors picked for 32×32 the closest color to the coat was a brown. Colors are grouped by similarity across the whole clip, so a color that covers a small area, like the coat, may get its own slot at one size and be grouped with the surrounding browns at another. Even at 64×64, the orange-red covers only 1.2% of the cells. When this happens, click that brown in the palette and change it to red.</p>
+    <p>All three sizes came out with 3 seconds × 12 frames per second = 36 frames. As the girl turns, the cells change a little in every frame, so none were identical to the one before and none were merged. File size grows with the grid, but even 64×64 is 37 KB, so size is rarely a problem for a display device.</p>
 
     <div class="ex-case">
       <h3>Try 8, 16 and 32 colors</h3>
-      <p>At 64×64, the first size where the mountain shows up, I changed only the number of colors. Everything else is the same as above.</p>
+      <p>At 64×64, where the coat color shows up, I changed only the number of colors. Everything else is the same as above.</p>
       <div class="table-scroll">
         <table class="level-table">
           <thead><tr><th>Colors</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
           <tbody>
-            <tr><td>8</td><td>36</td><td>23 KB</td><td>512×512 · 275 KB</td></tr>
-            <tr><td>16 (default)</td><td>36</td><td>34 KB</td><td>512×512 · 415 KB</td></tr>
-            <tr><td>32</td><td>36</td><td>43 KB</td><td>512×512 · 519 KB</td></tr>
+            <tr><td>8</td><td>36</td><td>28 KB</td><td>512×512 · 360 KB</td></tr>
+            <tr><td>16 (default)</td><td>36</td><td>37 KB</td><td>512×512 · 450 KB</td></tr>
+            <tr><td>32</td><td>36</td><td>48 KB</td><td>512×512 · 551 KB</td></tr>
           </tbody>
         </table>
       </div>
       <div class="ex-media">
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64-8c.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 8 colors. The sky is painted in just light blue and white, and Mt. Fuji disappears into it">
-          <figcaption>8 colors · 23 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64-8c.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 8 colors. The red coat is grouped into brown, so the whole girl is brown and ochre, and the sky and mountains get two colors each">
+          <figcaption>8 colors · 28 KB</figcaption>
         </figure>
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 16 colors. The snow on the peak shows as a white outline above the wall">
-          <figcaption>16 colors · 34 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 16 colors. Part of the coat is orange-red and the face shows in pale yellow">
+          <figcaption>16 colors · 37 KB</figcaption>
         </figure>
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64-32c.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 32 colors. The snowy mountain is clearly split into white and blue-gray">
-          <figcaption>32 colors · 43 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64-32c.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with 32 colors. The whole coat is orange and deep red, the face has a shadow, and the grass below the rock shows in olive">
+          <figcaption>32 colors · 48 KB</figcaption>
         </figure>
       </div>
-      <p>With 8 colors the sky gets only two shades, light blue and white, and the white snow on the mountain is grouped into the same colors as the sky, so Mt. Fuji disappears. With 16 colors the snow on the peak survives as a white outline. Only at 32 colors do the snowy part and the shaded slope split into white and blue-gray, so the mountain reads clearly. The wall below goes the same way: 8 colors paint it flat in two or three browns, while 32 colors add more steps of brown and more texture.</p>
-      <p>The file nearly doubled, from 23 KB at 8 colors to 43 KB at 32. A GIF stores a color number for every pixel, and with 8 colors each number is 3 bits while with 32 colors it's 5 bits, so there's more data before compression even starts. More colors also means fewer runs of the same color, so it compresses less. Pick 8 colors for a bold, simple retro look, 16 for most things, and 32 for scenery with lots of similar colors.</p>
+      <p>With 8 colors not a single red was picked, so the coat was grouped into brown. The whole girl turns into a brown and ochre lump, and her face is about the same ochre as the coat, so the two don't separate well. The sky gets only teal and light gray, and the mountains two blues. With 16 colors part of the coat turns orange-red and the face stands out in pale yellow. With 32 colors the whole coat is painted in orange and deep red, one side of the face gets a shadow, and the grass below the rock shows up separately in olive.</p>
+      <p>The file grew 1.7× from 28 KB at 8 colors to 48 KB at 32. A GIF stores a color number for every pixel, and with 8 colors each number is 3 bits while with 32 colors it's 5 bits, so there's more data before compression even starts. More colors also means fewer runs of the same color, so it compresses less. Pick 8 colors for a bold, simple retro look, 16 for most things, and 32 when you want small areas of color like clothes or grass to survive.</p>
     </div>
 
     <div class="ex-case">
@@ -247,32 +249,31 @@ permalink: /en/pixel-gif/
       <p>Same 64×64 with 16 colors, with only Vivid colors turned off. When it's on, the tool raises saturation 1.35× and contrast 1.12× before grouping the colors.</p>
       <div class="ex-media">
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with Vivid colors on. The sky is clear light blue and the wall is dark brown">
-          <figcaption>On (default) · 34 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with Vivid colors on. Part of the coat is a strong orange-red and the sky is a clear teal">
+          <figcaption>On (default) · 37 KB</figcaption>
         </figure>
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64-plain.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with Vivid colors off. The sky is a pale grayish blue and the wall is close to gray">
-          <figcaption>Off · 33 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64-plain.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF with Vivid colors off. The coat is a dull apricot and the sky and mountains are grayer">
+          <figcaption>Off · 38 KB</figcaption>
         </figure>
       </div>
-      <p>With it off, the sky turns a pale, grayish blue and the brown wall goes close to gray. I measured the most-used colors in the middle frame, and the saturation of the wall's browns dropped to about half. Because the sky and the mountain both get paler, the mountain's outline shows a little more, but on a tiny screen the whole picture looks washed out. For real-world video, leave it on; turn it off only when you want to keep the original colors as they are.</p>
-      <p>In both results the window frame is painted mostly in a deep navy (RGB 15, 14, 27) rather than pure black. The rule that turns a near-black darkest color into deep navy applies whether Vivid colors is on or off.</p>
+      <p>With it off, the orange-red of the coat turns a dull apricot, and gray creeps into the sky and the mountains, so the whole picture gets muted. Comparing matching palette colors, the coat's saturation dropped from 0.69 to 0.43 and the upper sky's from 0.32 to 0.20 (HSL). On a tiny screen, the girl stands out from the background better with it on. Leave it on for real-world footage or colorful video, and turn it off only when you want to keep the original colors as they are.</p>
     </div>
 
     <div class="ex-case">
       <h3>Try Show all instead of Fill</h3>
-      <p>At 64, I picked Show all instead of Fill (crop). The clip is 1920×1080, so the long side (width) gets 64 cells and the height gets 64 × 1080 ÷ 1920 = 36, giving a 64×36 GIF: 36 frames, 23 KB, and 512×288 · 284 KB for the large file.</p>
+      <p>At 64, I picked Show all instead of Fill (crop). The clip is 2048×858, so the long side (width) gets 64 cells and the height gets 64 × 858 ÷ 2048 = 26.8, rounded to 27, giving a 64×27 GIF: 36 frames, 19 KB, and 512×216 · 222 KB for the large file.</p>
       <div class="ex-media">
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF made with Fill (crop). Only the center square goes in, and the peak of Mt. Fuji shows">
-          <figcaption>Fill (crop) 64×64 · 34 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64.gif' | relative_url }}" width="64" height="64" loading="lazy" alt="64×64 pixel GIF made with Fill (crop). Only the center square goes in, so the girl and the dog are big">
+          <figcaption>Fill (crop) 64×64 · 37 KB</figcaption>
         </figure>
         <figure>
-          <img class="pixelated" src="{{ '/assets/examples/fuji-pixel-64x36.gif' | relative_url }}" width="64" height="36" loading="lazy" alt="64×36 pixel GIF. The whole frame fits, including the window frames on the left and right, and Mt. Fuji is barely visible">
-          <figcaption>Show all 64×36 · 23 KB</figcaption>
+          <img class="pixelated" src="{{ '/assets/examples/spring-pixel-64x27.gif' | relative_url }}" width="64" height="27" loading="lazy" alt="64×27 pixel GIF. The big blue mountain on the left and the sunlit golden slope on the right fit in, and the girl shrinks to a few cells wide with a brown coat">
+          <figcaption>Show all 64×27 · 19 KB</figcaption>
         </figure>
       </div>
-      <p>The whole frame fits, window frames on both sides included, but squeezing a wider view into the same 64 cells made Mt. Fuji almost invisible. Fill uses only the center 1080×1080, so the mountain comes out bigger. Use Show all when a square crop would cut off something important, or when you want to keep the feel of the whole scene.</p>
+      <p>The whole frame fits, from the big blue mountain on the left to the sunlit golden slope on the right, but the girl shrinks to a few cells wide and her face is only a few pale cells in the last frame. With the 16 colors spread across the wide mountains and sky, no red made it into the palette, so the coat is brown too. Fill uses only the center 858×858, so the girl and the dog come out bigger. Use Show all when a square crop would cut off something important, or when you want to keep the feel of the whole scene.</p>
     </div>
 
     <div class="ex-case">
@@ -282,14 +283,14 @@ permalink: /en/pixel-gif/
         <table class="level-table">
           <thead><tr><th>Frames per second</th><th>Frames</th><th>Save GIF</th><th>Save large</th></tr></thead>
           <tbody>
-            <tr><td>4</td><td>12</td><td>4 KB</td><td>256×256 · 44 KB</td></tr>
-            <tr><td>8</td><td>24</td><td>7 KB</td><td>256×256 · 88 KB</td></tr>
-            <tr><td>12 (default)</td><td>36</td><td>11 KB</td><td>256×256 · 132 KB</td></tr>
-            <tr><td>24</td><td>72</td><td>22 KB</td><td>256×256 · 264 KB</td></tr>
+            <tr><td>4</td><td>12</td><td>4 KB</td><td>256×256 · 49 KB</td></tr>
+            <tr><td>8</td><td>24</td><td>8 KB</td><td>256×256 · 97 KB</td></tr>
+            <tr><td>12 (default)</td><td>36</td><td>13 KB</td><td>256×256 · 147 KB</td></tr>
+            <tr><td>24</td><td>69</td><td>24 KB</td><td>256×256 · 279 KB</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Frame count and file size grew almost in step with the frame rate. The camera never stops turning, so not a single frame was merged. A clip with still moments, like one shot on a tripod, gets frames merged and ends up smaller. The frame rate has nothing to do with the palette, so all four used exactly the same 16 colors.</p>
+      <p>Frame count and file size grew almost in step with the frame rate. At 24 fps, though, it came out at 69 frames instead of 3 × 24 = 72. The camera barely moves in this scene, and in the last 0.4 seconds or so the girl moves the least. In that stretch, 3 frames didn't differ from the one before by a single cell at 32×32, so they were merged into it and shown longer. At 12 fps and below, the frames are farther apart and none were merged. The frame rate has nothing to do with the palette, so all four used exactly the same 16 colors.</p>
     </div>
 
     <p>Try it with your own video or photo. The button takes you up to the upload box.</p>
@@ -356,20 +357,20 @@ permalink: /en/pixel-gif/
       </table>
     </div>
     <p><strong>Pixel displays.</strong> Match the size to the number of LEDs on your screen. The product page lists it as 16×16, 32×32 or 64×64, and some devices have it right in the name, like the Divoom Pixoo-64. Making it at the same size lets you see in the preview exactly which color each pixel will be. Put the original-size file on the device. Displays like Divoom load GIFs through their app, and apps may limit the number of frames or the file size, so if it won't load, shorten it or drop to 8 fps.</p>
-    <p><strong>Slack and Discord emoji.</strong> Emoji show up about the size of a letter inside a message, so the detail of 64×64 is mostly lost. Make it at 16×16 or 32×32 with Fill (square), and upload the large file. In the example above, the 16×16 large file is 256×256, 36 frames and 97 KB, which fits both Slack's guideline (128 KB or less recommended, 50 frames max) and the 256 KB usually quoted for Discord emoji. The 32×32 large file is 132 KB, a little over Slack's recommendation, but at 8 fps it came out at 88 KB. Slack allows 50 frames, so at 12 fps the limit is 4 seconds (48 frames).</p>
+    <p><strong>Slack and Discord emoji.</strong> Emoji show up about the size of a letter inside a message, so the detail of 64×64 is mostly lost. Make it at 16×16 or 32×32 with Fill (square), and upload the large file. In the example above, the 16×16 large file is 256×256, 36 frames and 101 KB, which fits both Slack's guideline (128 KB or less recommended, 50 frames max) and the 256 KB usually quoted for Discord emoji. The 32×32 large file is 147 KB, a little over Slack's recommendation, but at 8 fps it came out at 97 KB. Slack allows 50 frames, so at 12 fps the limit is 4 seconds (48 frames).</p>
     <p><strong>Profile pictures and icons.</strong> Add a photo, make it at 32×32 or 64×64, and use the large PNG (256×256 or 512×512). Faces start to be recognizable at 32×32, and 64×64 is better if you want the expression to show. If you upload the tiny original-size file, the app scales it up smoothly and the pixel edges blur. Many sites crop profile pictures into a circle, so keep your subject in the middle.</p>
     <p><strong>Game characters and items.</strong> 16×16 and 32×32 have long been common sizes for game characters and items (sprites). This tool doesn't make transparent backgrounds, though, so to use the result in a game you'll need to erase the background in an image editor. Changing the palette to match your other game art makes it easier to keep working on it.</p>
-    <p><strong>Scenery.</strong> As in the example, a landscape with a small subject only reads at 64×64. Going up to 32 colors separates similar colors like sky and mountain.</p>
+    <p><strong>Scenery.</strong> Wide landscapes suit 64×64. As the Show all example shows, the wider the view, the smaller people and animals get, so if there's a subject, use Fill to crop in and make it big. Going up to 32 colors also brings out small areas of color like grass.</p>
   </section>
 
   <section class="zif-how-to">
     <h2>Videos that turn into good pixel art</h2>
     <ul>
-      <li><strong>Fill the square with your subject.</strong> Just like Mt. Fuji vanished at 16×16, anything small in the shot shrinks to a few cells and gets lost. Get closer when you shoot, or move the crop position so the subject is big.</li>
-      <li><strong>Pick scenes where the subject stands out in color.</strong> Similar colors get grouped into one. That's what happened in the 8-color example, where the snowy mountain was grouped into the same colors as the sky. A red mailbox under a blue sky, or a white ball on green grass, stays clear even with few colors.</li>
+      <li><strong>Fill the square with your subject.</strong> Just like the girl became a column of a few cells and the dog a few dark cells at 16×16 in the example, anything small in the shot shrinks to a few cells and gets lost. Get closer when you shoot, or move the crop position so the subject is big.</li>
+      <li><strong>Pick scenes where the subject stands out in color.</strong> Similar colors get grouped into one. That's what happened in the 8-color example, where the red coat was grouped into the same brown as the ground. A red mailbox under a blue sky, or a white ball on green grass, stays clear even with few colors.</li>
       <li><strong>Go for simple, bold shapes.</strong> If you crop a 1080×1080 square down to 16×16, each cell covers about 67×67 pixels of the original (1080 ÷ 16 = 67.5). Thin wires, text and fine patterns are thinner than one cell, so they vanish or break up. At 16×16, faces and text are hard to read too.</li>
-      <li><strong>Bright, even light works best.</strong> In a dark or backlit video, most of the palette ends up as dark colors. Blown-out white areas, on the other hand, clump into one color. That's why the example skips the first 0.6 seconds, where the frame is washed out.</li>
-      <li><strong>Keep the camera still.</strong> On a tripod or leaning on something, the background cells stay the same color from frame to frame. This tool keeps the previous frame's color when it still fits well enough, and merges frames that don't differ by a single pixel, so both flicker and frame count go down. When the camera moves, like in the example, cells change a little in every frame and nothing gets merged.</li>
+      <li><strong>Bright, even light works best.</strong> In a dark or backlit video, most of the palette ends up as dark colors. Blown-out white areas, on the other hand, clump into one color.</li>
+      <li><strong>Keep the camera still.</strong> On a tripod or leaning on something, the background cells stay the same color from frame to frame. This tool keeps the previous frame's color when it still fits well enough, and merges frames that don't differ by a single pixel, so both flicker and frame count go down. The camera barely moves in the example scene, so at 24 fps three frames near the end, where the motion is smallest, were merged. When the camera moves, even the background cells change in every frame and almost nothing gets merged.</li>
       <li><strong>Choose a short, repeating motion.</strong> GIFs loop forever. Pick a stretch where the last frame looks like the first, like a wave of the hand or a blinking light, and it loops without a visible seam.</li>
       <li><strong>You don't need a high-resolution original.</strong> Even at 64×64, the tool shrinks the chosen area to 512×512 before painting the cells. Anything bigger gets shrunk to the same size, so shooting in 4K won't make the pixels more detailed. A 60 fps video is also sampled only at the frame rate you pick.</li>
     </ul>
@@ -381,7 +382,7 @@ permalink: /en/pixel-gif/
     <ol>
       <li><strong>Lock the palette first.</strong> It takes 12 frames spread evenly across your clip, collects their colors, and groups colors that look alike to the human eye into 8, 16 or 32. Every frame shares that one palette, so colors don't shift from frame to frame.</li>
       <li><strong>One color per cell, the one that covers most of it.</strong> The picture is shrunk to 8 times the grid, then the 8×8 = 64 points inside each cell vote for a palette color, and the winner paints the cell. It isn't an average, so edges change cleanly from one cell to the next.</li>
-      <li><strong>Shift the hues a little.</strong> Light colors move up to 18° toward warm yellow and dark colors up to 16° toward cool blue. If the darkest color is close to black, it becomes a deep navy so shadows still have life.</li>
+      <li><strong>Shift the hues a little.</strong> Light colors move up to 18° toward warm yellow and dark colors up to 16° toward cool blue. If the darkest color is close to black, its hue moves up to 40° toward navy and it gets more saturated, so it becomes a tinted dark instead of pure black and shadows still have life.</li>
       <li><strong>Clean up stray pixels.</strong> A cell whose top, bottom, left and right neighbors are all a different color looks like noise, so it takes the most common neighbor color.</li>
       <li><strong>Cut down flicker.</strong> If the previous frame's color got at least 60% as many votes as the winner, the cell keeps the previous color. Calm backgrounds don't flicker from frame to frame.</li>
       <li><strong>Merge identical frames.</strong> A frame that doesn't differ from the one before by a single pixel is merged into it and shown longer. Pauses in the motion get held, and you get fewer frames and a smaller file.</li>
@@ -446,7 +447,7 @@ permalink: /en/pixel-gif/
       </details>
       <details class="faq-item">
         <summary>My pixel display app won't take the GIF.</summary>
-        <p>Apps may limit the number of frames or the file size. Shorten the length or drop to 8 fps. In the example above, the 32×32 GIF was 36 frames and 11 KB at 12 fps, and 24 frames and 7 KB at 8 fps. Put the original-size file on the device, not the large one.</p>
+        <p>Apps may limit the number of frames or the file size. Shorten the length or drop to 8 fps. In the example above, the 32×32 GIF was 36 frames and 13 KB at 12 fps, and 24 frames and 8 KB at 8 fps. Put the original-size file on the device, not the large one.</p>
       </details>
     </div>
     <div class="faq-cta">
@@ -471,7 +472,7 @@ permalink: /en/pixel-gif/
       </a>
       <a class="use-case-card related-card" href="{{ '/en/mp4-to-gif/' | relative_url }}">
         <h3>🎞️ MP4 to GIF</h3>
-        <p>The same Mt. Fuji clip as a high-quality GIF, plus what to do when an MP4 won't open.</p>
+        <p>Settings for a high-quality GIF from MP4, plus what to do when an MP4 won't open.</p>
       </a>
       <a class="use-case-card related-card" href="{% post_url 2026-11-26-en-slack-gif-emoji %}">
         <h3>💬 Slack GIF emoji</h3>
