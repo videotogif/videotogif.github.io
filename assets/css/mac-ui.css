@@ -1076,87 +1076,6 @@
   }
 }
 
-/* 글: 문서 창 */
-.post-article[data-title] {
-  position: relative;
-  padding: 50px 34px 26px;
-  background: var(--bg-container);
-  border: 1px solid var(--mac-win-edge);
-  border-radius: 7px;
-  box-shadow: var(--mac-win-shadow);
-}
-
-.post-article[data-title]::before {
-  content: attr(data-title);
-  content: attr(data-title) / "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 28px;
-  padding: 0 84px;
-  line-height: 28px;
-  text-align: center;
-  font-family: var(--mac-font);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mac-title-text);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: linear-gradient(var(--mac-title-top), var(--mac-title-bottom));
-  border-bottom: 1px solid var(--mac-title-line);
-  border-radius: 7px 7px 0 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-
-.dark-mode .post-article[data-title]::before {
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.post-article[data-title]::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 9px;
-  width: 54px;
-  height: 14px;
-  pointer-events: none;
-  background: var(--mac-lights) 0 0 / 54px 14px no-repeat;
-}
-
-.post-article[data-title] .post-article-body table {
-  border: 1px solid var(--mac-list-line);
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: 4px;
-  box-shadow: none;
-}
-
-.post-article[data-title] .post-article-body th {
-  background: linear-gradient(var(--mac-list-head-top), var(--mac-list-head-bottom));
-  border: 0;
-  border-bottom: 1px solid var(--mac-list-head-line);
-  font-family: var(--mac-font);
-  font-size: 0.85rem;
-  padding: 7px 12px;
-}
-
-.post-article[data-title] .post-article-body th + th {
-  border-left: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.post-article[data-title] .post-article-body td {
-  border: 0;
-  padding: 8px 12px;
-}
-
-.post-article[data-title] .post-article-body tbody tr:nth-child(even) td {
-  background: var(--mac-list-stripe);
-}
-
 /* 이전 글·다음 글: 판 */
 .post-navigation :is(.nav-previous, .nav-next) {
   background: linear-gradient(var(--mac-panel-top), var(--mac-panel-bottom));
@@ -1170,19 +1089,6 @@
   border-color: var(--mac-focus-line);
   box-shadow: 0 0 0 3px var(--mac-focus-ring);
   transform: none;
-}
-
-@media (max-width: 768px) {
-  .post-article[data-title] {
-    padding: 44px 18px 20px;
-  }
-}
-
-@media (max-width: 600px) {
-  .post-article[data-title]::before {
-    padding: 0 12px 0 72px;
-    text-align: left;
-  }
 }
 
 /* ==========================================================
@@ -1273,6 +1179,54 @@
   width: 54px;
   height: 14px;
   background: var(--mac-lights) 0 0 / 54px 14px no-repeat;
+}
+
+/* 소개 페이지 창의 빨간 단추 = 닫기 (_includes/about-desk.html, desk-reveal.js)
+   빨간 불 위에 투명 단추를 겹치고, 제목 막대에 마우스를 올리면 예전 맥처럼 ×가 보임. 노랑·초록은 그림 그대로 */
+.win-close {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(77, 0, 0, 0.78);
+  font: 700 12px/14px var(--mac-font);
+  text-align: center;
+  cursor: pointer;
+}
+
+.win-close::before {
+  content: "×";
+  opacity: 0;
+}
+
+.win-titlebar:hover .win-close::before,
+.win-close:focus-visible::before {
+  opacity: 1;
+}
+
+.win-close:focus-visible {
+  outline: 2px solid var(--mac-focus-line);
+  outline-offset: 1px;
+}
+
+.desk .desk-window.is-closing {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.desk .desk-window.is-closed,
+.desk .dock-item.is-closed {
+  display: none !important;
+}
+
+.desk.is-editing .win-close {
+  display: none;
 }
 
 .win-title {

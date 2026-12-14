@@ -16,6 +16,32 @@
   if (wins.length < 2) return;
   const dockItems = [...desk.querySelectorAll(".dock-item")];
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 소개 페이지: 창의 빨간 단추(닫기)를 누르면 그 창이 사라짐(새로 고치면 다시 보임). 독의 그 창 아이콘도 함께 숨김.
+  // 스크롤로 창이 열리고 닫히는 것과 상관없이 닫힌 창은 계속 닫혀 있음(.is-closed가 우선)
+  desk.querySelectorAll(".win-close").forEach((btn) => {
+    btn.addEventListener("pointerdown", (e) => e.stopPropagation()); // 편집 도구의 제목 막대 끌기와 겹치지 않게
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (desk.classList.contains("is-editing")) return;
+      const w = btn.closest(".desk-window");
+      if (!w) return;
+      const i = wins.indexOf(w);
+      const done = () => {
+        w.classList.add("is-closed");
+        w.classList.remove("is-closing");
+      };
+      if (reduce) done();
+      else {
+        w.classList.add("is-closing");
+        setTimeout(done, 180);
+      }
+      dockItems.forEach((b) => {
+        if (Number(b.dataset.win) === i) b.classList.add("is-closed");
+      });
+    });
+  });
+
   if (reduce) return;
 
   const STEP = 0.55; // 창 하나가 열리는 데 필요한 스크롤 (화면 높이의 비율)

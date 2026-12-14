@@ -35,6 +35,7 @@
     <section class="desk-window win-about" data-pos="about" style="--x: {{ P.about.x }}%; --y: {{ P.about.y }}%; --w: {{ P.about.w }}px" aria-labelledby="about-name">
       <div class="win-titlebar">
         <span class="win-lights" aria-hidden="true"></span>
+        <button type="button" class="win-close" aria-label="{% if include.lang == 'en' %}Close window{% else %}창 닫기{% endif %}"></button>
         <p class="win-title" data-edit="about.title">{{ T.about.title }}</p>
       </div>
       <div class="win-body about-box">
@@ -54,6 +55,7 @@
     <section class="desk-window win-features" id="features" data-pos="features" style="--x: {{ P.features.x }}%; --y: {{ P.features.y }}%; --w: {{ P.features.w }}px">
       <div class="win-titlebar">
         <span class="win-lights" aria-hidden="true"></span>
+        <button type="button" class="win-close" aria-label="{% if include.lang == 'en' %}Close window{% else %}창 닫기{% endif %}"></button>
         <h2 class="win-title" data-edit="features.title">{{ T.features.title }}</h2>
       </div>
       <div class="win-body win-prose">
@@ -66,6 +68,7 @@
     <section class="desk-window win-cando" id="can-do" data-pos="cando" style="--x: {{ P.cando.x }}%; --y: {{ P.cando.y }}%; --w: {{ P.cando.w }}px">
       <div class="win-titlebar">
         <span class="win-lights" aria-hidden="true"></span>
+        <button type="button" class="win-close" aria-label="{% if include.lang == 'en' %}Close window{% else %}창 닫기{% endif %}"></button>
         <h2 class="win-title" data-edit="cando.title">{{ T.cando.title }}</h2>
       </div>
       <div class="win-body win-list">
@@ -82,6 +85,7 @@
     <section class="desk-window win-how" id="how" data-pos="how" style="--x: {{ P.how.x }}%; --y: {{ P.how.y }}%; --w: {{ P.how.w }}px">
       <div class="win-titlebar">
         <span class="win-lights" aria-hidden="true"></span>
+        <button type="button" class="win-close" aria-label="{% if include.lang == 'en' %}Close window{% else %}창 닫기{% endif %}"></button>
         <h2 class="win-title" data-edit="how.title">{{ T.how.title }}</h2>
       </div>
       <div class="win-body">
@@ -102,6 +106,7 @@
     <section class="desk-window win-compare" id="compare" data-pos="compare" style="--x: {{ P.compare.x }}%; --y: {{ P.compare.y }}%; --w: {{ P.compare.w }}px">
       <div class="win-titlebar">
         <span class="win-lights" aria-hidden="true"></span>
+        <button type="button" class="win-close" aria-label="{% if include.lang == 'en' %}Close window{% else %}창 닫기{% endif %}"></button>
         <h2 class="win-title" data-edit="compare.title">{{ T.compare.title }}</h2>
       </div>
       <div class="win-body">
@@ -121,6 +126,7 @@
     <section class="desk-window win-privacy" id="privacy" data-pos="privacy" style="--x: {{ P.privacy.x }}%; --y: {{ P.privacy.y }}%; --w: {{ P.privacy.w }}px">
       <div class="win-titlebar">
         <span class="win-lights" aria-hidden="true"></span>
+        <button type="button" class="win-close" aria-label="{% if include.lang == 'en' %}Close window{% else %}창 닫기{% endif %}"></button>
         <h2 class="win-title" data-edit="privacy.title">{{ T.privacy.title }}</h2>
       </div>
       <div class="win-body">
